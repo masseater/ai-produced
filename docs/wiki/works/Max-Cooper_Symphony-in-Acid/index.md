@@ -24,7 +24,7 @@ tags: []
 ## 解析数値
 
 YouTubeの音声と1080pの映像を手元の端末にyt-dlpで取得し、[MV分析v2](../../topics/mv-analysis-v2.md)の手法で全フレームを解析した。
-値の元は[analysis-v2.json](analysis-v2.json)で、カット数と知覚ハッシュで測った最初の分析は[analysis-v1.json](analysis-v1.json)にある。
+値の元は[analysis-v2.json](analysis-v2.json)で、カット数と知覚ハッシュで測った最初の分析は[analysis-v1.json](analysis-v1.json)に書いてある。
 
 | 指標                                          | 値                                  |
 | --------------------------------------------- | ----------------------------------- |

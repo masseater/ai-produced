@@ -3,7 +3,7 @@
 好き8曲とSymphony in AcidのMVを、全フレーム単位で測り直した結果をまとめる。
 最初の分析（v1）はカット数と知覚ハッシュに頼り、2フレーム以内のカットを1つにまとめたため、1フレームだけ挟まる状態と、色や配置だけを変える反復を取りこぼした。
 ユーザーの「人間の目は1F単位で見える」という指摘を受けて、手法を作り直した。
-9本の統計は[mv-analysis-v2.json](../data/mv-analysis-v2.json)、各作品の値は作品ディレクトリのanalysis-v2.jsonにある。
+9本の統計は[mv-analysis-v2.json](../data/mv-analysis-v2.json)、各作品の値は作品ディレクトリのanalysis-v2.jsonに書いてある。
 
 ## 手法
 

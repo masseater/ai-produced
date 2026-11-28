@@ -8,7 +8,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
+    "@r_masseater/node-main": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

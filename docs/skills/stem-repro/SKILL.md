@@ -5,7 +5,7 @@ description: 公開されたステムとMIDIがある曲を、パートごとに
 
 # stem-repro
 
-手法の考え方、指標の定義、結果の読み方は `docs/wiki/topics/stem-reproduction.md` にある。
+手法の考え方、指標の定義、結果の読み方は `docs/wiki/topics/stem-reproduction.md` に書いてある。
 素材と曲ごとの `song.json` は、他人の曲に由来する素材の決まりに従って reference 側に置く。
 
 ## 環境

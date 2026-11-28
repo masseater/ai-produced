@@ -50,7 +50,7 @@ YouTubeの音声をyt-dlpで取得し、librosaとffmpegで解析した。値の
 スペクトル重心3605 Hzと6 kHz以上の帯域（high）-16.41 dBはともに8曲中最小で、音色は8曲で最も暗い。
 BPM 112.3は8曲中最も遅い。
 
-映像は[MV分析v2](../../topics/mv-analysis-v2.md)で全フレームを測った。値は[analysis-v2.json](analysis-v2.json)にある。
+映像は[MV分析v2](../../topics/mv-analysis-v2.md)で全フレームを測った。値は[analysis-v2.json](analysis-v2.json)に書いてある。
 青系のフラットなアニメ調の絵を、固定カメラと緩い横パンで見せる。
 画面全体の切り替えは毎分13.4回で、1フレームだけの状態はない。
 切り替えは拍と無相関で、色温度が青から夕焼け、紫へ移ることで進行を示す。

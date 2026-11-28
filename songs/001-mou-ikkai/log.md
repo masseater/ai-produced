@@ -189,13 +189,13 @@ REAPERは書き出し先に同名ファイルがあると確認画面で止ま�
 ### 検査
 
 統合-6.7 LUFS、真のピーク-1.2 dBTP、クレスト11.5 dB（Opus経由、WAVでは10.4 dB）。
-評価基準v1の13項目はすべて帯に入った。判定表と所見は05-mix/v2.mdにある。
+評価基準v1の13項目はすべて帯に入った。判定表と所見は05-mix/v2.mdに書いてある。
 
 ## 2026-10-06 映像の設計とRemotionのプロジェクトの用意
 
 ### 判断
 
-映像は企画書どおり、文字だけで組む高密度型にした。設計は [06-video/design.md](06-video/design.md) にある。
+映像は企画書どおり、文字だけで組む高密度型にした。設計は [06-video/design.md](06-video/design.md) に書いてある。
 手本はSymphony in Acidで、同じ文字列を色と配置だけ変えて出し直す。ユーザーが高く評価した作品で、反復を好む傾向とも合う。
 
 フレームレートは48fpsにした。160BPMの8分音符がちょうど9フレームになるからである。
@@ -205,7 +205,7 @@ REAPERは書き出し先に同名ファイルがあると確認画面で止ま�
 DropとBreakはSymphonyの最密区間（毎分279回）を上回る。ただし変わるのは1字の位置と色だけなので、変化過多には当たらないと判断した。
 
 歌詞のタイミングは音声から推定せず、楽譜から作った vocal.tsv を変換した。plans/lyric-sync-analysis.md の比較で、事後推定よりも楽譜の値が正確と分かっているためである。
-変換は tools/lyric-timing で行う。既存のツールと比べた結果は docs/tool-selection.md にある。
+変換は tools/lyric-timing で行う。既存のツールと比べた結果は docs/tool-selection.md に書いてある。
 
 音源は、Macの songs/001-mou-ikkai/04-reaper/render/mou-ikkai-mix.wav を使った。共有フォルダの仮ミックスとはハッシュが違い、Mac側が新しい。
 

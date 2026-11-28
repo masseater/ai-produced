@@ -49,7 +49,7 @@ YouTubeの音声をyt-dlpで取得し、librosaとffmpegで解析した。値の
 60 Hz未満（sub）が-14.41 dBで8曲中最も弱い。代わりに中域（mid）が-3.59 dBで最も強い。
 BPMは120.2で、キーはA minorと推定した。
 
-映像は[MV分析v2](../../topics/mv-analysis-v2.md)で全フレームを測った。値は[analysis-v2.json](analysis-v2.json)にある。
+映像は[MV分析v2](../../topics/mv-analysis-v2.md)で全フレームを測った。値は[analysis-v2.json](analysis-v2.json)に書いてある。
 ファミコン風のドット絵とRPGのウィンドウ、原色の手描きイラストが交互に出る。
 大きな歌詞をパネル状に差し込み、47〜88秒が最も密である。
 画面全体の切り替えは毎分33.1回で、BPM 120.2の拍に±0フレームで15.9%（ランダム基準6.7%）が乗る。
