@@ -1,5 +1,4 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServicesLayer } from "@effect/platform-node/NodeServices";
+import { runMainWith } from "@r_masseater/node-main";
 import {
   Array as Arr,
   Config,
@@ -173,7 +172,7 @@ const machine = Layer.effect(
       home: homeDirectory,
     });
   }),
-).pipe(Layer.provide(nodeServicesLayer));
+);
 
 export const rows = (text: string): readonly (readonly string[])[] =>
   pipe(
@@ -192,5 +191,5 @@ export const field =
     );
 
 export const runTask = (program: Effect.Effect<void, TaskFailed, Machine>): void => {
-  runMain(Effect.provide(program, machine));
+  runMainWith({ serviceName: "mou-ikkai", services: machine })(program);
 };
