@@ -41,7 +41,7 @@ catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.20
     "@effect/atom-react": 4.1.7
-    "@effect/tsgo": 0.73.7
+    "@effect/tsgo": 0.74.1
     "@elysiajs/eden": 1.4.9
     "@tanstack/react-query": 5.108.4
     "@tanstack/react-start": 1.169.7
@@ -54,8 +54,8 @@ catalogs:
     eden-tanstack-react-query: 0.5.1
     effect: 4.1.7
     elysia: 1.4.32
-    fallow: 3.48.0
-    fallow-type-aware: 3.48.0
+    fallow: 3.49.0
+    fallow-type-aware: 3.49.0
     radix-ui: 1.8.1
     remotion: 4.0.547
     tailwindcss: 4.3.5
