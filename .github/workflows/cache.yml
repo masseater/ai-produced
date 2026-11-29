@@ -1,0 +1,18 @@
+name: cache
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  caches:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      actions: write
+      contents: read
+    uses: masseater/typescript-template/.github/workflows/maintain-caches.yml@9ecb0fb2417f850c05a91c5af4703b4f1380a028
+    secrets:
+      TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
