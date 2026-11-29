@@ -190,8 +190,8 @@ catalogs:
       specifier: 4.1.5
       version: 4.1.5
     '@r_masseater/msch':
-      specifier: 0.78.0
-      version: 0.78.0
+      specifier: 0.78.2
+      version: 0.78.2
     '@r_masseater/node-main':
       specifier: 0.2.1
       version: 0.2.1
@@ -344,7 +344,7 @@ importers:
         version: 0.73.4
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.78.0(aa8d15ce6481e7a97c780aa95022e033)
+        version: 0.78.2(aa8d15ce6481e7a97c780aa95022e033)
       '@tanstack/intent':
         specifier: 'catalog:'
         version: 0.5.6
@@ -2303,14 +2303,14 @@ packages:
       '@pnpm/workspace.workspace-manifest-writer':
         optional: true
 
-  '@r_masseater/msch@0.78.0':
-    resolution: {integrity: sha512-d6wqaWnIqzn92/324N91EvJyvK5KMkS2/uTSrNpXEHb0QVxtSFvXo+rZsAHdc7RNCnMD1pY4iiQCRIhvMiRTrg==}
+  '@r_masseater/msch@0.78.2':
+    resolution: {integrity: sha512-is0ADmrZSFm+33tcs/Zs4X9F3953o3w6OVifJgjCmth+H5u8xxFxQV3iXXf7pAEJO81lEWc9D1oB6CdBPHnU4A==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       '@effect/tsgo': '>=0.73.0'
       '@r_masseater/h56m': '>=0.3.0'
-      '@r_masseater/vite-plus-adopt': '>=0.16.0'
+      '@r_masseater/vite-plus-adopt': '>=0.19.0'
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs5'
       vite: '*'
@@ -9670,7 +9670,7 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
 
-  '@r_masseater/msch@0.78.0(aa8d15ce6481e7a97c780aa95022e033)':
+  '@r_masseater/msch@0.78.2(aa8d15ce6481e7a97c780aa95022e033)':
     dependencies:
       '@commitlint/config-conventional': 21.2.4
       '@effect/platform-node': 4.1.5(effect@4.1.5)(redis@6.2.1(@opentelemetry/api@1.10.0))
