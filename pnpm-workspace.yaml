@@ -11,7 +11,7 @@ registry: https://npm.flatt.tech/
 catalogMode: prefer
 
 catalog:
-  "@r_masseater/msch": 0.84.0
+  "@r_masseater/msch": 0.87.3
   "@r_masseater/workers-tracing": 0.7.1
   "@cloudflare/workers-types": 5.20261125.1
   "@effect/platform-node": 4.1.7
