@@ -29,7 +29,6 @@ jobs:
     permissions:
       actions: read
       contents: read
-      id-token: write
     steps:
       - uses: masseater/typescript-template/.github/actions/ci-telemetry@9ecb0fb2417f850c05a91c5af4703b4f1380a028
         with:
