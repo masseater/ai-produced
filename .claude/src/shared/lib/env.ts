@@ -1,5 +1,4 @@
 import { runMainWith } from "@r_masseater/masseater-utils/node-main";
-import type { Option } from "effect";
 import {
   Array as Arr,
   Config,
