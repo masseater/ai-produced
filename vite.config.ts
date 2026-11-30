@@ -55,7 +55,7 @@ export default defineConfig({
       skills: ["feature-sliced-design"],
     },
     "GoogleChrome/modern-web-guidance": {
-      commit: "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      commit: "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       root: "skills",
       skills: ["modern-web-guidance"],
     },
@@ -80,7 +80,7 @@ export default defineConfig({
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "shadcn-ui/ui": {
-      commit: "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",
+      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
       root: "skills",
       skills: ["shadcn"],
     },
