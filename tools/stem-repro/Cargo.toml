@@ -29,7 +29,7 @@ reqwest = { version = "=0.13.5", default-features = false, features = ["blocking
 rustfft = "=6.4.1"
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.154", features = ["preserve_order"] }
-sha2 = "=0.11.2"
+sha2 = "=0.11.3"
 sonara = { git = "https://github.com/kkollsga/sonara", rev = "15fb81d34e4e6ca856508e5520a84b1a4ab42b6e", version = "0.3.6" }
 tar = "=0.4.46"
 
