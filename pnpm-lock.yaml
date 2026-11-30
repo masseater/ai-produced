@@ -308,8 +308,8 @@ catalogs:
       specifier: 3.49.0
       version: 3.49.0
     fallow-type-aware:
-      specifier: 3.49.0
-      version: 3.49.0
+      specifier: 3.50.0
+      version: 3.50.0
     radix-ui:
       specifier: 1.8.1
       version: 1.8.1
@@ -356,7 +356,7 @@ importers:
         version: 3.49.0
       fallow-type-aware:
         specifier: catalog:stack
-        version: 3.49.0(tsrs@7.1.0-beta.tsrs5)
+        version: 3.50.0(tsrs@7.1.0-beta.tsrs5)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)
@@ -5686,8 +5686,8 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fallow-type-aware@3.49.0:
-    resolution: {integrity: sha512-iH8FHmorXXYCZyOGjLmmziSrinPjVIjyGRa7nOLbcPDeja1G1BHbEm2GSuiHEx0civxEpT5gpjrOg623I/mI2w==}
+  fallow-type-aware@3.50.0:
+    resolution: {integrity: sha512-yhwi0nqAa/GBR2il5RgcTPyO8tvkOm2qxuDicUvRKm4vyf6Juf0nteSpqaObCrgS3Whp2FluX+x+pv/jpU2cjg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -13731,7 +13731,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fallow-type-aware@3.49.0(tsrs@7.1.0-beta.tsrs5):
+  fallow-type-aware@3.50.0(tsrs@7.1.0-beta.tsrs5):
     dependencies:
       typescript: 7.0.2
     optionalDependencies:
