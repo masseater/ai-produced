@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@effect/atom-react": "catalog:stack",
-    "@r_masseater/workers-tracing": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tanstack/react-router": "catalog:",

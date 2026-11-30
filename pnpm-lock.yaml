@@ -189,15 +189,15 @@ catalogs:
     '@effect/platform-node':
       specifier: 4.1.7
       version: 4.1.7
+    '@r_masseater/masseater-utils':
+      specifier: 0.1.4
+      version: 0.1.4
     '@r_masseater/msch':
       specifier: 0.87.3
       version: 0.87.3
     '@r_masseater/node-main':
       specifier: 0.2.1
       version: 0.2.1
-    '@r_masseater/workers-tracing':
-      specifier: 0.9.0
-      version: 0.9.0
     '@tailwindcss/typography':
       specifier: 0.5.20
       version: 0.5.20
@@ -440,9 +440,9 @@ importers:
       '@effect/atom-react':
         specifier: catalog:stack
         version: 4.1.7(effect@4.1.7)(react@19.3.1)(scheduler@0.28.0)
-      '@r_masseater/workers-tracing':
+      '@r_masseater/masseater-utils':
         specifier: 'catalog:'
-        version: 0.9.0(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.1.7))(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/masseater-utils@0.1.2(85b5af85d0fd146f5b43682862782b0d))(effect@4.1.7)
+        version: 0.1.4(85b5af85d0fd146f5b43682862782b0d)
       '@tailwindcss/typography':
         specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.5)
@@ -2275,8 +2275,8 @@ packages:
       vite:
         optional: true
 
-  '@r_masseater/masseater-utils@0.1.2':
-    resolution: {integrity: sha512-s/boHMyKiaar9dPml2ovi/rcHhU8kNfmKG98RMQPTNqrYU4phjcQ7PwC4lHrT3xOq967UNCWwnxJXD8u5wAK9g==}
+  '@r_masseater/masseater-utils@0.1.4':
+    resolution: {integrity: sha512-0CAATGEW/cvptOV73ycM5pqzwCdJ7dGGFHm/m9X74M8W5hW9vEfXalvUWiO4qWC2Hs7CB4mNOlMUjRD/elR3ZQ==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@alchemy.run/cloudflare': ^2.0.0-beta.85
@@ -2425,16 +2425,6 @@ packages:
       effect: ^4.1.0
       vite: '*'
       vite-plus: '>=1.8.0'
-
-  '@r_masseater/workers-tracing@0.9.0':
-    resolution: {integrity: sha512-1H/brmHcYWxrYauzk8X7z1EkwRuCmwHGXNVgyuZgKj1sSvaa/LHrUCr1A6rJp09xy7Jj67UJKO6PNc12Jofxvg==}
-    engines: {node: v26.13.1}
-    hasBin: true
-    peerDependencies:
-      '@distilled.cloud/cloudflare': ^1.0.0-rc.18
-      '@effect/platform-node': '>=4.1.5'
-      '@r_masseater/masseater-utils': '>=0.1.1'
-      effect: ^4.1.2
 
   '@r_masseater/y8-linux-x64-gnu@0.7.3':
     resolution: {integrity: sha512-VbPbbbkJvykZ/6bkYN5XVdNbhFR8MRdS35+kztleleXNSemw8Vr5bftDgiZ/FBXsUlg4QaEmbUIioIjwxITPDA==}
@@ -9694,7 +9684,7 @@ snapshots:
   '@r_masseater/fu4@0.3.6(21437725559766d3119cc0e217032693)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils': 0.1.2(d4ba61e37529d80ef05f8b50c6005200)
+      '@r_masseater/masseater-utils': 0.1.4(d4ba61e37529d80ef05f8b50c6005200)
       effect: 4.1.7
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)
@@ -9736,7 +9726,7 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/masseater-utils@0.1.2(85b5af85d0fd146f5b43682862782b0d)':
+  '@r_masseater/masseater-utils@0.1.4(85b5af85d0fd146f5b43682862782b0d)':
     optionalDependencies:
       '@alchemy.run/cloudflare': 2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(alchemy@2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(ws@8.22.1))(effect@4.1.7)(typescript@7.1.0-beta)
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -9753,7 +9743,7 @@ snapshots:
       react: 19.3.1
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.1.0-beta)(vitest@5.1.1)(yaml@2.9.1)
 
-  '@r_masseater/masseater-utils@0.1.2(d4ba61e37529d80ef05f8b50c6005200)':
+  '@r_masseater/masseater-utils@0.1.4(d4ba61e37529d80ef05f8b50c6005200)':
     optionalDependencies:
       '@alchemy.run/cloudflare': 2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(alchemy@2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(effect@4.1.7)(ws@8.23.0))(effect@4.1.7)(typescript@7.0.2)
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -9786,7 +9776,7 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
       '@r_masseater/fu4': 0.3.6(21437725559766d3119cc0e217032693)
       '@r_masseater/h56m': 0.3.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1))
-      '@r_masseater/masseater-utils': 0.1.2(d4ba61e37529d80ef05f8b50c6005200)
+      '@r_masseater/masseater-utils': 0.1.4(d4ba61e37529d80ef05f8b50c6005200)
       '@r_masseater/oxlint-plugin-decision': 0.9.1(@effect/platform-node-shared@4.1.7(effect@4.1.7))(effect@4.1.7)(oxlint@1.94.0(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)))
       '@r_masseater/oxlint-typed-rules': 0.6.4(effect@4.1.7)(tsrs@7.1.0-beta.tsrs5)
       '@r_masseater/textlint-rule-preset-ja': 0.3.2(@r_masseater/y8@0.7.3(4121e05f9eef8a3139eafa20f1016812))(effect@4.1.7)(minimatch@11.0.9)
@@ -9906,7 +9896,7 @@ snapshots:
   '@r_masseater/wism@0.4.6(f49b9bef4c62994fb5b3adef16479500)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils': 0.1.2(d4ba61e37529d80ef05f8b50c6005200)
+      '@r_masseater/masseater-utils': 0.1.4(d4ba61e37529d80ef05f8b50c6005200)
       effect: 4.1.7
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)
@@ -9931,13 +9921,6 @@ snapshots:
       - ts-content-mapper
       - utf-8-validate
 
-  '@r_masseater/workers-tracing@0.9.0(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.1.7))(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/masseater-utils@0.1.2(85b5af85d0fd146f5b43682862782b0d))(effect@4.1.7)':
-    dependencies:
-      '@distilled.cloud/cloudflare': 1.0.0-rc.20(effect@4.1.7)
-      '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils': 0.1.2(85b5af85d0fd146f5b43682862782b0d)
-      effect: 4.1.7
-
   '@r_masseater/y8-linux-x64-gnu@0.7.3':
     optional: true
 
@@ -9947,7 +9930,7 @@ snapshots:
   '@r_masseater/y8@0.7.3(4121e05f9eef8a3139eafa20f1016812)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils': 0.1.2(d4ba61e37529d80ef05f8b50c6005200)
+      '@r_masseater/masseater-utils': 0.1.4(d4ba61e37529d80ef05f8b50c6005200)
       effect: 4.1.7
       minimatch: 11.0.9
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)
