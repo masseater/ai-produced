@@ -82,5 +82,7 @@ allowBuilds:
   re2: true
 cargo:
   enabled: true
+catalogPrune: true
+minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
