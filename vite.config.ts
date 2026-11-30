@@ -55,7 +55,7 @@ export default defineConfig({
       skills: ["feature-sliced-design"],
     },
     "GoogleChrome/modern-web-guidance": {
-      commit: "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      commit: "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       root: "skills",
       skills: ["modern-web-guidance"],
     },
