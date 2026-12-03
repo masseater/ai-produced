@@ -11,4 +11,6 @@ runs:
       with:
         cache: ${{ inputs.cache }}
     - shell: bash
-      run: echo "$GITHUB_WORKSPACE/.pnpm/rust/bin" >> "$GITHUB_PATH" # zizmor: ignore[github-env]
+      run: |
+        ln -sfn "$GITHUB_WORKSPACE/.pnpm/rust/bin" /tmp/rust-bin
+        echo /tmp/rust-bin >> "$GITHUB_PATH"

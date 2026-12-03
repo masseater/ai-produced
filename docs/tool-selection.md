@@ -7,7 +7,7 @@
 
 AIは画面操作をしない。クリックやスクリーンショットで操作すると、音楽的な判断より操作の下手さを測る実験になるからである。
 ツールはMCP、スクリプト、プロジェクトファイルだけで操作し、既存のMCPがなければ自作する。
-作業は当初ユーザーのMac（mac-mini、Apple M4、macOS 26.5）で行い、2026-11-15にMacを手放してからはユーザーのWindows PCで行う。
+作業は当初ユーザーのMac（mac-mini・Apple M4・macOS 26.5）で行い、2026-11-15にMacを手放してからはユーザーのWindows PCで行う。
 AIは音を直接聴けないため、書き出した音声を解析して判断する仕組みを別に用意する。
 
 ## DAW
@@ -35,8 +35,8 @@ Surge XTの音色は、songs/001-mou-ikkai/04-reaper/surge.luaが.fxpの中身�
 Surge XT 1.3のOSCには/patch/loadがある。ただし受信は楽器ごとの設定で有効にし、ポートも割り当てる必要がある。読み込みは非同期の予約である。
 ReaPackにも、Surge XTの.fxpをトラックへ読み込むスクリプトは見つからなかった。
 読み込む中身は、.fxpの先頭60バイトを除いた残りである。60バイトは、Surge XTが.fxpを保存するときに書くfxChunkSetCustomの大きさである（src/common/SurgeSynthesizerIO.cpp）。内訳は4バイトの値7つ、28バイトの音色名、4バイトの中身の長さである。
-vst_chunkに渡す枠（中身の長さ、1、中身、8バイトの0）は、2026-10-06にREAPERが書き出したSurge XTの状態と同じ形に合わせたもので、REAPERの仕様書には書かれていない。
-REAPERのAPIにはbase64の関数が無いため、純Luaのiskolbin/lbase64（パブリックドメインとMITの選択制、コミットc261320）を同じフォルダに置いて使う。
+vst_chunkに渡す枠（中身の長さ・1・中身・8バイトの0）は、2026-10-06にREAPERが書き出したSurge XTの状態と同じ形に合わせたもので、REAPERの仕様書には書かれていない。
+REAPERのAPIにはbase64の関数が無いため、純Luaのiskolbin/lbase64（パブリックドメインとMITから選べるライセンスで、コミットc261320を使う）を同じフォルダに置いて使う。
 
 ## 歌声
 
@@ -152,7 +152,7 @@ lyric-timingの残りは、score.tomlとvocal.tsvを動画用のJSONへ変える
 
 ustx-from-vocalはturboegg1145/OpenUtau-MCPと比べた。
 OpenUtau-MCPの.ustx生成は歌詞、長さ、音高だけを読み、ピッチ点とビブラートは固定値、表情曲線は空で書き出す。
-声色（clr）、ポルタメント、ビブラートの量、息継ぎの音符、DiffSingerの曲線（brec、tenc、voic、velc、dyn）は書けない。
+声色（clr）、ポルタメント、ビブラートの量、息継ぎの音符、DiffSingerの曲線（brec・tenc・voic・velc・dyn）は書けない。
 OpenUtau本体のMIDI読み込みも同様に、ノートと歌詞以外を持ち込めない。
 .ustxファイルはpyyamlではなくserde-saphyrで記述されている。
 公式シリアライザ（Ustx.Load/Save）は生成には使わない。`vocal` タスクがtools/openutau-renderの--saveで生成した.ustxを読み込んで保存し直すので、形式の誤りはそこで止まる。生成をC#へ移すと、調声の設定を変えるたびにMacでOpenUtau本体ごとビルドが要る。
@@ -162,7 +162,7 @@ mix-metrics と tempo-octave は現在、tools/audio クレートのバイナリ
 ラウドネス、ラウドネス範囲、真のピークは、libebur128 の移植版である ebur128 クレートから取得される。
 テスト信号では、ffmpeg の ebur128 フィルターと同等の積分ラウドネスと真のピークが得られ、ラウドネス範囲は 0.1 LU 低かった。
 --judge オプションは、C ライブラリを使用せずに Opus をエンコードする Rust クレートが存在しないため、引き続き ffmpeg を用いて Opus にエンコードされる。
-比較のために Python の librosa は実行されていない。そのためクレートのテストでは、既知の応答を持つ信号（-23 dBFS の 1 kHz 正弦波、既知のテンポのドラムパターン、無音後の定常トーン）に対して tools を検証している。
+比較のために Python の librosa は実行されていない。そのためクレートのテストでは、既知の応答を持つ信号（-23 dBFS の 1 kHz 正弦波・既知のテンポのドラムパターン・無音後の定常トーン）に対して tools を検証している。
 帯域の比率はessentiaのEnergyBandRatioでも求められるが、参照曲の分析と同じSTFTと帯の区切りで比べる必要があるため、librosaと同じSTFTから計算する形を続ける。essentiaはAGPLで、導入も別に要る。
 
 tools/のmidi-rppとtempo-octaveは、追加時のコミットに既存の手段と比べた結果がある。MIDIソースを扱えないreathonは採らなかった。
@@ -198,7 +198,7 @@ MuScriptorのベースは、採った音の8割が正解の1オクターブ下�
 smallはCPUで126秒の曲を約100秒で採る。mediumはその約2倍かかり、smallより良くならなかった。
 
 tools/transcribeは、既定でMuScriptorのsmallを使い、無音の音を消す処理を足す。transcription-scoreはmir_evalのノート一致を移植したもので、正解のMIDIと比べる。
-2026-11-15に、採譜のツールをPythonから移した。MuScriptorは、smallをONNXに変換したもの（Hugging Faceのunifolia/muscriptor-small-onnx、リビジョンを固定）をtractで動かす。出力はONNX Runtimeと約1e-5以内で一致する。mediumにはONNXへの変換が無いため、使えるのはsmallだけである。Basic Pitchは、モデルを同梱したRustへの移植のbasic-pitch-rsで動かす。
+2026-11-15に、採譜のツールをPythonから移した。MuScriptorは、smallをONNXに変換したもの（Hugging Faceのunifolia/muscriptor-small-onnxをリビジョンを固定して使う）をtractで動かす。出力はONNX Runtimeと約1e-5以内で一致する。mediumにはONNXへの変換が無いため、使えるのはsmallだけである。Basic Pitchは、モデルを同梱したRustへの移植のbasic-pitch-rsで動かす。
 YourMT3+は推論にPyTorchが要るため使うのをやめた。ピアノはMuScriptor smallでもほぼ同じ値が出る（0.883に対して0.870）。
 MuScriptorの重みはCC BY-NC 4.0で、非商用の分析に限って使う。
 

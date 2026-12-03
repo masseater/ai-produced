@@ -19,7 +19,7 @@ tags: [shiino-mirin]
 
 ## URL
 
-[YouTube](https://www.youtube.com/watch?v=ajCNiYXje7E)、[ニコニコ動画](https://www.nicovideo.jp/watch/sm41194918)
+[YouTube](https://www.youtube.com/watch?v=ajCNiYXje7E)と[ニコニコ動画](https://www.nicovideo.jp/watch/sm41194918)
 
 ## 解析数値
 
