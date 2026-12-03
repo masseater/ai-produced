@@ -11,8 +11,8 @@ registry: https://npm.flatt.tech/
 catalogMode: prefer
 
 catalog:
-  "@r_masseater/msch": 0.93.0
-  "@r_masseater/masseater-utils": 0.1.4
+  "@r_masseater/msch": 0.120.12
+  "@r_masseater/masseater-utils": 0.9.1
   "@cloudflare/workers-types": 5.20261129.1
   "@effect/platform-node": 4.1.7
   "@yarnpkg/parsers": 3.1.0
@@ -65,6 +65,7 @@ overrides:
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
   postcss-selector-parser@<6.1.5: ^6.1.5 # exit: unused
   katex@>=0.11.0 <0.18.2: ^0.19.0 # exit: unused
+  ws@>=8.0.0 <8.23.0: ^8.23.0 # exit: unused
 peerDependencyRules:
   allowAny:
     - vite

@@ -1,3 +1,6 @@
 # claude-harness
 
-Hooks and gates that Claude Code runs in this repository: pnpm blocking, post-edit fallow checks, the stop gate and the template release notice.
+The Claude Code settings of this repository.
+
+- `src/app/agent-gates` holds the headers helper that `.mcp.json` runs for the Cloudflare MCP servers. Only the SessionStart setup stays in `settings.json`; put any other hook in a plugin.
+- Skills managed in the repository go in this workspace's `skills/`.

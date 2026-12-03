@@ -13,7 +13,7 @@ export default defineConfig({
   ...repositoryConfig({
     workspace,
     textlint: {
-      kanji: [
+      properNouns: [
         "外国電子決済手段",
         "電子決済手段等取引業",
         "前払式支払手段",
@@ -24,7 +24,6 @@ export default defineConfig({
         "電気通信利用役務",
         "特定業務委託事業者",
       ],
-      rules: { "@r_masseater/preset-ja": { "no-taigendome": false } },
     },
   }),
   skills: {
