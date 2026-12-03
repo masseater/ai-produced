@@ -60,7 +60,7 @@ export default defineConfig({
       skills: ["modern-web-guidance"],
     },
     "masseater/skills": {
-      commit: "b1b6613275422c7788e804e5dbec877544d92747",
+      commit: "9279c1a5ada3e7e2ffd878dcd77df841c819cc44",
       root: "plugins/masseater-skills/skills",
       skills: "all",
     },
