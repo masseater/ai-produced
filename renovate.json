@@ -4,24 +4,12 @@
     "config:recommended",
     "security:minimumReleaseAgeNpm",
     ":semanticCommits",
-    "group:allNonMajor",
-    "github>masseater/ecosystems//libs/vite-plus-adopt/renovate",
-    "github>masseater/ecosystems//libs/msch/renovate"
+    "github>masseater/ecosystems//libs/msch/renovate",
+    "github>masseater/ecosystems//libs/vite-plus-adopt/renovate"
   ],
   "automerge": true,
   "ignoreTests": true,
   "packageRules": [
-    {
-      "matchPackageNames": [
-        "effect",
-        "@effect/**",
-        "!@effect/tsgo",
-        "alchemy",
-        "@alchemy.run/**",
-        "@distilled.cloud/**"
-      ],
-      "groupName": "effect and alchemy"
-    },
     {
       "matchDepTypes": ["pnpm-workspace.overrides"],
       "matchUpdateTypes": ["major"],
@@ -35,24 +23,6 @@
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["masseater/ecosystems"],
       "enabled": false
-    },
-    {
-      "description": "masseater/skills と masseater/ecosystems はマージのたびに全リポへ digest の PR を出し、ジョブの同時実行枠を埋める。1 日 1 回にまとめる。",
-      "matchDepNames": ["masseater/skills", "masseater/ecosystems"],
-      "groupName": "masseater digests",
-      "schedule": ["* 4 * * *"]
-    }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": [
-        "uses: (?<depName>masseater/ecosystems)/\\.github/shared-actions/[a-z-]+@(?<currentDigest>[0-9a-f]{40})"
-      ],
-      "currentValueTemplate": "main",
-      "datasourceTemplate": "git-refs",
-      "packageNameTemplate": "https://github.com/{{{depName}}}"
     }
   ],
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
