@@ -263,8 +263,8 @@ catalogs:
       specifier: 2.0.0-beta.88
       version: 2.0.0-beta.88
     '@distilled.cloud/cloudflare':
-      specifier: 1.0.0-rc.21
-      version: 1.0.0-rc.21
+      specifier: 1.0.0-rc.23
+      version: 1.0.0-rc.23
     '@effect/atom-react':
       specifier: 4.2.0
       version: 4.2.0
@@ -369,7 +369,7 @@ importers:
         version: 2.0.0-beta.88(@cloudflare/workers-types@5.20261129.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@7.0.2)
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
-        version: 1.0.0-rc.21(effect@4.2.0)
+        version: 1.0.0-rc.23(effect@4.2.0)
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.2.0(effect@4.2.0)(redis@6.2.1)
@@ -958,11 +958,6 @@ packages:
     peerDependencies:
       effect: ~4.1.7
 
-  '@distilled.cloud/aws4signer@1.0.0-rc.21':
-    resolution: {integrity: sha512-Eiz1Vi2sauBpTmks43+WYByuRp9XojZPxej0GNq381yGL/HUNZaKJ3dGZjXBDq0O4LpubiiJNstN/mFw2sn4sg==}
-    peerDependencies:
-      effect: ~4.1.7
-
   '@distilled.cloud/aws4signer@1.0.0-rc.23':
     resolution: {integrity: sha512-cwNd6dkUxHPK6pWPsJrlszzp+QZmXomNSH+HF03SKtkFuLjMYu92WV/X6uTlCyUkm7kbnDxRQ5sGpnQCm9SNwg==}
     peerDependencies:
@@ -973,18 +968,8 @@ packages:
     peerDependencies:
       effect: ~4.1.7
 
-  '@distilled.cloud/cloudflare@1.0.0-rc.21':
-    resolution: {integrity: sha512-mLXZKLgyEN9+YPalrknhn+KIBd/NaoB20F+mdK1VFwKMpgHos4P9MPlVa5QGzC6Ygb3nsMu3/2B4YI00pmQzrg==}
-    peerDependencies:
-      effect: ~4.1.7
-
   '@distilled.cloud/cloudflare@1.0.0-rc.23':
     resolution: {integrity: sha512-7V/Ks5d5BI/gxiNia7IHevyQQdOUVMFvzSU/GvxAcbWijgSI0wz84oUkcWS8+NmnOhcw9nb/yBJU4ldbdI86Rg==}
-    peerDependencies:
-      effect: ~4.1.7
-
-  '@distilled.cloud/core@1.0.0-rc.21':
-    resolution: {integrity: sha512-sBgERjO2HmIamaifw6HPiueE0kC7p4o8MLKgkDorG8uJDSC3nNuvmuj81RPMkyfFrDFKn5pFLNIcA125ONEW+w==}
     peerDependencies:
       effect: ~4.1.7
 
@@ -995,11 +980,6 @@ packages:
 
   '@distilled.cloud/iceberg@1.0.0-rc.23':
     resolution: {integrity: sha512-R69oW90+u7r7bw3tYJ1yKhpdugT7qQHLlOAE2JVI5IpJd+7RE7HF26AgBMTANUdo2ZTCS/Qzb1ztmwQUsub6rw==}
-    peerDependencies:
-      effect: ~4.1.7
-
-  '@distilled.cloud/s3@1.0.0-rc.21':
-    resolution: {integrity: sha512-4RDOCThfXyp/BMFxHnlY121RaoZlM2DcRxkOCIamyLdcxJdXNQBl4tLqzvNZXDLUzV1vmaJgmFvT22LDEtFqrA==}
     peerDependencies:
       effect: ~4.1.7
 
@@ -8673,11 +8653,6 @@ snapshots:
       '@distilled.cloud/core': 1.0.0-rc.23(effect@4.2.0)
       effect: 4.2.0
 
-  '@distilled.cloud/aws4signer@1.0.0-rc.21(effect@4.2.0)':
-    dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.21(effect@4.2.0)
-      effect: 4.2.0
-
   '@distilled.cloud/aws4signer@1.0.0-rc.23(effect@4.2.0)':
     dependencies:
       '@distilled.cloud/core': 1.0.0-rc.23(effect@4.2.0)
@@ -8689,20 +8664,10 @@ snapshots:
       '@distilled.cloud/s3': 1.0.0-rc.23(effect@4.2.0)
       effect: 4.2.0
 
-  '@distilled.cloud/cloudflare@1.0.0-rc.21(effect@4.2.0)':
-    dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.21(effect@4.2.0)
-      '@distilled.cloud/s3': 1.0.0-rc.21(effect@4.2.0)
-      effect: 4.2.0
-
   '@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.0)':
     dependencies:
       '@distilled.cloud/core': 1.0.0-rc.23(effect@4.2.0)
       '@distilled.cloud/s3': 1.0.0-rc.23(effect@4.2.0)
-      effect: 4.2.0
-
-  '@distilled.cloud/core@1.0.0-rc.21(effect@4.2.0)':
-    dependencies:
       effect: 4.2.0
 
   '@distilled.cloud/core@1.0.0-rc.23(effect@4.2.0)':
@@ -8712,12 +8677,6 @@ snapshots:
   '@distilled.cloud/iceberg@1.0.0-rc.23(effect@4.2.0)':
     dependencies:
       '@distilled.cloud/core': 1.0.0-rc.23(effect@4.2.0)
-      effect: 4.2.0
-
-  '@distilled.cloud/s3@1.0.0-rc.21(effect@4.2.0)':
-    dependencies:
-      '@distilled.cloud/aws4signer': 1.0.0-rc.21(effect@4.2.0)
-      '@distilled.cloud/core': 1.0.0-rc.21(effect@4.2.0)
       effect: 4.2.0
 
   '@distilled.cloud/s3@1.0.0-rc.23(effect@4.2.0)':
