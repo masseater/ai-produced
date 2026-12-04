@@ -1,31 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "security:minimumReleaseAgeNpm",
-    ":semanticCommits",
     "github>masseater/ecosystems//libs/msch/renovate",
     "github>masseater/ecosystems//libs/vite-plus-adopt/renovate"
   ],
   "automerge": true,
   "ignoreTests": true,
-  "packageRules": [
-    {
-      "matchDepTypes": ["pnpm-workspace.overrides"],
-      "matchUpdateTypes": ["major"],
-      "enabled": false
-    },
-    {
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "/^(?:[7-9]|[1-9][0-9]+)\\.[0-9]+\\.[0-9]+(?:-(?:beta|rc)[0-9.]*)?$/"
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["masseater/ecosystems"],
-      "enabled": false
-    }
-  ],
-  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
-  "rollbackPrs": false,
-  "timezone": "Asia/Tokyo"
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"]
 }
