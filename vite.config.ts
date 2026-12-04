@@ -36,7 +36,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      commit: "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -59,7 +59,7 @@ export default defineConfig({
       skills: ["modern-web-guidance"],
     },
     "masseater/skills": {
-      commit: "9279c1a5ada3e7e2ffd878dcd77df841c819cc44",
+      commit: "7c91ab38710fd2b849ee371396605754b351a8b4",
       root: "plugins/masseater-skills/skills",
       skills: "all",
     },
@@ -79,7 +79,7 @@ export default defineConfig({
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "shadcn-ui/ui": {
-      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      commit: "4057453399be6b9737a1645da46a78acc415c93a",
       root: "skills",
       skills: ["shadcn"],
     },

@@ -18,7 +18,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/update-branches@84db2ae27a546787e20e79490a796fab145872f1
+      - uses: masseater/ecosystems/.github/shared-actions/update-branches@c4ffff1d0cefa802249d21f2fb7e7ef4c97f9d1e
 
   ci-telemetry:
     needs: [update]
@@ -28,6 +28,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@84db2ae27a546787e20e79490a796fab145872f1
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@c4ffff1d0cefa802249d21f2fb7e7ef4c97f9d1e
         with:
           github-token: ${{ github.token }}
