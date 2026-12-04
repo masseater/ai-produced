@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
-      - uses: masseater/ecosystems/.github/shared-actions/verify@84db2ae27a546787e20e79490a796fab145872f1
+      - uses: masseater/ecosystems/.github/shared-actions/verify@c4ffff1d0cefa802249d21f2fb7e7ef4c97f9d1e
         with:
           github-token: ${{ github.token }}
 
