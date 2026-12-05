@@ -14,6 +14,7 @@ export default defineConfig({
     workspace,
     commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
     usage: { endpoint: "https://telemetry.masseater.dev" },
+    overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
   }),
   skills: {
     "better-auth/skills": {
