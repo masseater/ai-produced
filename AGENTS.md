@@ -1,6 +1,6 @@
 # ai-produced
 
-Follow `masseater-style`, a skill in masseater/skills that says which skills to load in each situation. `vp install` puts the skills in `.agents/skills/`.
+Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/skills](github:masseater/skills) that says which skills to load in each situation. The project settings of Claude Code enable that plugin and `mstyle-principles`, and `vp install` puts the other skills in `.agents/skills/`.
 
 An AI makes songs here with the same steps a Vocaloid producer takes. Each piece lives in `songs/<number>-<name>/` with the products of each step and a log.md, and `docs/songs.md` describes the layout.
 

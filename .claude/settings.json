@@ -19,17 +19,20 @@
         "repo": "masseater/masseater.dev"
       }
     },
-    "cc-jev-teacher": {
+    "masseater": {
       "source": {
         "source": "github",
-        "repo": "masseater/cc-jev-teacher"
+        "repo": "masseater/skills"
       }
     }
   },
   "enabledPlugins": {
     "kogane@masseater-dev": true,
     "watashi@masseater-dev": true,
-    "cc-jev-teacher@cc-jev-teacher": true
+    "cc-jev-teacher@masseater": true,
+    "principle-md@masseater": true,
+    "mstyle@masseater": true,
+    "mstyle-principles@masseater": true
   },
   "hooks": {
     "SessionStart": [
