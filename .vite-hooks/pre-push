@@ -1,3 +1,0 @@
-git lfs pre-push "$@"
-vp exec msch --pre-push
-vp run verify

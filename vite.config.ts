@@ -12,19 +12,8 @@ const workspace = await workspaceSettings({
 export default defineConfig({
   ...repositoryConfig({
     workspace,
-    textlint: {
-      properNouns: [
-        "外国電子決済手段",
-        "電子決済手段等取引業",
-        "前払式支払手段",
-        "犯罪収益移転防止法",
-        "事業者間取引適正化等法",
-        "個人情報保護法",
-        "特定商取引法",
-        "電気通信利用役務",
-        "特定業務委託事業者",
-      ],
-    },
+    commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+    usage: { endpoint: "https://telemetry.masseater.dev" },
   }),
   skills: {
     "better-auth/skills": {
@@ -57,11 +46,6 @@ export default defineConfig({
       commit: "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       root: "skills",
       skills: ["modern-web-guidance"],
-    },
-    "masseater/skills": {
-      commit: "7c91ab38710fd2b849ee371396605754b351a8b4",
-      root: "plugins/masseater-skills/skills",
-      skills: "all",
     },
     "mkosir/typescript-style-guide": {
       commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
