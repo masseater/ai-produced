@@ -1,4 +1,4 @@
-import { audition } from "#/features/audition-mix/index.ts";
-import { runTask } from "#/shared/lib/task.ts";
+import { audition } from "#/audition-mix/index.ts";
+import { runTask } from "#/task.ts";
 
 runTask(audition);

@@ -8,23 +8,23 @@ publish.workspace = true
 
 [[bin]]
 name = "mora-check"
-path = "src/app/mora_check.rs"
+path = "src/bin/mora_check.rs"
 
 [[bin]]
 name = "lyric-timing"
-path = "src/app/lyric_timing.rs"
+path = "src/bin/lyric_timing.rs"
 
 [[bin]]
 name = "midi-rpp"
-path = "src/app/midi_rpp.rs"
+path = "src/bin/midi_rpp.rs"
 
 [[bin]]
 name = "score-midi"
-path = "src/app/score_midi.rs"
+path = "src/bin/score_midi.rs"
 
 [[bin]]
 name = "ustx-from-vocal"
-path = "src/app/ustx_from_vocal.rs"
+path = "src/bin/ustx_from_vocal.rs"
 
 [dependencies]
 anyhow = "=1.0.105"

@@ -1,5 +1,10 @@
-pub mod features;
-pub mod shared;
+pub mod audio_file;
+pub mod describe_vocal_sections;
+pub mod find_tempo_octave;
+pub mod measure_mix;
+pub mod statistics;
+#[cfg(test)]
+pub mod test_signal;
 
-pub use shared::audio_file::{Decoded, decode};
-pub use shared::statistics::{mean, percentile, round};
+pub use audio_file::{Decoded, decode};
+pub use statistics::{mean, percentile, round};

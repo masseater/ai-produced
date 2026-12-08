@@ -8,11 +8,11 @@ publish.workspace = true
 
 [[bin]]
 name = "transcribe"
-path = "src/app/transcribe.rs"
+path = "src/bin/transcribe.rs"
 
 [[bin]]
 name = "transcription-score"
-path = "src/app/transcription_score.rs"
+path = "src/bin/transcription_score.rs"
 
 [dependencies]
 anyhow = "=1.0.105"

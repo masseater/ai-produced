@@ -1,4 +1,4 @@
-import { render } from "#/features/render-vocal/index.ts";
-import { runTask } from "#/shared/lib/task.ts";
+import { render } from "#/render-vocal/index.ts";
+import { runTask } from "#/task.ts";
 
 runTask(render);

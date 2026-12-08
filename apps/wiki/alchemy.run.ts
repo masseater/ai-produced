@@ -5,6 +5,7 @@ import { Effect } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./alchemy.app-name.ts";
 
+/** @hime5 wiki.alchemy-run.wiki */
 const wiki = Website.Vite("Wiki", {
   env: { AI: Workers.AI() },
   observability: { enabled: true },

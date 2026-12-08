@@ -5,13 +5,14 @@
   "description": "TanStack Start helpers for the API router, API routes and the typed API client.",
   "type": "module",
   "exports": {
-    "./api-client": "./src/shared/lib/api-client.ts",
-    "./api-router": "./src/shared/lib/api-router.server.ts",
-    "./api-route": "./src/shared/lib/api-route.ts",
-    "./router": "./src/shared/lib/router.ts"
+    "./api-client": "./src/api-client.ts",
+    "./api-router": "./src/api-router.server.ts",
+    "./api-route": "./src/api-route.ts",
+    "./router": "./src/router.ts"
   },
   "dependencies": {
     "@elysiajs/eden": "catalog:stack",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-ssr-query": "catalog:",

@@ -17,10 +17,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
-      - uses: masseater/ecosystems/.github/shared-actions/verify@c4ffff1d0cefa802249d21f2fb7e7ef4c97f9d1e
+      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
         with:
-          github-token: ${{ github.token }}
+          cache: "true"
+          save: "false"
+          session-path: "true"
+          native: "false"
+          tools: "true"
+          rust-cache: "false"
+          sccache: "false"
+          telemetry: "false"
+      - uses: masseater/ecosystems/.github/shared-actions/verify@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        with:
+          task: ci
+          full-history: "false"
+          save-caches: "true"
+          share: "true"
+          shard: "0"
+          shards: "1"
 
   wake:
     needs: verify
@@ -32,5 +46,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        with:
+          cache: "true"
+          save: "false"
+          session-path: "true"
+          native: "false"
+          tools: ""
+          rust-cache: "false"
+          sccache: "false"
+          telemetry: "false"
       - run: vp exec msch-wake
