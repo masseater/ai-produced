@@ -8,15 +8,15 @@ publish.workspace = true
 
 [[bin]]
 name = "mix-metrics"
-path = "src/app/mix_metrics.rs"
+path = "src/bin/mix_metrics.rs"
 
 [[bin]]
 name = "tempo-octave"
-path = "src/app/tempo_octave.rs"
+path = "src/bin/tempo_octave.rs"
 
 [[bin]]
 name = "vocal-sections"
-path = "src/app/vocal_sections.rs"
+path = "src/bin/vocal_sections.rs"
 
 [dependencies]
 anyhow = "=1.0.105"

@@ -5,17 +5,17 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/app/styles.css",
+    "css": "src/styles.css",
     "baseColor": "zinc",
     "cssVariables": true,
     "prefix": ""
   },
   "aliases": {
-    "components": "#/shared/ui",
-    "hooks": "#/shared/lib",
-    "lib": "#/shared/lib",
+    "components": "#/ui",
+    "hooks": "#/lib",
+    "lib": "#/lib",
     "utils": "@workspace/ui/lib/utils",
-    "ui": "#/shared/ui"
+    "ui": "#/ui"
   },
   "iconLibrary": "lucide"
 }

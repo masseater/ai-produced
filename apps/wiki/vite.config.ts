@@ -15,7 +15,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      srcDirectory: "src/app",
+      srcDirectory: "src",
       router: { generatedRouteTree: "generated/routeTree.gen.ts" },
     }),
     viteReact(),

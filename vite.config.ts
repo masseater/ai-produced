@@ -1,21 +1,33 @@
 import { repositoryConfig } from "@r_masseater/msch/config";
-import { decisionRules, remotionRules, tracedRules } from "@r_masseater/msch/lint";
-import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-const workspace = await workspaceSettings({
-  root: import.meta.dirname,
-  ruleSets: { decision: decisionRules, traced: tracedRules, remotion: remotionRules },
-  dependencySets: {},
-});
-
 export default defineConfig({
-  ...repositoryConfig({
-    workspace,
-    commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+  ...(await repositoryConfig({
+    root: import.meta.dirname,
     usage: { endpoint: "https://telemetry.masseater.dev" },
-    overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
-  }),
+    fallow: {
+      production: true,
+      ignoreDependencies: ["@effect/language-service"],
+      ignoreExports: [{ file: "**/generated/**", exports: ["*"] }],
+      overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
+      duplicates: { ignore: ["**/generated/**"] },
+      health: { ignore: ["**/generated/**"] },
+      framework: [
+        {
+          name: "tanstack-start",
+          enablers: ["@tanstack/react-start"],
+          entryPointRole: "runtime",
+          entryPoints: [
+            "src/{router,start,client,server}.{ts,tsx}",
+            "src/server/index.{ts,tsx}",
+            "src/routes/**/*.{ts,tsx}",
+          ],
+          alwaysUsed: ["src/generated/routeTree.gen.ts"],
+        },
+      ],
+      rules: { "coverage-gaps": "off" },
+    },
+  })),
   skills: {
     "better-auth/skills": {
       commit: "20c9e88a5c007461a703f1c213572b073196113e",
@@ -53,11 +65,6 @@ export default defineConfig({
       root: "skills",
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
-    "nanaism/yomiyasu": {
-      commit: "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
-      root: "skills",
-      skills: ["yomiyasu"],
-    },
     "obra/superpowers": {
       commit: "22f0b463e7a5e579904dd6211a520321035526f7",
       root: "skills",
@@ -70,5 +77,5 @@ export default defineConfig({
     },
     "./docs/skills": { skills: "all" },
   },
-  msch: { workspaceAgentsMd: true },
+  msch: {},
 });

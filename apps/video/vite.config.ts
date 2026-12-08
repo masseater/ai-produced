@@ -1,25 +1,20 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  msch: {
-    lint: {
-      overrides: [{ files: ["**"], use: ["remotion"] }],
-    },
-  },
   run: {
     tasks: {
       studio: {
         command:
-          "remotion studio src/app/index.ts --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
+          "remotion studio src/index.ts --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
         cache: false,
       },
       render: {
         command:
-          "remotion render src/app/index.ts MouIkkai --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
+          "remotion render src/index.ts MouIkkai --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
         cache: false,
       },
       timing:
-        "cargo run -q -p song --bin lyric-timing -- ../../songs/001-mou-ikkai/02-composition/score.toml ../../songs/001-mou-ikkai/02-composition/generated/vocal.tsv src/pages/mou-ikkai/generated/mou-ikkai.json",
+        "cargo run -q -p song --bin lyric-timing -- ../../songs/001-mou-ikkai/02-composition/score.toml ../../songs/001-mou-ikkai/02-composition/generated/vocal.tsv src/mou-ikkai/generated/mou-ikkai.json",
     },
   },
 });
