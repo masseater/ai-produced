@@ -7,6 +7,7 @@ export class TaskFailed extends taggedError<TaskFailed, { readonly brand: unique
   { message: Schema.String },
 ) {}
 
+/** @hime5 mou-ikkai.task-failed.expectation */
 export type Expectation = Readonly<{ holds: boolean; message: string }>;
 
 export const expect = (expectation: Expectation): Effect.Effect<void, TaskFailed> => {

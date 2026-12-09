@@ -3,12 +3,18 @@ import { Option } from "effect";
 import { SIXTEENTHS_PER_BAR, SIXTEENTHS_PER_BEAT } from "#/mou-ikkai/song";
 import type { Section } from "#/mou-ikkai/song";
 
+/** @hime5 video.plan.treatment */
 export type Treatment = "loop" | "verse" | "build" | "chorus" | "chop" | "bridge";
+/** @hime5 video.plan.palette-name */
 export type PaletteName = "ink" | "paper" | "rec" | "signal" | "ash";
+/** @hime5 video.plan.layout-name */
 export type LayoutName = "center" | "topLeft" | "bottomRight" | "vertical" | "tile";
+/** @hime5 video.plan.layout-by */
 export type LayoutBy = "cut" | "bar" | "line";
+/** @hime5 video.plan.silence */
 export type Silence = "none" | "lastBeat" | "lastBar";
 
+/** @hime5 video.plan.plan */
 export type Plan = Readonly<{
   treatment: Treatment;
   palettes: readonly PaletteName[];

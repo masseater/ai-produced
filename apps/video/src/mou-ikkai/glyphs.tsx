@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
+/** @hime5 video.glyphs.tone */
 export type Tone = "sung" | "now" | "ahead";
+/** @hime5 video.glyphs.size */
 export type Size = "chop" | "card" | "tile" | "line-xl" | "line-lg" | "line-md" | "line-sm";
 
 /** @hime5 video.glyphs.tones */
@@ -21,6 +23,7 @@ const sizes: Readonly<Record<Size, string>> = {
   "line-sm": "text-line-sm",
 };
 
+/** @hime5 video.glyphs.glyphs-props */
 export type GlyphsProps = Readonly<{ text: string; tone: Tone; size: Size }>;
 
 export const Glyphs = ({ text, tone, size }: GlyphsProps): ReactNode => (

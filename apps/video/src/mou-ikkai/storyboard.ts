@@ -13,6 +13,7 @@ import type { LayoutName, PaletteName, Plan, Treatment } from "#/mou-ikkai/plan"
 import { DURATION_IN_FRAMES, frameOf, SIXTEENTHS_PER_BAR, song } from "#/mou-ikkai/song";
 import type { Line, Section } from "#/mou-ikkai/song";
 
+/** @hime5 video.storyboard.lyrics-shot */
 export type LyricsShot = Readonly<{
   kind: "lyrics";
   from: number;
@@ -26,10 +27,13 @@ export type LyricsShot = Readonly<{
   ordinal: number;
 }>;
 
+/** @hime5 video.storyboard.silence-shot */
 export type SilenceShot = Readonly<{ kind: "silence"; from: number; to: number; section: string }>;
 
+/** @hime5 video.storyboard.shot */
 export type Shot = LyricsShot | SilenceShot;
 
+/** @hime5 video.storyboard.span */
 type Span = Readonly<{
   section: Section;
   plan: Plan;

@@ -1,5 +1,6 @@
 import data from "#/mou-ikkai/generated/mou-ikkai.json";
 
+/** @hime5 video.song.mora */
 export type Mora = Readonly<{
   text: string;
   kind: string;
@@ -8,8 +9,10 @@ export type Mora = Readonly<{
   hook: number;
 }>;
 
+/** @hime5 video.song.word */
 export type Word = Readonly<{ text: string; morae: readonly number[] }>;
 
+/** @hime5 video.song.line */
 export type Line = Readonly<{
   section: string;
   index: number;
@@ -19,8 +22,10 @@ export type Line = Readonly<{
   morae: readonly Mora[];
 }>;
 
+/** @hime5 video.song.section */
 export type Section = Readonly<{ name: string; startBar: number; bars: number }>;
 
+/** @hime5 video.song.song-shape */
 export type Song = Readonly<{
   bpm: number;
   beatsPerBar: number;

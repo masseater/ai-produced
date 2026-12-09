@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { DURATION_IN_FRAMES, frameOf, song } from "#/mou-ikkai/song";
 import type { Line } from "#/mou-ikkai/song";
 
+/** @hime5 video.moment.moment */
 export type Moment = Readonly<{
   line: Line;
   mora: number;
@@ -10,6 +11,7 @@ export type Moment = Readonly<{
   sounding: boolean;
 }>;
 
+/** @hime5 video.moment.entry */
 type Entry = Readonly<{
   line: Line;
   mora: number;

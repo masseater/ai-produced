@@ -1,5 +1,7 @@
+/** @hime5 start.api-route.request-handler */
 export type RequestHandler = (context: Readonly<{ request: Request }>) => Promise<Response>;
 
+/** @hime5 start.api-route.api-handlers */
 export type ApiHandlers = Readonly<
   Record<"GET" | "POST" | "PUT" | "PATCH" | "DELETE", RequestHandler>
 >;

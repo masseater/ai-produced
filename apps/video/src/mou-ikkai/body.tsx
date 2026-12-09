@@ -36,6 +36,7 @@ const directionOf = (shot: LyricsShot): Direction => {
   return "across";
 };
 
+/** @hime5 video.body.body-props */
 export type BodyProps = Readonly<{ shot: LyricsShot; moment: Moment }>;
 
 export const Body = ({ shot, moment }: BodyProps): ReactNode =>

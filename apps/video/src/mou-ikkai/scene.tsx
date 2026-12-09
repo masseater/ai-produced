@@ -34,6 +34,7 @@ const layoutOf = (shot: LyricsShot, moment: Moment): string => {
   return layouts[shot.layout];
 };
 
+/** @hime5 video.scene.scene-props */
 export type SceneProps = Readonly<{ shot: LyricsShot; moment: Moment; frame: number }>;
 
 export const Scene = ({ shot, moment, frame }: SceneProps): ReactNode => {

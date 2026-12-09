@@ -27,6 +27,7 @@ const toneOf = (position: number, sung: number): Tone => {
   return "ahead";
 };
 
+/** @hime5 video.hook-row.hook-row-props */
 export type HookRowProps = Readonly<{ sung: number; size: Size }>;
 
 export const HookRow = ({ sung, size }: HookRowProps): ReactNode => (

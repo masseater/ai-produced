@@ -3,6 +3,7 @@ import frontMatter from "front-matter";
 
 import type { WikiPage } from "./types.ts";
 
+/** @hime5 wiki.pages-server.attributes */
 const Attributes = Schema.Struct({
   title: Schema.optional(Schema.String),
   artist: Schema.optional(Schema.String),

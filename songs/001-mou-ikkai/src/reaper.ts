@@ -18,6 +18,7 @@ const MAC = "/Applications/REAPER.app/Contents/MacOS/REAPER";
 /** @hime5 mou-ikkai.reaper.windows */
 const WINDOWS = String.raw`C:\Program Files\REAPER (x64)\reaper.exe`;
 
+/** @hime5 mou-ikkai.reaper.script */
 export type Script = Readonly<{ lua: string; done: string; seconds: number; cwd: string }>;
 
 /** @hime5 mou-ikkai.reaper.reaper-path */
