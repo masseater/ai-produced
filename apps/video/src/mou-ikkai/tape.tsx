@@ -37,6 +37,7 @@ const fillOf = (until: number, played: number): string => {
   return "bg-(--dim)";
 };
 
+/** @hime5 video.tape.tape-props */
 export type TapeProps = Readonly<{ elapsed: number }>;
 
 export const Tape = ({ elapsed }: TapeProps): ReactNode => {

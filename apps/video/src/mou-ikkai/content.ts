@@ -4,6 +4,7 @@ import type { Moment } from "#/mou-ikkai/moment";
 import type { Line } from "#/mou-ikkai/song";
 import type { LyricsShot } from "#/mou-ikkai/storyboard";
 
+/** @hime5 video.content.content */
 export type Content = "hook" | "chop" | "line";
 
 /** @hime5 video.content.not-hook */

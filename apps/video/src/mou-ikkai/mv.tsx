@@ -7,6 +7,7 @@ import { momentAt } from "#/mou-ikkai/moment";
 import { Scene } from "#/mou-ikkai/scene";
 import { shotAt } from "#/mou-ikkai/storyboard";
 
+/** @hime5 video.mv.mou-ikkai-props */
 export type MouIkkaiProps = Readonly<{ audio: string }>;
 
 export const MouIkkai = ({ audio }: MouIkkaiProps): ReactNode => {

@@ -16,7 +16,9 @@ const DOTNET_INSTALL = "https://builds.dotnet.microsoft.com/dotnet/scripts/v1/do
 const SDK_VERSION_COLUMN = 0;
 const sdkVersion = field(SDK_VERSION_COLUMN);
 
+/** @hime5 mou-ikkai.dotnet.sdk */
 type Sdk = Readonly<{ command: string; env: Readonly<Record<string, string>> }>;
+/** @hime5 mou-ikkai.dotnet.choice */
 export type Choice = Readonly<{ when: boolean; value: string; otherwise: string }>;
 
 export const pick = (choice: Choice): string => {

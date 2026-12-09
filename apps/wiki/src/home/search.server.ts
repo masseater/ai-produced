@@ -38,6 +38,7 @@ const RESULT_LIMIT = 10;
 /** @hime5 wiki.search-server.section-pattern */
 const SECTION_PATTERN = /^## /mu;
 
+/** @hime5 wiki.search-server.passage */
 export type Passage = Readonly<{
   id: string;
   section: PageSummary["section"];
@@ -45,7 +46,9 @@ export type Passage = Readonly<{
   title: string;
   text: string;
 }>;
+/** @hime5 wiki.search-server.search-hit */
 export type SearchHit = Passage & Readonly<{ score: number }>;
+/** @hime5 wiki.search-server.vector */
 type Vector = readonly number[];
 
 const passagesOf = (page: PageSummary & Readonly<{ body: string }>): readonly Passage[] =>

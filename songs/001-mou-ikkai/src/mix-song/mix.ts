@@ -42,6 +42,7 @@ const LOUDNESS_WORD = 1;
 const keyOf = field(COLUMN.key);
 const valueOf = field(COLUMN.value);
 
+/** @hime5 mou-ikkai.mix.drum */
 type Drum = Readonly<{ name: string; expression: string; seconds: number; filter: string }>;
 
 const stereo = (envelope: string): string => `${NOISE}*${envelope}|${WIDE}*${envelope}`;
@@ -196,8 +197,10 @@ const balance = Effect.gen(function* balance() {
   yield* machine.write(machine.join(here, "render", "gains.tsv"), table);
 });
 
+/** @hime5 mou-ikkai.mix.master-spec */
 type Master = Readonly<{ lufs: number; lowShelf: string; highShelf: string }>;
 
+/** @hime5 mou-ikkai.mix.round */
 type Round = Readonly<{ done: boolean; threshold: string }>;
 
 const settingOf =

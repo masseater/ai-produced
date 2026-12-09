@@ -22,6 +22,7 @@ import { TaskFailed } from "#/task-failed.ts";
 /** @hime5 mou-ikkai.task.exit-success */
 const EXIT_SUCCESS = 0;
 
+/** @hime5 mou-ikkai.task.command */
 export type Command = Readonly<{
   command: string;
   args: readonly string[];
@@ -29,6 +30,7 @@ export type Command = Readonly<{
   env?: Readonly<Record<string, string>>;
 }>;
 
+/** @hime5 mou-ikkai.task.output */
 type Output = Readonly<{ stdout: string; stderr: string }>;
 
 export class Machine extends Context.Service<

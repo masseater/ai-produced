@@ -12,6 +12,7 @@ const PAGE_PATTERN = /^\/docs\/wiki\/(?<section>works|topics)\/(?<name>[^/]+?)(?
 /** @hime5 wiki.links.repository-blob */
 const REPOSITORY_BLOB = "https://github.com/masseater/ai-produced/blob/main";
 
+/** @hime5 wiki.links.resolved-link */
 export type ResolvedLink =
   | Readonly<{ kind: "page"; section: string; name: string }>
   | Readonly<{ kind: "external"; href: string }>;

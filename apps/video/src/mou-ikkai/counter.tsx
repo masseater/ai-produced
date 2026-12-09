@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 /** @hime5 video.counter.digits */
 const DIGITS = 2;
 
+/** @hime5 video.counter.counter-props */
 export type CounterProps = Readonly<{ hook: number }>;
 
 export const Counter = ({ hook }: CounterProps): ReactNode => (

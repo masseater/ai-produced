@@ -40,6 +40,7 @@ const NO_CLOSURES = 0;
 /** @hime5 mou-ikkai.render.here */
 const here = import.meta.dirname;
 
+/** @hime5 mou-ikkai.render.settings-spec */
 type Settings = Readonly<{
   singerPattern: string;
   singerType: string;
@@ -57,6 +58,7 @@ const settings: Config.Config<Settings> = Config.all({
   phonemizer: Config.String("PHONEMIZER").pipe(Config.withDefault("")),
 });
 
+/** @hime5 mou-ikkai.render.paths */
 type Paths = Readonly<{
   song: string;
   repo: string;

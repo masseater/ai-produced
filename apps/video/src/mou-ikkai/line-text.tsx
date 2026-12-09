@@ -5,6 +5,7 @@ import type { Size, Tone } from "#/mou-ikkai/glyphs";
 import { Glyphs } from "#/mou-ikkai/glyphs";
 import type { Line, Word } from "#/mou-ikkai/song";
 
+/** @hime5 video.line-text.fit */
 type Fit = Readonly<{ maxChars: number; size: Size }>;
 
 /** @hime5 video.line-text.directions */
@@ -52,6 +53,7 @@ const sizeOf = (line: Line, direction: Direction): Size => {
   );
 };
 
+/** @hime5 video.line-text.line-text-props */
 export type LineTextProps = Readonly<{ line: Line; mora: number; direction: Direction }>;
 
 export const LineText = ({ line, mora, direction }: LineTextProps): ReactNode => (

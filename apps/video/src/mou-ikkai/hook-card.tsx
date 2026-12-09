@@ -6,6 +6,7 @@ import { HookRow } from "#/mou-ikkai/hook-row";
 /** @hime5 video.hook-card.tiles */
 const TILES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"] as const;
 
+/** @hime5 video.hook-card.hook-card-props */
 export type HookCardProps = Readonly<{ sung: number; tiled: boolean }>;
 
 export const HookCard = ({ sung, tiled }: HookCardProps): ReactNode => {
