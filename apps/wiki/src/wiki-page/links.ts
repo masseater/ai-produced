@@ -1,4 +1,4 @@
-import { Option } from "effect";
+import { Option, String as Str, pipe } from "effect";
 
 /** @hime5 wiki.links.origin */
 const ORIGIN = "https://wiki.invalid";
@@ -6,8 +6,20 @@ const ORIGIN = "https://wiki.invalid";
 /** @hime5 wiki.links.wiki-root */
 const WIKI_ROOT = "/docs/wiki/";
 
-/** @hime5 wiki.links.page-pattern */
-const PAGE_PATTERN = /^\/docs\/wiki\/(?<section>works|topics)\/(?<name>[^/]+?)(?:\/index)?\.md$/u;
+/** @hime5 wiki.links.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
+
+/** @hime5 wiki.links.index-suffix */
+const INDEX_SUFFIX = "/index";
+
+/** @hime5 wiki.links.start-index */
+const START = 0;
+
+/** @hime5 wiki.links.path-parts */
+const PATH_PARTS = 2;
+
+/** @hime5 wiki.links.sections */
+const SECTIONS: ReadonlySet<string> = new Set(["works", "topics"]);
 
 /** @hime5 wiki.links.repository-blob */
 const REPOSITORY_BLOB = "https://github.com/masseater/ai-produced/blob/main";
@@ -17,18 +29,37 @@ export type ResolvedLink =
   | Readonly<{ kind: "page"; section: string; name: string }>
   | Readonly<{ kind: "external"; href: string }>;
 
-const pageOf = (pathname: string): Option.Option<ResolvedLink> =>
-  Option.liftThrowable(decodeURIComponent)(pathname).pipe(
-    Option.flatMapNullishOr((decoded) => PAGE_PATTERN.exec(decoded)),
-    Option.flatMapNullishOr((match) => match.groups),
-    Option.flatMap((groups) =>
-      Option.all({
-        section: Option.fromNullishOr(groups["section"]),
-        name: Option.fromNullishOr(groups["name"]),
-      }),
-    ),
-    Option.map(({ section, name }) => ({ kind: "page", section, name }) as const),
+const withoutSuffix =
+  (suffix: string) =>
+  (value: string): string => {
+    if (Str.endsWith(suffix)(value)) {
+      return Str.slice(START, value.length - suffix.length)(value);
+    }
+    return value;
+  };
+
+const parsePagePath = (decoded: string): Option.Option<ResolvedLink> => {
+  if (!Str.startsWith(WIKI_ROOT)(decoded) || !Str.endsWith(MARKDOWN_EXTENSION)(decoded)) {
+    return Option.none();
+  }
+  const segments = pipe(
+    Str.slice(WIKI_ROOT.length)(decoded),
+    withoutSuffix(MARKDOWN_EXTENSION),
+    withoutSuffix(INDEX_SUFFIX),
+    Str.split("/"),
   );
+  if (segments.length !== PATH_PARTS) {
+    return Option.none();
+  }
+  const [section = "", name = ""] = segments;
+  if (!SECTIONS.has(section) || Str.isEmpty(name)) {
+    return Option.none();
+  }
+  return Option.some({ kind: "page", section, name } as const);
+};
+
+const pageOf = (pathname: string): Option.Option<ResolvedLink> =>
+  Option.liftThrowable(decodeURIComponent)(pathname).pipe(Option.flatMap(parsePagePath));
 
 export const resolveLink = ({
   href,

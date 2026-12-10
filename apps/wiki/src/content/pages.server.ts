@@ -1,5 +1,7 @@
-import { Array as Arr, Option, Record, Schema, pipe } from "effect";
+import { Array as Arr, Option, Record, Schema, String as Str, pipe } from "effect";
 import frontMatter from "front-matter";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { toString as textOf } from "mdast-util-to-string";
 
 import type { WikiPage } from "./types.ts";
 
@@ -19,33 +21,70 @@ const sources = import.meta.glob<string>("../../../../docs/wiki/{works/*/index,t
   eager: true,
 });
 
-/** @hime5 wiki.pages-server.source-pattern */
-const SOURCE_PATTERN =
-  /\/docs\/wiki\/(?<source>(?<section>works|topics)\/(?<name>[^/]+?)(?:\/index)?\.md)$/u;
+/** @hime5 wiki.pages-server.wiki-marker */
+const WIKI_MARKER = "/docs/wiki/";
 
-/** @hime5 wiki.pages-server.heading-pattern */
-const HEADING_PATTERN = /^# (?<heading>.+)$/mu;
+/** @hime5 wiki.pages-server.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
 
-const sourceGroup = (path: string, name: string): Option.Option<string> =>
-  Option.fromNullishOr(SOURCE_PATTERN.exec(path)).pipe(
-    Option.flatMapNullishOr((match) => match.groups),
-    Option.flatMapNullishOr((groups) => groups[name]),
-  );
+/** @hime5 wiki.pages-server.index-suffix */
+const INDEX_SUFFIX = "/index";
 
-const headingOf = (body: string): Option.Option<string> =>
-  Option.fromNullishOr(HEADING_PATTERN.exec(body)).pipe(
-    Option.flatMapNullishOr((match) => match.groups),
-    Option.flatMapNullishOr((groups) => groups["heading"]),
-  );
+/** @hime5 wiki.pages-server.heading-depth */
+const HEADING_DEPTH = 1;
+
+/** @hime5 wiki.pages-server.start-index */
+const START = 0;
+
+/** @hime5 wiki.pages-server.path-parts */
+const PATH_PARTS = 2;
 
 const isSection = Schema.is(Schema.Literals(["works", "topics"]));
 
+const withoutSuffix =
+  (suffix: string) =>
+  (value: string): string => {
+    if (Str.endsWith(suffix)(value)) {
+      return Str.slice(START, value.length - suffix.length)(value);
+    }
+    return value;
+  };
+
+const parseSource = (
+  path: string,
+): Option.Option<Readonly<{ section: "works" | "topics"; name: string; source: string }>> =>
+  pipe(
+    Str.lastIndexOf(WIKI_MARKER)(path),
+    Option.map((index) => Str.slice(index + WIKI_MARKER.length)(path)),
+    Option.filter(Str.endsWith(MARKDOWN_EXTENSION)),
+    Option.flatMap((source) => {
+      const segments = pipe(
+        source,
+        withoutSuffix(MARKDOWN_EXTENSION),
+        withoutSuffix(INDEX_SUFFIX),
+        Str.split("/"),
+      );
+      if (segments.length !== PATH_PARTS) {
+        return Option.none();
+      }
+      const [section = "", name = ""] = segments;
+      if (!isSection(section) || Str.isEmpty(name)) {
+        return Option.none();
+      }
+      return Option.some({ section, name, source });
+    }),
+  );
+
+const headingOf = (body: string): Option.Option<string> =>
+  pipe(
+    fromMarkdown(body).children,
+    Arr.findFirst((node) => node.type === "heading" && node.depth === HEADING_DEPTH),
+    Option.map((heading) => Str.trim(textOf(heading))),
+    Option.filter(Str.isNonEmpty),
+  );
+
 const toPage = ([path, raw]: readonly [string, string]): Option.Option<WikiPage> =>
-  Option.all({
-    section: sourceGroup(path, "section").pipe(Option.filter(isSection)),
-    name: sourceGroup(path, "name"),
-    source: sourceGroup(path, "source"),
-  }).pipe(
+  parseSource(path).pipe(
     Option.map(({ section, name, source }) => {
       const { attributes, body } = frontMatter(raw);
       const decoded = decodeAttributes(attributes);

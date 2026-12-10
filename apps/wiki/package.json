@@ -19,6 +19,8 @@
     "effect": "catalog:stack",
     "elysia": "catalog:stack",
     "front-matter": "catalog:",
+    "mdast-util-from-markdown": "catalog:",
+    "mdast-util-to-string": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-markdown": "catalog:",
