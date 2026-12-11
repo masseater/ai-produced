@@ -67,7 +67,7 @@ const parseSource = (
       if (segments.length !== PATH_PARTS) {
         return Option.none();
       }
-      const [section = "", name = ""] = segments;
+      const [section, name = ""] = segments;
       if (!isSection(section) || Str.isEmpty(name)) {
         return Option.none();
       }

@@ -70,16 +70,20 @@ const sectionText = (slice: string): string => {
   return trimmed;
 };
 
+const startOffsetOf = (
+  position: Readonly<{ start: Readonly<{ offset?: number }> }> | undefined,
+): Option.Option<number> =>
+  pipe(
+    Option.fromUndefinedOr(position),
+    Option.flatMap(({ start }) => Option.fromUndefinedOr(start.offset)),
+  );
+
 const sectionsOf = (body: string): readonly string[] => {
   const starts = pipe(
     fromMarkdown(body).children,
     Arr.filter((node) => node.type === "heading" && node.depth === SECTION_DEPTH),
-    Arr.filterMap((node) => {
-      if (node.position === undefined) {
-        return Option.none();
-      }
-      return Option.fromUndefinedOr(node.position.start.offset);
-    }),
+    Arr.map((node) => startOffsetOf(node.position)),
+    Arr.getSomes,
   );
   const boundaries = Arr.dedupe([START_OFFSET, ...starts, body.length]);
   return pipe(

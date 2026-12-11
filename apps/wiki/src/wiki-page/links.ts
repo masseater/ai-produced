@@ -51,7 +51,7 @@ const parsePagePath = (decoded: string): Option.Option<ResolvedLink> => {
   if (segments.length !== PATH_PARTS) {
     return Option.none();
   }
-  const [section = "", name = ""] = segments;
+  const [section, name = ""] = segments;
   if (!SECTIONS.has(section) || Str.isEmpty(name)) {
     return Option.none();
   }
