@@ -71,7 +71,7 @@ const sectionText = (slice: string): string => {
 };
 
 const startOffsetOf = (
-  position: Readonly<{ start: Readonly<{ offset?: number }> }> | undefined,
+  position: Readonly<{ start: Readonly<{ offset?: number | undefined }> }> | undefined,
 ): Option.Option<number> =>
   pipe(
     Option.fromUndefinedOr(position),
