@@ -1,5 +1,8 @@
+import { Schema } from "effect";
+
 /** @hime5 wiki.types.section */
-export type Section = "works" | "topics";
+export const SectionSchema = Schema.Literals(["works", "topics"]);
+export type Section = typeof SectionSchema.Type;
 
 /** @hime5 wiki.types.page-summary */
 export type PageSummary = Readonly<{

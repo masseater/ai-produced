@@ -8,11 +8,13 @@ import {
   Effect,
   Layer,
   Number as Num,
+  Option,
   Order,
   String as Str,
   Struct,
   pipe,
 } from "effect";
+import { fromMarkdown } from "mdast-util-from-markdown";
 
 import type { PageSummary } from "#/content";
 import { wikiPages } from "#/content/index.server";
@@ -35,8 +37,17 @@ const QUERY_PREFIX = "task: search result | query: ";
 /** @hime5 wiki.search-server.result-limit */
 const RESULT_LIMIT = 10;
 
-/** @hime5 wiki.search-server.section-pattern */
-const SECTION_PATTERN = /^## /mu;
+/** @hime5 wiki.search-server.section-depth */
+const SECTION_DEPTH = 2;
+
+/** @hime5 wiki.search-server.section-prefix */
+const SECTION_PREFIX = "## ";
+
+/** @hime5 wiki.search-server.start-offset */
+const START_OFFSET = 0;
+
+/** @hime5 wiki.search-server.next-boundary */
+const NEXT_BOUNDARY = 1;
 
 /** @hime5 wiki.search-server.passage */
 export type Passage = Readonly<{
@@ -51,12 +62,41 @@ export type SearchHit = Passage & Readonly<{ score: number }>;
 /** @hime5 wiki.search-server.vector */
 type Vector = readonly number[];
 
+const sectionText = (slice: string): string => {
+  const trimmed = Str.trim(slice);
+  if (Str.startsWith(SECTION_PREFIX)(trimmed)) {
+    return Str.trim(Str.slice(SECTION_PREFIX.length)(trimmed));
+  }
+  return trimmed;
+};
+
+const startOffsetOf = (
+  position: Readonly<{ start: Readonly<{ offset?: number | undefined }> }> | undefined,
+): Option.Option<number> =>
+  pipe(
+    Option.fromUndefinedOr(position),
+    Option.flatMap(({ start }) => Option.fromUndefinedOr(start.offset)),
+  );
+
+const sectionsOf = (body: string): readonly string[] => {
+  const starts = pipe(
+    fromMarkdown(body).children,
+    Arr.filter((node) => node.type === "heading" && node.depth === SECTION_DEPTH),
+    Arr.map((node) => startOffsetOf(node.position)),
+    Arr.getSomes,
+  );
+  const boundaries = Arr.dedupe([START_OFFSET, ...starts, body.length]);
+  return pipe(
+    Arr.dropRight(boundaries, NEXT_BOUNDARY),
+    Arr.map((start, index) => Str.slice(start, boundaries[index + NEXT_BOUNDARY])(body)),
+    Arr.map(sectionText),
+    Arr.filter(Str.isNonEmpty),
+  );
+};
+
 const passagesOf = (page: PageSummary & Readonly<{ body: string }>): readonly Passage[] =>
   pipe(
-    page.body,
-    Str.split(SECTION_PATTERN),
-    Arr.map(Str.trim),
-    Arr.filter(Str.isNonEmpty),
+    sectionsOf(page.body),
     Arr.map((text, index) => ({
       id: `${page.slug}#${index}`,
       section: page.section,

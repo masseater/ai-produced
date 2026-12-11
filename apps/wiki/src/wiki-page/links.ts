@@ -1,13 +1,12 @@
-import { Option } from "effect";
+import { Option, String as Str, pipe } from "effect";
+
+import { parseWikiRelativePath } from "#/content";
 
 /** @hime5 wiki.links.origin */
 const ORIGIN = "https://wiki.invalid";
 
 /** @hime5 wiki.links.wiki-root */
 const WIKI_ROOT = "/docs/wiki/";
-
-/** @hime5 wiki.links.page-pattern */
-const PAGE_PATTERN = /^\/docs\/wiki\/(?<section>works|topics)\/(?<name>[^/]+?)(?:\/index)?\.md$/u;
 
 /** @hime5 wiki.links.repository-blob */
 const REPOSITORY_BLOB = "https://github.com/masseater/ai-produced/blob/main";
@@ -17,18 +16,17 @@ export type ResolvedLink =
   | Readonly<{ kind: "page"; section: string; name: string }>
   | Readonly<{ kind: "external"; href: string }>;
 
-const pageOf = (pathname: string): Option.Option<ResolvedLink> =>
-  Option.liftThrowable(decodeURIComponent)(pathname).pipe(
-    Option.flatMapNullishOr((decoded) => PAGE_PATTERN.exec(decoded)),
-    Option.flatMapNullishOr((match) => match.groups),
-    Option.flatMap((groups) =>
-      Option.all({
-        section: Option.fromNullishOr(groups["section"]),
-        name: Option.fromNullishOr(groups["name"]),
-      }),
-    ),
-    Option.map(({ section, name }) => ({ kind: "page", section, name }) as const),
+const parsePagePath = (decoded: string): Option.Option<ResolvedLink> =>
+  pipe(
+    Option.some(decoded),
+    Option.filter(Str.startsWith(WIKI_ROOT)),
+    Option.map(Str.slice(WIKI_ROOT.length)),
+    Option.flatMap(parseWikiRelativePath),
+    Option.map(({ section, name }): ResolvedLink => ({ kind: "page", section, name })),
   );
+
+const pageOf = (pathname: string): Option.Option<ResolvedLink> =>
+  Option.liftThrowable(decodeURIComponent)(pathname).pipe(Option.flatMap(parsePagePath));
 
 export const resolveLink = ({
   href,
