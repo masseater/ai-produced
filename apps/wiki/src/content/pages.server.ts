@@ -3,7 +3,8 @@ import frontMatter from "front-matter";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString as textOf } from "mdast-util-to-string";
 
-import type { WikiPage } from "./types.ts";
+import { parseWikiRelativePath } from "./page-path.ts";
+import type { Section, WikiPage } from "./types.ts";
 
 /** @hime5 wiki.pages-server.attributes */
 const Attributes = Schema.Struct({
@@ -24,55 +25,20 @@ const sources = import.meta.glob<string>("../../../../docs/wiki/{works/*/index,t
 /** @hime5 wiki.pages-server.wiki-marker */
 const WIKI_MARKER = "/docs/wiki/";
 
-/** @hime5 wiki.pages-server.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
-
-/** @hime5 wiki.pages-server.index-suffix */
-const INDEX_SUFFIX = "/index";
-
 /** @hime5 wiki.pages-server.heading-depth */
 const HEADING_DEPTH = 1;
 
-/** @hime5 wiki.pages-server.start-index */
-const START = 0;
-
-/** @hime5 wiki.pages-server.path-parts */
-const PATH_PARTS = 2;
-
-const isSection = Schema.is(Schema.Literals(["works", "topics"]));
-
-const withoutSuffix =
-  (suffix: string) =>
-  (value: string): string => {
-    if (Str.endsWith(suffix)(value)) {
-      return Str.slice(START, value.length - suffix.length)(value);
-    }
-    return value;
-  };
-
 const parseSource = (
   path: string,
-): Option.Option<Readonly<{ section: "works" | "topics"; name: string; source: string }>> =>
+): Option.Option<Readonly<{ section: Section; name: string; source: string }>> =>
   pipe(
     Str.lastIndexOf(WIKI_MARKER)(path),
     Option.map((index) => Str.slice(index + WIKI_MARKER.length)(path)),
-    Option.filter(Str.endsWith(MARKDOWN_EXTENSION)),
-    Option.flatMap((source) => {
-      const segments = pipe(
-        source,
-        withoutSuffix(MARKDOWN_EXTENSION),
-        withoutSuffix(INDEX_SUFFIX),
-        Str.split("/"),
-      );
-      if (segments.length !== PATH_PARTS) {
-        return Option.none();
-      }
-      const [section, name = ""] = segments;
-      if (!isSection(section) || Str.isEmpty(name)) {
-        return Option.none();
-      }
-      return Option.some({ section, name, source });
-    }),
+    Option.flatMap((source) =>
+      parseWikiRelativePath(source).pipe(
+        Option.map(({ section, name }) => ({ section, name, source })),
+      ),
+    ),
   );
 
 const headingOf = (body: string): Option.Option<string> =>
