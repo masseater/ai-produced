@@ -1,6 +1,7 @@
 import { Option, Schema, String as Str, pipe } from "effect";
 
-import { SectionSchema, type Section } from "./types.ts";
+import type { Section } from "./types.ts";
+import { SectionSchema } from "./types.ts";
 
 /** @hime5 wiki.page-path.markdown-extension */
 const MARKDOWN_EXTENSION = ".md";
@@ -18,8 +19,12 @@ const isSection = Schema.is(SectionSchema);
 
 const stripSuffix =
   (suffix: string) =>
-  (value: string): string =>
-    Str.endsWith(suffix)(value) ? Str.slice(START, value.length - suffix.length)(value) : value;
+  (value: string): string => {
+    if (Str.endsWith(suffix)(value)) {
+      return Str.slice(START, value.length - suffix.length)(value);
+    }
+    return value;
+  };
 
 const toPageTarget = (
   segments: readonly string[],

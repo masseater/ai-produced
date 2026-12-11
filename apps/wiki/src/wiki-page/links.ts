@@ -1,6 +1,6 @@
 import { Option, String as Str, pipe } from "effect";
 
-import { parseWikiRelativePath } from "../content/index.ts";
+import { parseWikiRelativePath } from "#/content";
 
 /** @hime5 wiki.links.origin */
 const ORIGIN = "https://wiki.invalid";
