@@ -38,7 +38,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      commit: "a1a43d22585ad23bc4e51dc45dd70be030315939",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -56,7 +56,7 @@ export default defineConfig({
       skills: ["feature-sliced-design"],
     },
     "GoogleChrome/modern-web-guidance": {
-      commit: "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      commit: "583b65a74d801452949eee62242c1e432b804b1e",
       root: "skills",
       skills: ["modern-web-guidance"],
     },
@@ -66,12 +66,12 @@ export default defineConfig({
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
     "obra/superpowers": {
-      commit: "22f0b463e7a5e579904dd6211a520321035526f7",
+      commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "shadcn-ui/ui": {
-      commit: "4057453399be6b9737a1645da46a78acc415c93a",
+      commit: "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       root: "skills",
       skills: ["shadcn"],
     },
