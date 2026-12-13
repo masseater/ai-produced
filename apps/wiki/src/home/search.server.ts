@@ -141,7 +141,8 @@ const buildVectors = embed(
 /** @hime5 wiki.search-server.passage-index-live */
 const passageIndexLive = Layer.effect(
   PassageIndex,
-  Effect.cachedInvalidateWithTTL(buildVectors, Duration.infinity).pipe(
+  buildVectors.pipe(
+    Effect.cachedInvalidateWithTTL(Duration.infinity),
     Effect.map(([vectors, invalidate]) =>
       PassageIndex.of({ vectors: vectors.pipe(Effect.onError(() => invalidate)) }),
     ),

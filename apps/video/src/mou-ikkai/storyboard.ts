@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Order, pipe } from "effect";
+import { Array as Arr, Number as Num, Option, Order, pipe } from "effect";
 
 import {
   CLOSURE,
@@ -204,4 +204,6 @@ const shotByFrame: readonly Shot[] = pipe(
 const LAST_FRAME = DURATION_IN_FRAMES - NEXT;
 
 export const shotAt = (frame: number): Shot =>
-  Arr.get(shotByFrame, Math.min(Math.max(frame, FIRST), LAST_FRAME)).pipe(Option.getOrThrow);
+  Arr.get(shotByFrame, Num.clamp(frame, { minimum: FIRST, maximum: LAST_FRAME })).pipe(
+    Option.getOrThrow,
+  );

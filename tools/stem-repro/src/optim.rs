@@ -2,7 +2,7 @@ use std::convert::Infallible;
 
 use basin::{
     BoundedCmaEs, BoxBounds, ConstraintDescription, ConstraintSet, Constraints, CostFunction, De,
-    DenseMatrix, Executor, PopulationProgress,
+    DenseMatrix, Executor, OptimizationResult, PopulationProgress,
 };
 
 struct Boxed<F> {
@@ -35,6 +35,18 @@ pub struct Best {
     pub f: f64,
 }
 
+fn best(result: &OptimizationResult<PopulationProgress<Vec<f64>>>) -> anyhow::Result<Best> {
+    let selected = result
+        .selected_record()
+        .ok_or_else(|| anyhow::anyhow!("optimizer selected no point"))?;
+    Ok(Best {
+        x: selected.param.clone(),
+        f: selected
+            .cost
+            .ok_or_else(|| anyhow::anyhow!("optimizer selected a point without a cost"))?,
+    })
+}
+
 pub fn differential_evolution<F: Fn(&[f64]) -> f64>(
     f: F,
     bounds: &[(f64, f64)],
@@ -55,10 +67,7 @@ pub fn differential_evolution<F: Fn(&[f64]) -> f64>(
         .max_iter(max_iter)
         .run()
         .map_err(|e| anyhow::anyhow!("optimizer failed: {e:?}"))?;
-    Ok(Best {
-        x: result.best_param().clone(),
-        f: result.best_cost(),
-    })
+    best(&result)
 }
 
 pub fn cma_es<F: Fn(&[f64]) -> f64>(
@@ -84,10 +93,7 @@ pub fn cma_es<F: Fn(&[f64]) -> f64>(
     .max_iter(max_iter)
     .run()
     .map_err(|e| anyhow::anyhow!("optimizer failed: {e:?}"))?;
-    Ok(Best {
-        x: result.best_param().clone(),
-        f: result.best_cost(),
-    })
+    best(&result)
 }
 
 #[cfg(test)]
