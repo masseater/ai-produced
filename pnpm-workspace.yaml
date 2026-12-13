@@ -63,7 +63,6 @@ overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
   postcss-selector-parser@<6.1.5: ^6.1.5 # exit: unused
-  ws@>=8.0.0 <8.23.0: ^8.23.0 # exit: unused
 peerDependencyRules:
   allowAny:
     - vite
@@ -80,6 +79,8 @@ allowBuilds:
   re2: true
 cargo:
   enabled: true
+patchedDependencies:
+  fallow-type-aware@^3.56.0: patches/fallow-type-aware.patch # exit: npm:fallow-type-aware@>3.57.0
 catalogPrune: true
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
