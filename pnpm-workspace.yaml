@@ -14,7 +14,7 @@ catalog:
   "@r_masseater/masseater-utils": 0.20.1
   "@cloudflare/workers-types": 5.20261129.1
   "@types/node": 26.6.11
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   "@vitejs/plugin-react": 6.3.0
   "@tanstack/intent": 0.5.6
   front-matter: 4.0.2
@@ -38,7 +38,7 @@ catalog:
 catalogs:
   stack:
     "@effect/atom-react": 4.2.0
-    "@effect/tsgo": 0.74.3
+    "@effect/tsgo": 0.78.0
     "@elysiajs/eden": 1.4.9
     "@tanstack/react-query": 5.108.4
     "@tanstack/react-start": 1.170.0
@@ -57,8 +57,8 @@ catalogs:
     remotion: 4.0.548
     tailwindcss: 4.3.5
     typescript: 7.1.0-beta
-    tsrs: 7.1.0-beta.tsrs7
-    vite-plus: 1.9.0
+    tsrs: 7.1.0-rc.3
+    vite-plus: 1.10.0
 overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
