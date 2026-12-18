@@ -33,32 +33,5 @@
     "principle-md@masseater": true,
     "mstyle@masseater": true,
     "mstyle-principles@masseater": true
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh",
-            "timeout": 600,
-            "statusMessage": "依存関係をインストール中"
-          }
-        ]
-      },
-      {
-        "matcher": "startup|resume|clear|compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/.intent/hooks/intent-claude-gate.mjs"],
-            "timeout": 10,
-            "statusMessage": "Loading Intent skill catalog"
-          }
-        ]
-      }
-    ]
   }
 }

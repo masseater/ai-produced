@@ -198,9 +198,6 @@ catalogs:
     '@tailwindcss/vite':
       specifier: 4.3.5
       version: 4.3.5
-    '@tanstack/intent':
-      specifier: 0.5.7
-      version: 0.5.7
     '@tanstack/react-router':
       specifier: 1.171.0
       version: 1.171.0
@@ -344,9 +341,6 @@ importers:
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.173.0(246c40a030ab1ead127bab53b99eb56d)
-      '@tanstack/intent':
-        specifier: 'catalog:'
-        version: 0.5.7
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
