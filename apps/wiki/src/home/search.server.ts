@@ -1,5 +1,5 @@
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
-import { runWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/workers-ai";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
+import { runWorkersAi } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
 import { env } from "cloudflare:workers";
 import {
   Array as Arr,

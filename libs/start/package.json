@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@elysiajs/eden": "catalog:stack",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-ssr-query": "catalog:",
