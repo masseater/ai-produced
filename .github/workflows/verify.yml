@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/setup@7b4930075eee826c98e7fefbe50c3d7b2aa7406f
         with:
           cache: "true"
           save: "false"
@@ -27,7 +27,7 @@ jobs:
           rust-cache: "false"
           sccache: "false"
           telemetry: "false"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/verify@7b4930075eee826c98e7fefbe50c3d7b2aa7406f
         with:
           task: ci
           full-history: "false"
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/setup@7b4930075eee826c98e7fefbe50c3d7b2aa7406f
         with:
           cache: "true"
           save: "false"
