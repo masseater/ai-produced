@@ -15,7 +15,7 @@ catalog:
   "@r_masseater/workers-otel": 0.15.0
   "@cloudflare/workers-types": 5.20261208.1
   "@types/node": 26.6.12
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   "@vitejs/plugin-react": 6.3.1
   front-matter: 4.0.2
   mdast-util-from-markdown: 2.1.0
@@ -38,7 +38,7 @@ catalog:
 catalogs:
   stack:
     "@effect/atom-react": 4.2.1
-    "@effect/tsgo": 0.78.0
+    "@effect/tsgo": 0.78.3
     "@elysiajs/eden": 1.4.9
     "@tanstack/react-query": 5.108.7
     "@tanstack/react-start": 1.170.1
@@ -57,8 +57,8 @@ catalogs:
     remotion: 4.0.549
     tailwindcss: 4.3.5
     typescript: 7.1.0-beta
-    tsrs: 7.1.0-rc.3
-    vite-plus: 1.10.0
+    tsrs: 7.1.0-rc.5
+    vite-plus: 1.11.0
 overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
