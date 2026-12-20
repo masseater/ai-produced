@@ -25,7 +25,7 @@ const auditionWavs = Effect.gen(function* auditionWavs() {
   );
 });
 
-const metricsOf = Effect.fn("metricsOf")(function* metricsOf(wav: string) {
+const metricsOf = Effect.fn(function* metricsOf(wav: string) {
   const machine = yield* Machine;
   const { stdout } = yield* machine.output({
     command: "cargo",

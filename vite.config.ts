@@ -8,10 +8,7 @@ export default defineConfig({
     fallow: {
       production: true,
       ignoreDependencies: ["@effect/language-service"],
-      ignoreExports: [{ file: "**/generated/**", exports: ["*"] }],
       overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
-      duplicates: { ignore: ["**/generated/**"] },
-      health: { ignore: ["**/generated/**"] },
       framework: [
         {
           name: "tanstack-start",

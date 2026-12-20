@@ -99,7 +99,7 @@ const pathsOf = Effect.gen(function* pathsOf() {
   } satisfies Paths;
 });
 
-const build = Effect.fn("build")(function* build(paths: Paths, options: Command) {
+const build = Effect.fn(function* build(paths: Paths, options: Command) {
   const machine = yield* Machine;
   const exists = yield* machine.exists(paths.source);
   if (!exists) {
@@ -135,11 +135,7 @@ const build = Effect.fn("build")(function* build(paths: Paths, options: Command)
   });
 });
 
-const singerOf = Effect.fn("singerOf")(function* singerOf(
-  paths: Paths,
-  options: Command,
-  config: Settings,
-) {
+const singerOf = Effect.fn(function* singerOf(paths: Paths, options: Command, config: Settings) {
   const machine = yield* Machine;
   const { stdout } = yield* machine.output({ ...options, args: [paths.dll, "singers"] });
   yield* Console.log(Str.trimEnd(stdout));
@@ -163,7 +159,7 @@ const singerOf = Effect.fn("singerOf")(function* singerOf(
   );
 });
 
-const score = Effect.fn("score")(function* score(paths: Paths, options: Command, config: Settings) {
+const score = Effect.fn(function* score(paths: Paths, options: Command, config: Settings) {
   const machine = yield* Machine;
   const singer = yield* singerOf(paths, options, config);
   const colors = Option.getOrElse(config.colors, () => singerColumn.colors(singer));
@@ -199,7 +195,7 @@ const score = Effect.fn("score")(function* score(paths: Paths, options: Command,
   });
 });
 
-const sing = Effect.fn("sing")(function* sing(paths: Paths, options: Command, config: Settings) {
+const sing = Effect.fn(function* sing(paths: Paths, options: Command, config: Settings) {
   const machine = yield* Machine;
   const pitch = Arr.filter(["--pitch"], () => Str.isNonEmpty(config.pitch));
   yield* machine.run({
@@ -219,7 +215,7 @@ const sing = Effect.fn("sing")(function* sing(paths: Paths, options: Command, co
   });
 });
 
-const checkClosures = Effect.fn("checkClosures")(function* checkClosures(paths: Paths) {
+const checkClosures = Effect.fn(function* checkClosures(paths: Paths) {
   const machine = yield* Machine;
   const vocal = yield* machine.read(paths.vocal);
   const phonemes = yield* machine.read(paths.phonemes);
@@ -235,7 +231,7 @@ const checkClosures = Effect.fn("checkClosures")(function* checkClosures(paths: 
   });
 });
 
-const loudness = Effect.fn("loudness")(function* loudness(paths: Paths, options: Command) {
+const loudness = Effect.fn(function* loudness(paths: Paths, options: Command) {
   const machine = yield* Machine;
   const { stderr } = yield* machine.output({
     ...options,
