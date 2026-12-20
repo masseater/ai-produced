@@ -30,7 +30,7 @@ const reaperPath = Effect.gen(function* findReaper() {
   return yield* Config.String("REAPER").pipe(Config.withDefault(MAC));
 }).pipe(Effect.mapError((failure) => TaskFailed.make({ message: String(failure) })));
 
-const running = Effect.fn("running")(function* isRunning(cwd: string) {
+const running = Effect.fn(function* isRunning(cwd: string) {
   const machine = yield* Machine;
   if (!machine.windows) {
     return yield* machine.succeeds({ command: "pgrep", args: ["-x", "REAPER"], cwd });
@@ -43,7 +43,7 @@ const running = Effect.fn("running")(function* isRunning(cwd: string) {
   return pipe(stdout, Str.toLowerCase, Str.includes("reaper.exe"));
 });
 
-export const ensureClosed = Effect.fn("ensureClosed")(function* checkClosed(
+export const ensureClosed = Effect.fn(function* checkClosed(
   task: Readonly<{ cwd: string; doing: string }>,
 ) {
   const open = yield* running(task.cwd);
@@ -53,7 +53,7 @@ export const ensureClosed = Effect.fn("ensureClosed")(function* checkClosed(
   });
 });
 
-const session = Effect.fn("session")(function* openSession(script: Script) {
+const session = Effect.fn(function* openSession(script: Script) {
   const machine = yield* Machine;
   const reaper = yield* reaperPath;
   yield* machine.background({
@@ -77,7 +77,7 @@ const unfinished = (script: Script, log: string): string => {
   return `${script.lua} did not finish`;
 };
 
-export const runScript = Effect.fn("runScript")(function* runReaperScript(script: Script) {
+export const runScript = Effect.fn(function* runReaperScript(script: Script) {
   const machine = yield* Machine;
   yield* machine.remove(script.done);
   yield* session(script);

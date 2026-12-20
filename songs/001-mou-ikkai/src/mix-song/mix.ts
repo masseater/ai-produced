@@ -91,7 +91,7 @@ const drums: readonly Drum[] = [
 /** @hime5 mou-ikkai.mix.here */
 const here = `${import.meta.dirname}/../../../../04-reaper`;
 
-const synthesize = Effect.fn("synthesize")(function* synthesize(drum: Drum) {
+const synthesize = Effect.fn(function* synthesize(drum: Drum) {
   const machine = yield* Machine;
   yield* machine.output({
     command: "ffmpeg",
@@ -124,7 +124,7 @@ const integratedLoudness = (report: string): Option.Option<string> =>
     Option.flatMap(Arr.get(LOUDNESS_WORD)),
   );
 
-const lufs = Effect.fn("lufs")(function* lufs(file: string) {
+const lufs = Effect.fn(function* lufs(file: string) {
   const machine = yield* Machine;
   const { stderr } = yield* machine.output({
     command: "ffmpeg",
@@ -147,7 +147,7 @@ const lufs = Effect.fn("lufs")(function* lufs(file: string) {
   );
 });
 
-const pass = Effect.fn("pass")(function* pass(table: string) {
+const pass = Effect.fn(function* pass(table: string) {
   const machine = yield* Machine;
   yield* machine.write(machine.join(here, "render", "pass.tsv"), table);
   yield* runScript({
@@ -175,7 +175,7 @@ const prepare = Effect.gen(function* prepare() {
   yield* Effect.forEach(stale, machine.remove, { concurrency: 1 });
 });
 
-const gainOf = Effect.fn("gainOf")(function* gainOf(row: readonly string[], vocal: number) {
+const gainOf = Effect.fn(function* gainOf(row: readonly string[], vocal: number) {
   const machine = yield* Machine;
   const track = keyOf(row);
   const stem = yield* lufs(machine.join(here, "render", "stems", `${track}.wav`));
@@ -225,7 +225,7 @@ const master = Effect.gen(function* readMaster() {
   } satisfies Master;
 });
 
-const tune = Effect.fn("tune")(function* tune(settings: Master, round: number, threshold: string) {
+const tune = Effect.fn(function* tune(settings: Master, round: number, threshold: string) {
   const machine = yield* Machine;
   const output = machine.join(here, "render", "mou-ikkai-mix.wav");
   yield* machine.remove(output);

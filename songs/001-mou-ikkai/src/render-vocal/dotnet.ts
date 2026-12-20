@@ -55,7 +55,7 @@ const installerCommand = (
   };
 };
 
-const installDotnet = Effect.fn("installDotnet")(function* installDotnet(cwd: string) {
+const installDotnet = Effect.fn(function* installDotnet(cwd: string) {
   const machine = yield* Machine;
   const directory = machine.join(machine.home, ".dotnet");
   const extension = pick({ when: machine.windows, value: ".ps1", otherwise: ".sh" });
@@ -74,7 +74,7 @@ const installDotnet = Effect.fn("installDotnet")(function* installDotnet(cwd: st
   } satisfies Sdk;
 }, Effect.scoped);
 
-export const dotnet = Effect.fn("dotnet")(function* dotnet(cwd: string) {
+export const dotnet = Effect.fn(function* dotnet(cwd: string) {
   const machine = yield* Machine;
   const sdks = yield* machine
     .output({ command: "dotnet", args: ["--list-sdks"], cwd })
