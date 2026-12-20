@@ -86,3 +86,20 @@ catalogPrune: true
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
+  - effect
+  - alchemy
+  - vite-plus
+  - oxlint
+  - oxlint-plugin-eslint
+  - oxfmt
+  - tsrs
+  - vitest
+  - "@effect/*"
+  - "@alchemy.run/*"
+  - "@distilled.cloud/*"
+  - "@voidzero-dev/*"
+  - "@oxlint/*"
+  - "@oxfmt/*"
+  - "@oxc-project/*"
+  - "@tsrs/*"
+  - "@vitest/*"
