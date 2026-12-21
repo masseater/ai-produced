@@ -75,8 +75,6 @@ allowBuilds:
   re2: true
 cargo:
   enabled: true
-patchedDependencies:
-  fallow-type-aware@^3.56.0: patches/fallow-type-aware.patch # exit: npm:fallow-type-aware@>3.57.0
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
