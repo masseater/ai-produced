@@ -332,9 +332,6 @@ overrides:
   postcss-selector-parser@<6.1.5: ^6.1.5
   semver@>=7.0.0 <7.8.6: ^7.8.6
 
-patchedDependencies:
-  fallow-type-aware@^3.56.0: dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f
-
 importers:
 
   .:
@@ -356,7 +353,7 @@ importers:
         version: 3.57.0
       fallow-type-aware:
         specifier: catalog:stack
-        version: 3.57.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-rc.3)
+        version: 3.57.0(tsrs@7.1.0-rc.3)
       tsrs:
         specifier: catalog:stack
         version: 7.1.0-rc.3
@@ -8876,7 +8873,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.12
+      minimatch: 11.0.19
     transitivePeerDependencies:
       - supports-color
 
@@ -13432,7 +13429,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.12
+      minimatch: 11.0.19
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -13516,7 +13513,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fallow-type-aware@3.57.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-rc.3):
+  fallow-type-aware@3.57.0(tsrs@7.1.0-rc.3):
     dependencies:
       typescript: 7.0.2
     optionalDependencies:

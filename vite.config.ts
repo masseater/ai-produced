@@ -23,6 +23,7 @@ export default defineConfig({
         },
       ],
       rules: { "coverage-gaps": "off" },
+      typeAware: { apiEntryPoints: ["vite.config.ts"] },
     },
   })),
   skills: {
