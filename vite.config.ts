@@ -27,14 +27,6 @@ export default defineConfig({
     },
   })),
   skills: {
-    "better-auth/skills": {
-      commit: "20c9e88a5c007461a703f1c213572b073196113e",
-      skills: [
-        "better-auth-best-practices",
-        "better-auth-security-best-practices",
-        "email-and-password-best-practices",
-      ],
-    },
     "cloudflare/skills": {
       commit: "632f781b4a1f889050af7dbf70e83375135ba1ad",
       root: "skills",
