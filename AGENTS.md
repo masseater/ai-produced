@@ -12,7 +12,8 @@ The base stack is TypeScript 7, Effect, Vite+ and Rust.
 
 ## Commands
 
-- `vp run verify` runs every check in this repository, including rustfmt, clippy and the crate tests. The pre-push hook runs the same checks.
+- `vp run verify` runs every check in this repository except the tests, including rustfmt and clippy. The pre-push hook runs the same checks.
+- `vp run ci` runs verify and every test, including the crate tests. The `verify` workflow runs it on each push to main; tests do not run before a push.
 - Run a Rust tool with `cargo run -p <crate> --bin <tool> -- <args>`.
 
 ## Rules

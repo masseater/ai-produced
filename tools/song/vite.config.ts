@@ -1,4 +1,4 @@
-import { cargoTask } from "@workspace/crate-tasks/tasks";
+import { cargoTask, cargoTestTask } from "@workspace/crate-tasks/tasks";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -6,6 +6,7 @@ export default defineConfig({
     tasks: {
       verify: { command: [], dependsOn: ["cargo"] },
       cargo: cargoTask({ crate: "song", root: `${import.meta.dirname}/../..` }),
+      "cargo-test": cargoTestTask({ crate: "song", root: `${import.meta.dirname}/../..` }),
     },
   },
 });

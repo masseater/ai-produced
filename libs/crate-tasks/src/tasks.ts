@@ -4,16 +4,19 @@ export type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
 
 export const rustupToolchain = (root: string): string => `RUSTUP_TOOLCHAIN=${root}/.pnpm/rust`;
 
-const cargoCommands = (crate: string, rust: string): string[] => [
-  `${rust} cargo fmt -p ${crate} --check`,
-  `${rust} cargo clippy -p ${crate} --all-targets --locked -- -D warnings`,
-  `${rust} cargo test -p ${crate} --locked`,
-];
-
-export const cargoTask = ({ crate, root }: Readonly<{ crate: string; root: string }>): Task => ({
-  command: cargoCommands(crate, rustupToolchain(root)),
+const crateTask = (command: readonly string[]): Task => ({
+  command: [...command],
   cache: {
     input: [{ auto: true }, { pattern: "!target/**", base: "workspace" }],
     output: [],
   },
 });
+
+export const cargoTask = ({ crate, root }: Readonly<{ crate: string; root: string }>): Task =>
+  crateTask([
+    `${rustupToolchain(root)} cargo fmt -p ${crate} --check`,
+    `${rustupToolchain(root)} cargo clippy -p ${crate} --all-targets --locked -- -D warnings`,
+  ]);
+
+export const cargoTestTask = ({ crate, root }: Readonly<{ crate: string; root: string }>): Task =>
+  crateTask([`${rustupToolchain(root)} cargo test -p ${crate} --locked`]);
