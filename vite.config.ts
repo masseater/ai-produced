@@ -1,31 +1,25 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
-import { defineConfig } from "vite-plus";
+import { defineConfig } from "@r_masseater/msch";
 
 export default defineConfig({
-  ...(await repositoryConfig({
-    root: import.meta.dirname,
-    usage: { endpoint: "https://telemetry.masseater.dev" },
-    fallow: {
-      production: true,
-      ignoreDependencies: ["@effect/language-service"],
-      overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
-      framework: [
-        {
-          name: "tanstack-start",
-          enablers: ["@tanstack/react-start"],
-          entryPointRole: "runtime",
-          entryPoints: [
-            "src/{router,start,client,server}.{ts,tsx}",
-            "src/server/index.{ts,tsx}",
-            "src/routes/**/*.{ts,tsx}",
-          ],
-          alwaysUsed: ["src/generated/routeTree.gen.ts"],
-        },
-      ],
-      rules: { "coverage-gaps": "off" },
-      typeAware: { apiEntryPoints: ["vite.config.ts"] },
-    },
-  })),
+  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
+  fallow: {
+    production: true,
+    overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
+    framework: [
+      {
+        name: "tanstack-start",
+        enablers: ["@tanstack/react-start"],
+        entryPointRole: "runtime",
+        entryPoints: [
+          "src/{router,start,client,server}.{ts,tsx}",
+          "src/server/index.{ts,tsx}",
+          "src/routes/**/*.{ts,tsx}",
+        ],
+        alwaysUsed: ["src/generated/routeTree.gen.ts"],
+      },
+    ],
+    rules: { "coverage-gaps": "off" },
+  },
   skills: {
     "cloudflare/skills": {
       commit: "632f781b4a1f889050af7dbf70e83375135ba1ad",
@@ -67,5 +61,4 @@ export default defineConfig({
     },
     "./docs/skills": { skills: "all" },
   },
-  msch: {},
 });
