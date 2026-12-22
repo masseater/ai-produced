@@ -1,1 +1,1 @@
-export { audition } from "./audition.ts";
+export { auditionCommand } from "./audition.ts";

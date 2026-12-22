@@ -1,7 +1,8 @@
 import { Array as Arr, Config, Console, Effect, Option, String as Str, pipe } from "effect";
+import { Command as Cli } from "effect/cli";
 
 import { TaskFailed, expect } from "#/task-failed.ts";
-import { Machine, field, rows } from "#/task.ts";
+import { Machine, field, rows, layer } from "#/task.ts";
 import type { Command } from "#/task.ts";
 
 import { dotnet, pick } from "./dotnet.ts";
@@ -258,7 +259,7 @@ const loudness = Effect.fn(function* loudness(paths: Paths, options: Command) {
 });
 
 /** @hime5 mou-ikkai.render.render */
-export const render = Effect.gen(function* render() {
+const render = Effect.gen(function* render() {
   const config = yield* settings.pipe(
     Effect.mapError((failure) => TaskFailed.make({ message: String(failure) })),
   );
@@ -276,3 +277,9 @@ export const render = Effect.gen(function* render() {
   yield* checkClosures(paths);
   yield* loudness(paths, options);
 });
+
+/**
+ * @hime5 mou-ikkai.render.command
+ * @internal
+ */
+export const vocalCommand = Cli.make("vocal", {}, () => render).pipe(Cli.provide(layer));

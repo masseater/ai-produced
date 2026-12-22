@@ -1,4 +1,7 @@
-import { render } from "#/render-vocal/index.ts";
-import { runTask } from "#/task.ts";
+import { start } from "@r_masseater/node-repo/command";
 
-runTask(render);
+import manifest from "#package.json" with { type: "json" };
+
+const { vocalCommand: command } = await import("#/render-vocal/index.ts");
+
+start(manifest, { command });
