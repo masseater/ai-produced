@@ -64,15 +64,23 @@ overrides:
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
   postcss-selector-parser@<6.1.5: ^6.1.5 # exit: unused
   semver@>=7.0.0 <7.8.6: ^7.8.6 # exit: unused
+permissions:
+  "@r_masseater/msch":
+    skills: true
+  "@r_masseater/node-repo":
+    skills: true
+  "@r_masseater/workers-otel":
+    skills: true
+  "@tanstack/react-router":
+    skills: true
+  "@tanstack/react-start":
+    skills: true
+  fallow:
+    skills: true
 allowBuilds:
   "@r_masseater/vite-plus-adopt": true
-  "@ast-grep/cli": true
   esbuild: true
   workerd: true
-  protobufjs: false
-  core-js-pure: false
-  dtrace-provider: false
-  re2: true
 cargo:
   enabled: true
 minimumReleaseAgeExcludePrune: true

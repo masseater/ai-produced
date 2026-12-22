@@ -10,6 +10,7 @@ import {
   Number as Num,
   Option,
   Order,
+  Schema,
   String as Str,
   Struct,
   pipe,
@@ -20,7 +21,7 @@ import type { PageSummary } from "#/content";
 import { wikiPages } from "#/content/index.server";
 
 /** @hime5 wiki.search-server.model */
-const MODEL = "@cf/google/embeddinggemma-300m";
+const MODEL = "@cf/google/embeddinggemma-2";
 
 /** @hime5 wiki.search-server.caller */
 const CALLER = "ai-produced.wiki.search";
@@ -61,6 +62,12 @@ export type Passage = Readonly<{
 export type SearchHit = Passage & Readonly<{ score: number }>;
 /** @hime5 wiki.search-server.vector */
 type Vector = readonly number[];
+
+/** @hime5 wiki.search-server.embedding */
+const Embedding = Schema.Struct({ embedding: Schema.Array(Schema.Finite) });
+
+/** @hime5 wiki.search-server.embeddings */
+const Embeddings = Schema.Struct({ data: Schema.Array(Embedding) });
 
 const sectionText = (slice: string): string => {
   const trimmed = Str.trim(slice);
@@ -114,9 +121,15 @@ const runEmbedding = (batch: readonly string[]): Effect.Effect<readonly Vector[]
     operation: "embeddings",
     model: MODEL,
     caller: CALLER,
-    call: (options) => env.AI.run(MODEL, { text: [...batch] }, options),
+    call: (options) => env.AI.run(MODEL, { input: [...batch] }, options),
   }).pipe(
-    Effect.map((output) => output.data),
+    Effect.flatMap(Schema.decodeUnknownEffect(Embeddings)),
+    Effect.map(({ data }) =>
+      pipe(
+        data,
+        Arr.map(({ embedding }) => embedding),
+      ),
+    ),
     Effect.orDie,
   );
 
