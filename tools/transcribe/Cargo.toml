@@ -17,13 +17,13 @@ path = "src/bin/transcription_score.rs"
 [dependencies]
 anyhow = "=1.0.105"
 audio = { path = "../audio" }
-basic-pitch-rs = "=0.2.0"
+basic-pitch-rs = "=0.2.1"
 clap = { version = "=4.6.10", features = ["derive"] }
 hf-hub = { version = "=1.0.0", features = ["blocking"] }
 midly = "=0.5.3"
 num-traits = "=0.2.19"
 serde_json = { version = "=1.0.157", features = ["preserve_order"] }
-tract-onnx = "=0.23.11"
+tract-onnx = "=0.23.12"
 
 [dev-dependencies]
 hound = "=3.5.1"

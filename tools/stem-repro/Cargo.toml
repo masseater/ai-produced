@@ -10,13 +10,13 @@ publish.workspace = true
 anyhow = "=1.0.105"
 ar = "=0.9.0"
 audio = { path = "../audio" }
-basin = "=4.1.0"
+basin = "=4.2.0"
 clack-extensions = { version = "=0.2.0", features = ["clack-host", "params", "state"] }
 clack-host = "=0.2.0"
 clap = { version = "=4.6.10", features = ["derive"] }
 ebur128 = "=0.1.11"
 hound = "=3.5.1"
-indexmap = { version = "=2.14.2", features = ["serde"] }
+indexmap = { version = "=2.15.0", features = ["serde"] }
 liblzma = "=0.4.9"
 midly = "=0.5.3"
 ndarray = "=0.17.2"
@@ -31,7 +31,7 @@ serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["preserve_order"] }
 sha2 = "=0.11.3"
 sonara = { git = "https://github.com/kkollsga/sonara", rev = "15fb81d34e4e6ca856508e5520a84b1a4ab42b6e", version = "0.3.6" }
-tar = "=0.4.46"
+tar = "=0.4.47"
 
 [lints]
 workspace = true
