@@ -1,6 +1,6 @@
 import type { UserConfig } from "vite-plus";
 
-export type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
+type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
 
 export const rustupToolchain = (root: string): string => `RUSTUP_TOOLCHAIN=${root}/.pnpm/rust`;
 

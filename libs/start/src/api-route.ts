@@ -1,10 +1,8 @@
 /** @hime5 start.api-route.request-handler */
-export type RequestHandler = (context: Readonly<{ request: Request }>) => Promise<Response>;
+type RequestHandler = (context: Readonly<{ request: Request }>) => Promise<Response>;
 
 /** @hime5 start.api-route.api-handlers */
-export type ApiHandlers = Readonly<
-  Record<"GET" | "POST" | "PUT" | "PATCH" | "DELETE", RequestHandler>
->;
+type ApiHandlers = Readonly<Record<"GET" | "POST" | "PUT" | "PATCH" | "DELETE", RequestHandler>>;
 
 export const apiHandlers = (
   app: Readonly<{ handle: (request: Request) => Promise<Response> }>,
