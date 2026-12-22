@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Config,

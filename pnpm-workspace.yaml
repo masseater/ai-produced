@@ -11,7 +11,7 @@ catalogMode: prefer
 
 catalog:
   "@r_masseater/msch": 0.191.4
-  "@r_masseater/masseater-utils": 0.20.1
+  "@r_masseater/node-repo": 0.17.2
   "@r_masseater/workers-otel": 0.15.0
   "@cloudflare/workers-types": 5.20261208.1
   "@types/node": 26.6.12
