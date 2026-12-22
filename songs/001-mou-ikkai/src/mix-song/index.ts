@@ -1,1 +1,1 @@
-export { mix } from "./mix.ts";
+export { mixCommand } from "./mix.ts";

@@ -1,7 +1,8 @@
 import { Array as Arr, Console, Effect, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { ensureClosed, runScript } from "#/reaper.ts";
-import { Machine } from "#/task.ts";
+import { Machine, layer } from "#/task.ts";
 
 /** @hime5 mou-ikkai.audition.timeout-seconds */
 const TIMEOUT_SECONDS = 1800;
@@ -44,7 +45,7 @@ const clean = Effect.gen(function* clean() {
 });
 
 /** @hime5 mou-ikkai.audition.audition */
-export const audition = Effect.gen(function* audition() {
+const audition = Effect.gen(function* audition() {
   const machine = yield* Machine;
   yield* clean;
   yield* ensureClosed({ cwd: here, doing: "auditioning" });
@@ -60,3 +61,11 @@ export const audition = Effect.gen(function* audition() {
   yield* Console.log(Str.trimEnd(table));
   yield* machine.write(machine.join(here, "render", "audition", "metrics.tsv"), table);
 });
+
+/**
+ * @hime5 mou-ikkai.audition.command
+ * @internal
+ */
+export const auditionCommand = Command.make("audition", {}, () => audition).pipe(
+  Command.provide(layer),
+);

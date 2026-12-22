@@ -1,4 +1,3 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Config,
@@ -161,8 +160,11 @@ const home = Config.String("HOME").pipe(
   Config.withDefault("."),
 );
 
-/** @hime5 mou-ikkai.task.machine */
-const machine = Layer.effect(
+/**
+ * @hime5 mou-ikkai.task.layer
+ * @internal
+ */
+export const layer = Layer.effect(
   Machine,
   Effect.gen(function* machine() {
     const path = yield* Path.Path;
@@ -196,7 +198,3 @@ export const field =
       Arr.get(row, index),
       Option.getOrElse(() => ""),
     );
-
-export const runTask = (program: Effect.Effect<void, TaskFailed, Machine>): void => {
-  runMainWith({ serviceName: "mou-ikkai", services: machine })(program);
-};

@@ -1,8 +1,9 @@
 import { Array as Arr, Console, Effect, Option, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { ensureClosed, runScript } from "#/reaper.ts";
 import { TaskFailed } from "#/task-failed.ts";
-import { Machine, field, rows } from "#/task.ts";
+import { Machine, field, rows, layer } from "#/task.ts";
 
 /** @hime5 mou-ikkai.mix.timeout-seconds */
 const TIMEOUT_SECONDS = 900;
@@ -251,7 +252,7 @@ const keepTuning =
   };
 
 /** @hime5 mou-ikkai.mix.mix */
-export const mix = Effect.gen(function* mix() {
+const mix = Effect.gen(function* mix() {
   const machine = yield* Machine;
   yield* prepare;
   yield* balance;
@@ -266,3 +267,9 @@ export const mix = Effect.gen(function* mix() {
     machine.join(here, "render", "mou-ikkai-mix.settings.tsv"),
   );
 });
+
+/**
+ * @hime5 mou-ikkai.mix.command
+ * @internal
+ */
+export const mixCommand = Command.make("mix", {}, () => mix).pipe(Command.provide(layer));

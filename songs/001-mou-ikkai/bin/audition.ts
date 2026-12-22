@@ -1,4 +1,7 @@
-import { audition } from "#/audition-mix/index.ts";
-import { runTask } from "#/task.ts";
+import { start } from "@r_masseater/node-repo/command";
 
-runTask(audition);
+import manifest from "#package.json" with { type: "json" };
+
+const { auditionCommand: command } = await import("#/audition-mix/index.ts");
+
+start(manifest, { command });
