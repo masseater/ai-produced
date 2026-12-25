@@ -22,6 +22,7 @@ path = "src/bin/vocal_sections.rs"
 anyhow = "=1.0.105"
 clap = { version = "=4.6.10", features = ["derive"] }
 ebur128 = "=0.1.11"
+mimalloc = "=3.7.3"
 ndarray = "=0.17.2"
 num-complex = "=0.4.6"
 num-traits = "=0.2.19"

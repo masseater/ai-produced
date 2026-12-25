@@ -12,9 +12,8 @@ use crate::song::Song;
 
 pub fn resynth(x: &[Frame], n: usize, seed: u64) -> Result<Vec<Frame>> {
     let mut rng = StdRng::seed_from_u64(seed);
-    let (mid, side) = mid_side(x);
     let mut rebuilt = Vec::with_capacity(2);
-    for channel in [mid, side] {
+    for channel in <[_; 2]>::from(mid_side(x)) {
         let mut spectrum = stft(&channel, n)?;
         for frame in &mut spectrum.frames {
             for c in frame.iter_mut() {

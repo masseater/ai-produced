@@ -73,7 +73,7 @@ pub fn decode(path: &Path) -> Result<Decoded> {
 
 impl Decoded {
     #[must_use]
-    pub fn frames(&self) -> usize {
+    pub const fn frames(&self) -> usize {
         self.samples.len() / self.channels
     }
 

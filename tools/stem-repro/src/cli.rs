@@ -255,7 +255,7 @@ enum Cmd {
     Resynth(ResynthArgs),
 }
 
-fn pair(values: &[f64]) -> [f64; 2] {
+const fn pair(values: &[f64]) -> [f64; 2] {
     [values[0], values[1]]
 }
 

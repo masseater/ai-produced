@@ -285,7 +285,7 @@ fn portamento(ms: i64) -> Pitch {
     }
 }
 
-fn vibrato(length: i64, settings: Option<VibratoSettings>) -> Vibrato {
+const fn vibrato(length: i64, settings: Option<VibratoSettings>) -> Vibrato {
     match settings {
         Some(s) if length >= s.min_ticks => Vibrato {
             length: s.length,
@@ -310,7 +310,7 @@ fn vibrato(length: i64, settings: Option<VibratoSettings>) -> Vibrato {
     }
 }
 
-fn end_of(note: &Note) -> i64 {
+const fn end_of(note: &Note) -> i64 {
     note.position + note.duration
 }
 

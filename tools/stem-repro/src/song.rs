@@ -30,7 +30,7 @@ struct Config {
     parts: IndexMap<String, Part>,
 }
 
-fn four() -> f64 {
+const fn four() -> f64 {
     4.0
 }
 
@@ -77,6 +77,10 @@ impl Song {
     }
 
     #[must_use]
+    #[expect(
+        clippy::literal_string_with_formatting_args,
+        reason = "stems is a template of the song file, not a format string"
+    )]
     pub fn stem_path(&self, name: &str) -> PathBuf {
         self.file(&self.stems.replace("{name}", name))
     }

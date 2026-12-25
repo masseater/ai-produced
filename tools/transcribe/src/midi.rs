@@ -17,7 +17,7 @@ pub struct Note {
 
 impl Note {
     #[must_use]
-    pub fn is_drum(&self) -> bool {
+    pub const fn is_drum(&self) -> bool {
         self.program == DRUM_PROGRAM
     }
 }
@@ -185,14 +185,14 @@ fn sorted_events(notes: &[Note]) -> Vec<Event> {
     events
 }
 
-fn track_end() -> TrackEvent<'static> {
+const fn track_end() -> TrackEvent<'static> {
     TrackEvent {
         delta: u28::new(0),
         kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
     }
 }
 
-fn tempo_event() -> TrackEvent<'static> {
+const fn tempo_event() -> TrackEvent<'static> {
     TrackEvent {
         delta: u28::new(0),
         kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(TEMPO))),

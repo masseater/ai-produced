@@ -144,7 +144,7 @@ fn median(values: &mut [f64]) -> f64 {
     }
 }
 
-fn analyse(y: &ArrayView1<f32>, slow: f64) -> Result<Value> {
+fn analyse(y: &ArrayView1<'_, f32>, slow: f64) -> Result<Value> {
     let (_, percussive) = hpss(y.view(), 31, 1.0)?;
     let window = WindowSpec::Named("hann".into());
     let spec = stft_power(
@@ -242,8 +242,6 @@ fn report(args: &Args) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use std::f64::consts::PI;
-
-    use serde_json::Value;
 
     use super::*;
     use crate::test_signal::{near, write_wav};

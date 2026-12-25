@@ -37,7 +37,7 @@ struct Section {
     bars: u32,
 }
 
-fn describe(y: &ArrayView1<f32>) -> Result<Value> {
+fn describe(y: &ArrayView1<'_, f32>) -> Result<Value> {
     let level: Vec<f64> = rms(Some(y.view()), None, 2048, HOP)?
         .row(0)
         .iter()
@@ -76,7 +76,7 @@ fn describe(y: &ArrayView1<f32>) -> Result<Value> {
     } else {
         None
     };
-    let at_loud = |values: ArrayView1<f32>| {
+    let at_loud = |values: ArrayView1<'_, f32>| {
         mean(
             values
                 .iter()
@@ -155,13 +155,9 @@ fn report(args: &Args) -> Result<String> {
 
 #[cfg(test)]
 mod tests {
-    use std::f64::consts::PI;
-    use std::fs;
-
-    use serde_json::Value;
-
     use super::*;
     use crate::test_signal::{near, write_wav};
+    use std::f64::consts::PI;
 
     #[test]
     fn skips_silence_and_tracks_a_steady_pitch() {

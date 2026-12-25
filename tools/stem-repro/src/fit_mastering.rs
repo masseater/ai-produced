@@ -49,6 +49,10 @@ fn transfer(src: &[Frame], dst: &[Frame]) -> Result<Vec<Value>> {
     let top = percentile(&es[..n], 99.9)?;
     let mut rows = Vec::new();
     let mut lo = top - 30.0;
+    #[expect(
+        clippy::while_float,
+        reason = "lo grows by a fixed 3 dB, so the loop ends"
+    )]
     while lo < top {
         let diffs: Vec<f64> = (0..n)
             .filter(|i| es[*i] >= lo && es[*i] < lo + step)

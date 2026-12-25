@@ -14,7 +14,7 @@ fn bands(x: &[f64]) -> Result<Value> {
     let windowed: Vec<f64> = x.iter().zip(&window).map(|(v, w)| v * w).collect();
     let power: Vec<f64> = rfft(&windowed, x.len())
         .iter()
-        .map(rustfft::num_complex::Complex::norm_sqr)
+        .map(num_complex::Complex::norm_sqr)
         .collect();
     let freqs = rfftfreq(x.len())?;
     let total = power.iter().sum::<f64>() + 1e-20;

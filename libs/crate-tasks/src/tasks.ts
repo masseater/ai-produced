@@ -15,8 +15,8 @@ const crateTask = (command: readonly string[]): Task => ({
 export const cargoTask = ({ crate, root }: Readonly<{ crate: string; root: string }>): Task =>
   crateTask([
     `${rustupToolchain(root)} cargo fmt -p ${crate} --check`,
-    `${rustupToolchain(root)} cargo clippy -p ${crate} --all-targets --locked -- -D warnings`,
+    `${rustupToolchain(root)} CARGO_BUILD_WARNINGS=deny cargo clippy -p ${crate} --all-targets --locked`,
   ]);
 
 export const cargoTestTask = ({ crate, root }: Readonly<{ crate: string; root: string }>): Task =>
-  crateTask([`${rustupToolchain(root)} cargo test -p ${crate} --locked`]);
+  crateTask([`${rustupToolchain(root)} cargo nextest run -p ${crate} --locked --no-tests=pass`]);

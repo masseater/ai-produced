@@ -285,8 +285,6 @@ fn report(args: &Args) -> Result<String> {
 mod tests {
     use std::f64::consts::PI;
 
-    use serde_json::Value;
-
     use super::*;
     use crate::test_signal::{near, write_wav};
 

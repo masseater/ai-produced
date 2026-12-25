@@ -27,7 +27,7 @@ struct TempoMap {
 }
 
 impl TempoMap {
-    fn new(smf: &Smf, ppq: f64) -> Self {
+    fn new(smf: &Smf<'_>, ppq: f64) -> Self {
         let mut changes: Vec<(u32, usize, usize, u32)> = Vec::new();
         for (t, track) in smf.tracks.iter().enumerate() {
             let mut tick = 0u32;
@@ -70,7 +70,7 @@ pub fn read(path: &Path, track: Option<usize>) -> Result<Vec<Note>> {
         anyhow::bail!("{}: timecode MIDI files are not supported", path.display());
     };
     let map = TempoMap::new(&smf, f64::from(ppq.as_int()));
-    let tracks: Vec<&Vec<TrackEvent>> = match track {
+    let tracks: Vec<&Vec<TrackEvent<'_>>> = match track {
         Some(t) => vec![
             smf.tracks
                 .get(t)

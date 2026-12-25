@@ -107,7 +107,7 @@ fn round3(value: f64) -> f64 {
     (value * 1e3).round_ties_even() / 1e3
 }
 
-pub fn score_files(reference: &Path, estimate: &Path, selection: &Selection) -> Result<Value> {
+pub fn score_files(reference: &Path, estimate: &Path, selection: &Selection<'_>) -> Result<Value> {
     let reference = load(reference, selection.ref_instrument, None)?;
     let estimate = load(estimate, None, selection.est_programs)?;
     let steps = ((2.0 * selection.max_shift + 1e-9) / STEP)
