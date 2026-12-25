@@ -190,8 +190,8 @@ catalogs:
       specifier: 0.205.0
       version: 0.205.0
     '@r_masseater/node-repo':
-      specifier: 0.20.1
-      version: 0.20.1
+      specifier: 0.20.3
+      version: 0.20.3
     '@r_masseater/workers-otel':
       specifier: 0.20.1
       version: 0.20.1
@@ -582,7 +582,7 @@ importers:
     dependencies:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
-        version: 0.20.1(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
+        version: 0.20.3(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
       effect:
         specifier: catalog:stack
         version: 4.2.2
@@ -2442,6 +2442,16 @@ packages:
       effect: ^4.2.0
       string-width: '>=9.0.0'
 
+  '@r_masseater/node-repo@0.20.3':
+    resolution: {integrity: sha512-9STsqtHoqeWN24oFEIFP0kInFfsUaZyOE16uF1xACISiIFWfG7UxutEtcflcRLuX7si0jSbq4fKSAlXzraAomw==}
+    engines: {node: '>=26.13.1'}
+    peerDependencies:
+      '@effect/platform-node-shared': ^4.2.0
+      '@effect/sql-sqlite-node': ^4.1.0
+      '@r_masseater/quinvaro': 0.5.2
+      effect: ^4.2.0
+      string-width: '>=9.0.0'
+
   '@r_masseater/oxlint-plugin-decision-preset@0.2.1':
     resolution: {integrity: sha512-sobSa/ZdJUq9pcsWBZVRRfG2U0H8KkYiN8hUkmNASAkO+gBqjHh1dywQk8oqdJrk+TxHwVdIy5Ri8qVPVUS+2w==}
     engines: {node: '>=26.13.1'}
@@ -2493,6 +2503,17 @@ packages:
 
   '@r_masseater/quinvaro@0.5.1':
     resolution: {integrity: sha512-G2Mwkd6HPpKC2JluZTcU7oWROQ+13BWh7rmbs9olqthcJGRMJU6XRuAFinV4+/j0FWeLOnFMGRwOM5U7+1pd0A==}
+    engines: {node: '>=26.13.1'}
+    peerDependencies:
+      '@r_masseater/glossary': 0.2.1
+      effect: ^4.1.0
+      minimatch: '>=11.0.12'
+    peerDependenciesMeta:
+      minimatch:
+        optional: true
+
+  '@r_masseater/quinvaro@0.5.2':
+    resolution: {integrity: sha512-L9s/S5pKu4RLU9l0RQBetHn/4PC/enk5u63HV7JI7kfbIs5OJXVwOuIwQEFoLaA/tNaUt+I056q5Zk89UlKY9A==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@r_masseater/glossary': 0.2.1
@@ -10093,6 +10114,14 @@ snapshots:
       effect: 4.2.2
       string-width: 9.0.0
 
+  '@r_masseater/node-repo@0.20.3(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)':
+    dependencies:
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.2)
+      '@effect/sql-sqlite-node': 4.2.1(effect@4.2.2)
+      '@r_masseater/quinvaro': 0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22)
+      effect: 4.2.2
+      string-width: 9.0.0
+
   '@r_masseater/oxlint-plugin-decision-preset@0.2.1(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/oxlint-plugin-decision@0.27.1(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(effect@4.2.2)(oxlint@1.99.0(vite-plus@1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(vitest@5.1.2)(yaml@2.9.1))))(effect@4.2.2)':
     dependencies:
       '@effect/platform-node-shared': 4.2.0(effect@4.2.2)
@@ -10132,6 +10161,13 @@ snapshots:
       tsrs: 7.1.0
 
   '@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22)':
+    dependencies:
+      '@r_masseater/glossary': 0.2.1
+      effect: 4.2.2
+    optionalDependencies:
+      minimatch: 11.0.22
+
+  '@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22)':
     dependencies:
       '@r_masseater/glossary': 0.2.1
       effect: 4.2.2
