@@ -238,7 +238,7 @@ fn candidates(
             };
             let barred = bar_gain(song, &y1, reference)?.0;
             let beat = beat_gain(song, &barred, reference)?.0;
-            for (post, z) in [("", y1.clone()), ("bars", barred), ("bars+beat", beat)] {
+            for (post, z) in [("", y1), ("bars", barred), ("bars+beat", beat)] {
                 let z = if envelope || !post.is_empty() {
                     place(&z, reference, 1)?.0
                 } else {

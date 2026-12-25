@@ -9,11 +9,6 @@ use clack_extensions::state::PluginState;
 use clack_host::events::Match;
 use clack_host::events::event_types::{NoteOffEvent, NoteOnEvent, ParamValueEvent};
 use clack_host::prelude::*;
-use clack_host::process::StartedPluginAudioProcessor;
-use clack_host::process::audio_buffers::{
-    AudioPortBuffer, AudioPortBufferType, AudioPorts, InputChannel,
-};
-use clack_host::utils::ClapId;
 use num_traits::ToPrimitive;
 use sha2::{Digest, Sha256};
 

@@ -156,7 +156,7 @@ pub struct Edit<'a> {
     pub fixed: bool,
 }
 
-pub fn run_edit(song: &Song, edit: &Edit) -> Result<Value> {
+pub fn run_edit(song: &Song, edit: &Edit<'_>) -> Result<Value> {
     let mut notes = read(edit.midi, edit.track)?;
     if let Some(other) = edit.splice {
         let ranges: Vec<(f64, f64)> = edit

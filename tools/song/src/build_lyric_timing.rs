@@ -94,7 +94,7 @@ struct Lyric {
 }
 
 fn read_lyrics(path: &Path) -> Result<HashMap<(String, usize), Lyric>> {
-    let note = Regex::new(r"（[^）]*）")?;
+    let note = Regex::new("（[^）]*）")?;
     let text = fs::read_to_string(path).with_context(|| path.display().to_string())?;
     let mut lines = HashMap::new();
     let mut section = String::new();
@@ -128,12 +128,8 @@ fn read_lyrics(path: &Path) -> Result<HashMap<(String, usize), Lyric>> {
 }
 
 fn kana_tail(chunk: &str) -> String {
-    let tail: Vec<char> = chunk
-        .chars()
-        .rev()
-        .take_while(|c| ('ぁ'..='ゖ').contains(c) || *c == 'ー')
-        .collect();
-    tail.into_iter().rev().collect()
+    let head = chunk.trim_end_matches(|c| ('ぁ'..='ゖ').contains(&c) || c == 'ー');
+    chunk[head.len()..].to_owned()
 }
 
 fn group_readings(chunks: &[&str], readings: &[&str]) -> Option<Vec<String>> {

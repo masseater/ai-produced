@@ -6,3 +6,6 @@ pub mod check_moras;
 pub mod mora;
 #[cfg(test)]
 pub mod test_repository;
+
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;

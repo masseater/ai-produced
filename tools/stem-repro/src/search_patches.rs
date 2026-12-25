@@ -75,10 +75,7 @@ pub fn worker(config: &Path, key: &str) -> Result<()> {
         for part in parts.split(',').filter(|p| !p.is_empty()) {
             let job = &jobs[part];
             let value = match synth.render_mono(&job.events, job.duration, job.reference.len())? {
-                Some(m) => {
-                    let (s, e) = dist(&m, &job.reference)?;
-                    [s, e]
-                }
+                Some(m) => dist(&m, &job.reference)?.into(),
                 None => [99.0, 99.0],
             };
             scores.insert(part.to_string(), json!(value));
@@ -158,7 +155,8 @@ fn run_stage(
     let bad = Arc::new(Mutex::new(Vec::new()));
     std::thread::scope(|scope| {
         for _ in 0..workers {
-            let (queue, results, bad) = (queue.clone(), results.clone(), bad.clone());
+            let (queue, results, bad) =
+                (Arc::clone(&queue), Arc::clone(&results), Arc::clone(&bad));
             scope.spawn(move || {
                 let mut process: Option<Process> = None;
                 while let Some((index, (patch, parts))) =

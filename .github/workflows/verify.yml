@@ -20,7 +20,7 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/setup@a1ff7634b2cb881f063a27d764b03c981986b2c2
         with:
           cache: "true"
-          toolchain: tools
+          toolchain: native
       - uses: masseater/ecosystems/.github/shared-actions/verify@a1ff7634b2cb881f063a27d764b03c981986b2c2
         with:
           task: ci
