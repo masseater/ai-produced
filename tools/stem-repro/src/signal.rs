@@ -371,13 +371,16 @@ pub fn butter(order: i32, cutoff: f64, highpass: bool) -> Vec<Sos> {
         )
     };
     let analog_zeros = if highpass { order } else { 0 };
-    let digital: Vec<Complex<f64>> = poles.iter().map(|p| (fs2 + p) / (fs2 - p)).collect();
     let numerator = fs2.powi(analog_zeros);
     let denominator = poles
         .iter()
         .fold(Complex::new(1.0, 0.0), |a, p| a * (fs2 - p));
     gain *= (Complex::new(numerator, 0.0) / denominator).re;
-    let mut upper: Vec<Complex<f64>> = digital.into_iter().filter(|p| p.im >= 0.0).collect();
+    let mut upper: Vec<Complex<f64>> = poles
+        .iter()
+        .map(|p| (fs2 + p) / (fs2 - p))
+        .filter(|p| p.im >= 0.0)
+        .collect();
     upper.sort_by(|a, b| {
         (1.0 - a.norm())
             .abs()

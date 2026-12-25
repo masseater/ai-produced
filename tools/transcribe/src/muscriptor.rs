@@ -348,7 +348,7 @@ fn download(name: &str) -> Result<PathBuf> {
 }
 
 fn plan(path: &Path, audio_input: bool) -> Result<Plan> {
-    let mut model = tract_onnx::onnx()
+    let mut model = onnx()
         .model_for_path(path)
         .with_context(|| path.display().to_string())?;
     if audio_input {

@@ -8,3 +8,6 @@ pub mod test_signal;
 
 pub use audio_file::{Decoded, decode};
 pub use statistics::{mean, percentile, round};
+
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;

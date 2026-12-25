@@ -186,7 +186,7 @@ fn pad_color(quality: &str) -> &str {
 }
 
 fn parse_chord(symbol: &str) -> Result<(i64, String)> {
-    let pattern = Regex::new(r"^([A-G])(#|b)?(.*)$")?;
+    let pattern = Regex::new("^([A-G])(#|b)?(.*)$")?;
     let found = pattern
         .captures(symbol)
         .ok_or_else(|| anyhow!("bad chord {symbol}"))?;
@@ -227,7 +227,7 @@ fn read_lyrics(path: &Path) -> Result<HashMap<String, Vec<LyricLine>>> {
 fn expand(tokens: &str, motifs: &HashMap<String, String>) -> Result<Vec<String>> {
     let pattern = Regex::new(r"\$(\w+)")?;
     let mut missing = None;
-    let expanded = pattern.replace_all(tokens, |found: &regex::Captures| {
+    let expanded = pattern.replace_all(tokens, |found: &regex::Captures<'_>| {
         motifs.get(&found[1]).cloned().unwrap_or_else(|| {
             missing = Some(found[1].to_string());
             String::new()
@@ -288,7 +288,7 @@ fn voice(pcs: &[i64], previous: Option<&[i64]>) -> Result<Vec<i64>> {
     Ok(best.map_or_default(|(_, chord)| chord))
 }
 
-fn bass_pitch(root: i64) -> i64 {
+const fn bass_pitch(root: i64) -> i64 {
     28 + (root - 4).rem_euclid(12)
 }
 
@@ -984,12 +984,12 @@ fn delta(ticks: i64) -> Result<u28> {
 }
 
 fn sequence<'a>(
-    mut head: Vec<TrackEventKind<'a>>,
+    head: Vec<TrackEventKind<'a>>,
     mut events: Events<'a>,
 ) -> Result<Vec<TrackEvent<'a>>> {
     events.sort_by_key(|(at, order, _)| (*at, *order));
     let mut track: Vec<TrackEvent<'a>> = head
-        .drain(..)
+        .into_iter()
         .map(|kind| TrackEvent {
             delta: u28::new(0),
             kind,
@@ -1022,7 +1022,7 @@ fn write_midi(song: &Song, score: &Score, path: &Path, start: i64, end: Option<i
         TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
         TrackEventKind::Meta(MetaMessage::KeySignature(sharps, minor)),
     ];
-    let markers: Events = song
+    let markers: Events<'_> = song
         .markers
         .iter()
         .filter(|(t, _)| inside(*t))
@@ -1048,7 +1048,7 @@ fn write_midi(song: &Song, score: &Score, path: &Path, start: i64, end: Option<i
                 },
             });
         }
-        let mut events: Events = Vec::new();
+        let mut events: Events<'_> = Vec::new();
         for note in song
             .notes
             .iter()

@@ -111,7 +111,7 @@ struct Conductor {
     markers: Vec<(u64, String)>,
 }
 
-fn conductor(track: &[TrackEvent]) -> Conductor {
+fn conductor(track: &[TrackEvent<'_>]) -> Conductor {
     let mut found = Conductor {
         tempo: 500_000,
         numerator: 4,
@@ -161,7 +161,7 @@ fn message_bytes(channel: u8, message: MidiMessage) -> Vec<u8> {
     }
 }
 
-fn midi_events(track: &[TrackEvent], length_ticks: u64) -> Vec<Node> {
+fn midi_events(track: &[TrackEvent<'_>], length_ticks: u64) -> Vec<Node> {
     let mut events = Vec::new();
     let mut last = 0u64;
     let mut tick = 0u64;
@@ -188,7 +188,7 @@ fn midi_events(track: &[TrackEvent], length_ticks: u64) -> Vec<Node> {
     events
 }
 
-fn track_name(track: &[TrackEvent]) -> String {
+fn track_name(track: &[TrackEvent<'_>]) -> String {
     track
         .iter()
         .find_map(|event| match event.kind {

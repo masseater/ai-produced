@@ -74,7 +74,7 @@ fn harmonics(m: &[f64], onsets: &[f64], f0s: &[f64]) -> Result<Vec<Vec<f64>>> {
                 .collect();
             let power: Vec<f64> = rfft(&segment, nfft as usize)
                 .iter()
-                .map(rustfft::num_complex::Complex::norm_sqr)
+                .map(num_complex::Complex::norm_sqr)
                 .collect();
             for (value, harmonic) in row.iter_mut().zip(1u32..) {
                 let position = f0 * f64::from(harmonic) / bin;
@@ -132,7 +132,7 @@ pub struct Design<'a> {
     pub midi: Option<&'a Path>,
 }
 
-pub fn run(song: &Song, design: &Design) -> Result<Value> {
+pub fn run(song: &Song, design: &Design<'_>) -> Result<Value> {
     let [b0, b1] = design.bars;
     let (t0, t1) = (b0 * song.bar, b1 * song.bar);
     let all: Vec<Note> = match design.midi {
