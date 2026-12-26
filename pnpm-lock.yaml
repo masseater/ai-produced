@@ -187,11 +187,11 @@ catalogs:
       specifier: 5.20261217.1
       version: 5.20261217.1
     '@r_masseater/msch':
-      specifier: 0.205.0
-      version: 0.205.0
+      specifier: 0.205.1
+      version: 0.205.1
     '@r_masseater/node-repo':
-      specifier: 0.20.3
-      version: 0.20.3
+      specifier: 0.20.4
+      version: 0.20.4
     '@r_masseater/workers-otel':
       specifier: 0.20.1
       version: 0.20.1
@@ -341,7 +341,7 @@ importers:
         version: 0.80.0
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.205.0(e1172ebb63060079f8fc4346259c3b30)
+        version: 0.205.1(e1172ebb63060079f8fc4346259c3b30)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -582,7 +582,7 @@ importers:
     dependencies:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
-        version: 0.20.3(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
+        version: 0.20.4(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.3(@r_masseater/glossary@0.2.2)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)
       effect:
         specifier: catalog:stack
         version: 4.2.2
@@ -2292,6 +2292,10 @@ packages:
     resolution: {integrity: sha512-reDaO0VUPm/IN6llcMJvXpUf35gNvDhrWTnGbb86d1jTKLsokoAJwS5rE0L2+0t/lIYpglZ5Clf7nDtUjD/aPw==}
     engines: {node: '>=26.13.1'}
 
+  '@r_masseater/glossary@0.2.2':
+    resolution: {integrity: sha512-J3XLyZ2v0P0IqT/wNwzhJsm0Et0phrEfMNaXtMmHWZyE1BOq8UuRvw2KPnOMIghhP5ctrH8/R910Zs8nJh0cFg==}
+    engines: {node: '>=26.13.1'}
+
   '@r_masseater/h56m-darwin-arm64@0.24.6':
     resolution: {integrity: sha512-6XGOOiErAvvq24OvVbD2AAn7S1Cpm+7GyeB9vM7snirWIbxRnEipOO7PG7WhjJKUyUf6v0YjNeVlOyawe/eVvQ==}
     engines: {node: '>=26.13.1'}
@@ -2409,8 +2413,8 @@ packages:
       '@r_masseater/y8-rules':
         optional: true
 
-  '@r_masseater/msch@0.205.0':
-    resolution: {integrity: sha512-B40MTKOlKxbJmr5MplR4peeY87YPPdufW/zpulZOI8pP/5etcQuaWruf/9u7b53gwsv3xkekl3igSK6zzhcIeA==}
+  '@r_masseater/msch@0.205.1':
+    resolution: {integrity: sha512-Tp4E3lHmnh6YHgs6sufSBpcoJgwE8NCMxsf7HTZOkpBbzTgcVfYVCVehyVHVyTx5i3AGVsBdgs16MjcVQEkDWQ==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -2442,13 +2446,13 @@ packages:
       effect: ^4.2.0
       string-width: '>=9.0.0'
 
-  '@r_masseater/node-repo@0.20.3':
-    resolution: {integrity: sha512-9STsqtHoqeWN24oFEIFP0kInFfsUaZyOE16uF1xACISiIFWfG7UxutEtcflcRLuX7si0jSbq4fKSAlXzraAomw==}
+  '@r_masseater/node-repo@0.20.4':
+    resolution: {integrity: sha512-7kYen8bSW015Ii19WclOPrjVCMlX/d9XbqFuFBAb6XJ56fTw3cHfNO0xVovmqPapkUxlysNqZwdSGwdc0tYPbg==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@effect/platform-node-shared': ^4.2.0
       '@effect/sql-sqlite-node': ^4.1.0
-      '@r_masseater/quinvaro': 0.5.2
+      '@r_masseater/quinvaro': 0.5.3
       effect: ^4.2.0
       string-width: '>=9.0.0'
 
@@ -2512,11 +2516,11 @@ packages:
       minimatch:
         optional: true
 
-  '@r_masseater/quinvaro@0.5.2':
-    resolution: {integrity: sha512-L9s/S5pKu4RLU9l0RQBetHn/4PC/enk5u63HV7JI7kfbIs5OJXVwOuIwQEFoLaA/tNaUt+I056q5Zk89UlKY9A==}
+  '@r_masseater/quinvaro@0.5.3':
+    resolution: {integrity: sha512-5dKA4X3hrC0HwKPSTmRQLw47ChdLALtkrWnVgMWz56DZtnlLiHcO6JBXTKmyImpZewXWlN/BXm3i1q+dOb8KjA==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
-      '@r_masseater/glossary': 0.2.1
+      '@r_masseater/glossary': 0.2.2
       effect: ^4.1.0
       minimatch: '>=11.0.12'
     peerDependenciesMeta:
@@ -9916,6 +9920,8 @@ snapshots:
 
   '@r_masseater/glossary@0.2.1': {}
 
+  '@r_masseater/glossary@0.2.2': {}
+
   '@r_masseater/h56m-darwin-arm64@0.24.6':
     optional: true
 
@@ -10013,7 +10019,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@r_masseater/msch@0.205.0(e1172ebb63060079f8fc4346259c3b30)':
+  '@r_masseater/msch@0.205.1(e1172ebb63060079f8fc4346259c3b30)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.0(effect@4.2.2)
@@ -10114,11 +10120,11 @@ snapshots:
       effect: 4.2.2
       string-width: 9.0.0
 
-  '@r_masseater/node-repo@0.20.3(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)':
+  '@r_masseater/node-repo@0.20.4(@effect/platform-node-shared@4.2.0(effect@4.2.2))(@effect/sql-sqlite-node@4.2.1(effect@4.2.2))(@r_masseater/quinvaro@0.5.3(@r_masseater/glossary@0.2.2)(effect@4.2.2)(minimatch@11.0.22))(effect@4.2.2)(string-width@9.0.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.0(effect@4.2.2)
       '@effect/sql-sqlite-node': 4.2.1(effect@4.2.2)
-      '@r_masseater/quinvaro': 0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22)
+      '@r_masseater/quinvaro': 0.5.3(@r_masseater/glossary@0.2.2)(effect@4.2.2)(minimatch@11.0.22)
       effect: 4.2.2
       string-width: 9.0.0
 
@@ -10167,9 +10173,9 @@ snapshots:
     optionalDependencies:
       minimatch: 11.0.22
 
-  '@r_masseater/quinvaro@0.5.2(@r_masseater/glossary@0.2.1)(effect@4.2.2)(minimatch@11.0.22)':
+  '@r_masseater/quinvaro@0.5.3(@r_masseater/glossary@0.2.2)(effect@4.2.2)(minimatch@11.0.22)':
     dependencies:
-      '@r_masseater/glossary': 0.2.1
+      '@r_masseater/glossary': 0.2.2
       effect: 4.2.2
     optionalDependencies:
       minimatch: 11.0.22
