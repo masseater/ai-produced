@@ -20,6 +20,7 @@ const pageView = <Msg>(html: Html.H<Msg>, found: Option.Option<Page>): View.Cont
     onSome: (page) => Prose(html.article).children(...drawMarkdown(html, page)),
   });
 
+/** @stability experimental */
 export const WikiPage = Html.component({
   name: "WikiPage",
   props: Schema.Struct({ section: SectionSchema, name: Schema.String }),

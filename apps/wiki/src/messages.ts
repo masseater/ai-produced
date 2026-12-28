@@ -1,6 +1,9 @@
 import { defineMessages } from "@r_masseater/plover";
 
-/** @hime5 wiki.messages.messages */
+/**
+ * @hime5 wiki.messages.messages
+ * @stability experimental
+ */
 export const messages = defineMessages({
   locales: ["ja"],
   defaultLocale: "ja",

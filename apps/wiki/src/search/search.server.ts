@@ -48,7 +48,6 @@ const START_OFFSET = 0;
 /** @hime5 wiki.search-server.next-boundary */
 const NEXT_BOUNDARY = 1;
 
-/** @hime5 wiki.search-server.passage */
 type Passage = Omit<SearchHit, "score">;
 
 /** @hime5 wiki.search-server.vector */
@@ -180,10 +179,14 @@ const rank = (queryVector: Vector, vectors: readonly Vector[]): readonly SearchH
     RESULT_LIMIT,
   );
 
+/**
+ * @hime5 wiki.search-server.search-pages-live
+ * @stability experimental
+ */
 export const SearchPagesLive = SearchPages.toLayer(
   Effect.gen(function* build() {
     const index = yield* PassageIndex;
-    return ({ text }: Readonly<{ text: string }>) =>
+    return ({ text }: Readonly<{ text: string }>): Effect.Effect<readonly SearchHit[]> =>
       Effect.gen(function* search() {
         const vectors = yield* index.vectors;
         const [queryVector = []] = yield* embed([`${QUERY_PREFIX}${text}`]);

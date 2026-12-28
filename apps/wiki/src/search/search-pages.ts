@@ -7,7 +7,7 @@ import { SectionSchema } from "#/content/index.ts";
 export const RESULT_LIMIT = 10;
 
 /** @hime5 wiki.search-pages.max-query-length */
-export const MAX_QUERY_LENGTH = 200;
+const MAX_QUERY_LENGTH = 200;
 
 /** @hime5 wiki.search-pages.search-hit */
 export const SearchHitSchema = Schema.Struct({
@@ -21,8 +21,9 @@ export const SearchHitSchema = Schema.Struct({
 export type SearchHit = typeof SearchHitSchema.Type;
 
 /** @hime5 wiki.search-pages.query-text */
-const QueryText = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(MAX_QUERY_LENGTH));
+const QueryText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_QUERY_LENGTH));
 
+/** @stability experimental */
 export class SearchPages extends queryService<SearchPages>()({
   access: publicAccess(),
   args: { text: QueryText },

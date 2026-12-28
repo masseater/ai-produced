@@ -10,6 +10,10 @@ import { WikiPage } from "#/wiki-page/index.ts";
 
 const { text } = messages;
 
+/**
+ * @hime5 wiki.app.app
+ * @stability experimental
+ */
 export const app = pages(WikiRoute, {
   pages: {
     Home: page(HomePage, {

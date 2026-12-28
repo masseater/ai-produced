@@ -23,6 +23,7 @@
     "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@r_masseater/cloudflare-site": "catalog:",
+    "@r_masseater/msch": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "miniflare": "catalog:",

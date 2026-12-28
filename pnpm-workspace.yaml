@@ -50,7 +50,6 @@ catalogs:
 overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
-  postcss-selector-parser@<6.1.6: ^6.1.6 # exit: unused
   semver@>=7.0.0 <7.8.6: ^7.8.6 # exit: unused
 permissions:
   "@r_masseater/cloudflare-site":

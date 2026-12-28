@@ -3,6 +3,7 @@ import { Schema } from "effect";
 
 import { WikiPageSchema } from "./types.ts";
 
+/** @stability experimental */
 export class GetPage extends queryService<GetPage>()({
   access: publicAccess(),
   args: { slug: Schema.String },
