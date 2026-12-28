@@ -1,5 +1,8 @@
+import { siteOgImage } from "@r_masseater/og-card/vite";
 import { plover } from "@r_masseater/plover/vite";
 import { defineConfig } from "vite-plus";
+
+import { SITE, SITE_HOST } from "./src/site.ts";
 
 export default defineConfig({
   msch: {
@@ -15,6 +18,18 @@ export default defineConfig({
       destroy: { command: "alchemy destroy", cache: false },
     },
   },
-  plugins: [plover()],
+  plugins: [
+    plover(),
+    siteOgImage({
+      name: SITE.name,
+      description: SITE.description,
+      host: SITE_HOST,
+      paper: "#f7f5fb",
+      ink: "#1e1a29",
+      subtle: "#6f6880",
+      face: "sans",
+      ornament: "rule",
+    }),
+  ],
   test: { include: ["src/**/*.test.ts"] },
 });
