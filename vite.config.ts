@@ -19,7 +19,7 @@ export default defineConfig({
       skills: ["effect-ts"],
     },
     "feature-sliced/skills": {
-      commit: "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
+      commit: "1907d6c538d36724c3b36489660b561ba2e2e2bb",
       skills: ["feature-sliced-design"],
     },
     "GoogleChrome/modern-web-guidance": {

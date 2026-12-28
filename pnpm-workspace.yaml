@@ -17,8 +17,8 @@ catalog:
   "@r_masseater/workers-otel": 0.20.2
   "@effect/platform-node": 4.2.2
   "@types/mdast": 4.0.4
+  "@cloudflare/workers-types": 5.20261223.1
   "@resvg/resvg-js": 2.6.2
-  "@cloudflare/workers-types": 5.20261217.1
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   front-matter: 4.0.2
@@ -38,14 +38,14 @@ catalogs:
     "@effect/tsgo": 0.80.0
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
-    "@remotion/cli": 4.0.550
-    "@remotion/google-fonts": 4.0.550
-    "@remotion/media": 4.0.550
-    "@remotion/tailwind-v4": 4.0.550
+    "@remotion/cli": 4.0.551
+    "@remotion/google-fonts": 4.0.551
+    "@remotion/media": 4.0.551
+    "@remotion/tailwind-v4": 4.0.551
     effect: 4.2.2
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
-    remotion: 4.0.550
+    remotion: 4.0.551
     tailwindcss: 4.3.5
     typescript: 7.1.2
     tsrs: 7.1.0
@@ -57,7 +57,6 @@ packageExtensions:
 overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
-  semver@>=7.0.0 <7.8.6: ^7.8.6 # exit: unused
 permissions:
   "@r_masseater/cloudflare-site":
     skills: true
