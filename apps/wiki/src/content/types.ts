@@ -5,14 +5,20 @@ export const SectionSchema = Schema.Literals(["works", "topics"]);
 export type Section = typeof SectionSchema.Type;
 
 /** @hime5 wiki.types.page-summary */
-export type PageSummary = Readonly<{
-  slug: string;
-  section: Section;
-  name: string;
-  title: string;
-  artist: string;
-  tags: readonly string[];
-}>;
+export const PageSummarySchema = Schema.Struct({
+  slug: Schema.String,
+  section: SectionSchema,
+  name: Schema.String,
+  title: Schema.String,
+  artist: Schema.String,
+  tags: Schema.Array(Schema.String),
+});
+export type PageSummary = typeof PageSummarySchema.Type;
 
 /** @hime5 wiki.types.wiki-page */
-export type WikiPage = PageSummary & Readonly<{ source: string; body: string }>;
+export const WikiPageSchema = Schema.Struct({
+  ...PageSummarySchema.fields,
+  source: Schema.String,
+  body: Schema.String,
+});
+export type WikiPage = typeof WikiPageSchema.Type;
