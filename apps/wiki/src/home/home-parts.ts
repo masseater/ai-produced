@@ -50,6 +50,6 @@ export const searchForm = (html: Html.H<HomeMsg>, draft: string): View.Content<H
     placeholder: messages.text("searchPlaceholder"),
     onUpdate: (text) => HomeMessage.EditedQuery({ text }),
   });
-  const submit = Button(html).attr("type", "submit").children(messages.text("search"));
+  const submit = Button(html, { props: { type: "submit" } }).children(messages.text("search"));
   return FilterForm(html, { onSubmit: HomeMessage.SubmittedQuery(), children: [input, submit] });
 };
