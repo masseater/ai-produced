@@ -9,6 +9,9 @@ permissions: {}
 
 jobs:
   verify:
+    name: verify
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -31,6 +34,7 @@ jobs:
           shards: "1"
 
   deploy:
+    name: deploy
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -54,6 +58,9 @@ jobs:
       - run: vp run -r deploy:production
 
   wake:
+    name: wake
+    concurrency:
+      group: wake
     needs: [verify, deploy]
     if: failure()
     runs-on: ubuntu-latest

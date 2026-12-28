@@ -4,6 +4,7 @@ export default defineConfig({
   msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
   fallow: {
     production: true,
+    ignorePatterns: ["tools/openutau-render"],
     overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
     rules: { "coverage-gaps": "off" },
   },
