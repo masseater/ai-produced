@@ -21,7 +21,7 @@ The base stack is TypeScript 7, Effect, Vite+ and Rust.
 - Do not operate the screen (screenshots, clicks, key presses). Operate tools through MCP, scripts and project files only.
 - Take each piece through the steps in `docs/songs.md` without skipping any step a human producer takes. After each step, write the decisions and the reasons for any redo in that piece's log.md.
 - Judge rendered sound by analysis results such as loudness, spectrogram and pitch, and record the numbers in log.md.
-- Wait for the owner's instruction before deploying to production or publishing anything outside the repository.
+- Wait for the owner's instruction before deploying to production or publishing anything outside the repository. Merging to main needs no such instruction, although the `verify` workflow then deploys the result.
 - This repository is public. Do not add material derived from other people's songs or videos.
 - Steps that need something on the Windows PC, such as REAPER or OpenUtau singers, run in a Remote Control session on that PC.
 - The only workflow that runs on `pull_request` is `up-to-date`, which checks nothing and lets the ruleset refuse to merge a pull request that has not taken in the latest main.

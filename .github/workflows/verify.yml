@@ -30,8 +30,31 @@ jobs:
           shard: "0"
           shards: "1"
 
-  wake:
+  deploy:
     needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@4d39213865b4f9b6960db907a304d5fcd7863e8e
+        with:
+          only: cloudflare
+      - uses: masseater/ecosystems/.github/shared-actions/setup@4d39213865b4f9b6960db907a304d5fcd7863e8e
+        with:
+          cache: "true"
+          toolchain: none
+      - run: vp run -r deploy:production
+
+  wake:
+    needs: [verify, deploy]
     if: failure()
     runs-on: ubuntu-latest
     permissions:
