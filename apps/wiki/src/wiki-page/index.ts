@@ -1,2 +1,3 @@
-export { loadWikiPage } from "./loader.ts";
-export { WikiPage } from "./wiki-page.tsx";
+export { pageHref } from "./page-href.ts";
+/** @stability experimental */
+export { WikiPage } from "./wiki-page.ts";

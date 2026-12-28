@@ -1,6 +1,7 @@
 import { Option, String as Str, pipe } from "effect";
 
 import { parseWikiRelativePath } from "#/content";
+import type { Section } from "#/content";
 
 /** @hime5 wiki.links.origin */
 const ORIGIN = "https://wiki.invalid";
@@ -13,7 +14,7 @@ const REPOSITORY_BLOB = "https://github.com/masseater/ai-produced/blob/main";
 
 /** @hime5 wiki.links.resolved-link */
 export type ResolvedLink =
-  | Readonly<{ kind: "page"; section: string; name: string }>
+  | Readonly<{ kind: "page"; section: Section; name: string }>
   | Readonly<{ kind: "external"; href: string }>;
 
 const parsePagePath = (decoded: string): Option.Option<ResolvedLink> =>

@@ -5,19 +5,6 @@ export default defineConfig({
   fallow: {
     production: true,
     overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
-    framework: [
-      {
-        name: "tanstack-start",
-        enablers: ["@tanstack/react-start"],
-        entryPointRole: "runtime",
-        entryPoints: [
-          "src/{router,start,client,server}.{ts,tsx}",
-          "src/server/index.{ts,tsx}",
-          "src/routes/**/*.{ts,tsx}",
-        ],
-        alwaysUsed: ["src/generated/routeTree.gen.ts"],
-      },
-    ],
     rules: { "coverage-gaps": "off" },
   },
   skills: {
@@ -30,10 +17,6 @@ export default defineConfig({
       commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
       root: "skills",
       skills: ["effect-ts"],
-    },
-    "elysiajs/skills": {
-      commit: "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
-      skills: ["elysiajs"],
     },
     "feature-sliced/skills": {
       commit: "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
@@ -53,11 +36,6 @@ export default defineConfig({
       commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
-    },
-    "shadcn-ui/ui": {
-      commit: "b37b8de86abf8da35698ac8a0249118959330ed6",
-      root: "skills",
-      skills: ["shadcn"],
     },
     "./docs/skills": { skills: "all" },
   },

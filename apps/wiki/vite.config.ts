@@ -1,23 +1,20 @@
-import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import { plover } from "@r_masseater/plover/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  msch: {
+    devDependencies: {
+      "plover の oracle は組み上げた Worker を Miniflare で動かし、画面を Playwright で開く": {
+        dependencies: ["miniflare", "playwright-core"],
+      },
+    },
+  },
   run: {
     tasks: {
-      dev: { command: "alchemy dev", cache: false },
       deploy: { command: "alchemy deploy", cache: false },
       destroy: { command: "alchemy destroy", cache: false },
     },
   },
-  resolve: { tsconfigPaths: true },
-  plugins: [
-    tailwindcss(),
-    tanstackStart({
-      srcDirectory: "src",
-      router: { generatedRouteTree: "generated/routeTree.gen.ts" },
-    }),
-    viteReact(),
-  ],
+  plugins: [plover()],
+  test: { include: ["src/**/*.test.ts"] },
 });
