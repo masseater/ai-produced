@@ -21,6 +21,7 @@ export default defineConfig({
   },
   run: ownerSiteRun([
     servesPage({ url: `${ORIGIN}/`, marker: SITE.name }),
+    servesPage({ url: `${ORIGIN}/`, marker: `type="submit"` }),
     servesPage({ url: `${ORIGIN}/wiki/topics/repetition-aesthetics`, marker: "反復と快" }),
     servesPage({ url: `${ORIGIN}/og.png`, marker: "PNG" }),
     servesPage({ url: `${ORIGIN}/_api/SearchPages?args=${SEARCH_ARGS}`, marker: "score" }),
