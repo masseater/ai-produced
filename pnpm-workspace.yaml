@@ -9,14 +9,16 @@ registry: https://npm.flatt.tech/
 catalogMode: prefer
 
 catalog:
-  "@r_masseater/cloudflare-site": 0.4.2
+  "@r_masseater/cloudflare-site": 0.5.0
   "@r_masseater/msch": 0.205.5
   "@r_masseater/node-repo": 0.20.4
-  "@r_masseater/plover": 0.6.2
+  "@r_masseater/og-card": 0.4.0
+  "@r_masseater/plover": 0.6.3
   "@r_masseater/workers-otel": 0.20.2
   "@effect/platform-node": 4.2.2
   "@types/mdast": 4.0.4
   "@cloudflare/workers-types": 5.20261223.1
+  "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   front-matter: 4.0.2
@@ -26,6 +28,7 @@ catalog:
   micromark-extension-gfm: 3.0.0
   miniflare: 5.20261217.1
   playwright-core: 1.66.1
+  satori: 0.67.1
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
   react: 19.3.1
@@ -47,6 +50,10 @@ catalogs:
     typescript: 7.1.2
     tsrs: 7.1.0
     vite-plus: 1.12.0
+packageExtensions:
+  "@r_masseater/og-card": # exit: npm:@r_masseater/og-card requires vite-plus@^1.11.1
+    peerDependencies:
+      vite-plus: ^1.11.1
 overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
@@ -56,6 +63,8 @@ permissions:
   "@r_masseater/msch":
     skills: true
   "@r_masseater/node-repo":
+    skills: true
+  "@r_masseater/og-card":
     skills: true
   "@r_masseater/plover":
     skills: true

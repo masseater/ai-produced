@@ -1,5 +1,7 @@
 import { defineMessages } from "@r_masseater/plover";
 
+import { SITE } from "#/site.ts";
+
 /**
  * @hime5 wiki.messages.messages
  * @stability experimental
@@ -9,7 +11,7 @@ export const messages = defineMessages({
   defaultLocale: "ja",
   messages: {
     homeDescription: {
-      ja: "参照作品（曲・MV・音MAD・文字PV）を分析した結果を読み、自然文で探す。",
+      ja: SITE.description,
     },
     pageDescription: { ja: "分析wikiのページ。" },
     notFound: { ja: "ページが見つかりません" },

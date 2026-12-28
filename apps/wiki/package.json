@@ -24,10 +24,13 @@
     "@effect/tsgo": "catalog:stack",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/msch": "catalog:",
+    "@r_masseater/og-card": "catalog:",
+    "@resvg/resvg-js": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "miniflare": "catalog:",
     "playwright-core": "catalog:",
+    "satori": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
