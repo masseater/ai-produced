@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Button, Cluster, FilterForm, Input, Stack, Text, Link } from "@r_masseater/plover/ui";
-import { String as Str } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -10,12 +9,6 @@ import type { SearchHit } from "#/search/index.ts";
 import { pageHref } from "#/wiki-page/index.ts";
 
 import { HomeMessage } from "./home-message.ts";
-
-/** @hime5 wiki.home-page.excerpt-length */
-const EXCERPT_LENGTH = 160;
-
-/** @hime5 wiki.home-page.start */
-const START = 0;
 
 type HomeMsg = typeof HomeMessage.Type;
 
@@ -29,15 +22,13 @@ export const pageItem = <Msg>(html: Html.H<Msg>, page: PageSummary): View.Conten
     );
 
 /** @stability experimental */
-export const hitItem = <Msg>(html: Html.H<Msg>, hit: SearchHit): View.Content<Msg> => {
-  const excerpt = verbatim(Str.slice(START, EXCERPT_LENGTH)(hit.text));
-  return Stack(html.li, { gap: "xs" })
+export const hitItem = <Msg>(html: Html.H<Msg>, hit: SearchHit): View.Content<Msg> =>
+  Stack(html.li, { gap: "xs" })
     .key(hit.id)
     .children(
       Link(html, { href: pageHref(hit) }).children(verbatim(hit.title)),
-      Text(html.p, { quiet: true, size: "sm" }).children(excerpt),
+      Text(html.p, { quiet: true, size: "sm" }).children(verbatim(hit.excerpt)),
     );
-};
 
 /** @stability experimental */
 export const searchForm = (html: Html.H<HomeMsg>, draft: string): View.Content<HomeMsg> => {

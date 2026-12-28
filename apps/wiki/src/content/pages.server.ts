@@ -1,9 +1,9 @@
 import { Array as Arr, Option, Record, Schema, String as Str, pipe } from "effect";
 import frontMatter from "front-matter";
-import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString as textOf } from "mdast-util-to-string";
 
 import { parseWikiRelativePath } from "./page-path.ts";
+import { parseMarkdown } from "./parse-markdown.ts";
 import type { Section, WikiPage } from "./types.ts";
 
 /** @hime5 wiki.pages-server.attributes */
@@ -43,7 +43,7 @@ const parseSource = (
 
 const headingOf = (body: string): Option.Option<string> =>
   pipe(
-    fromMarkdown(body).children,
+    parseMarkdown(body).children,
     Arr.findFirst((node) => node.type === "heading" && node.depth === HEADING_DEPTH),
     Option.map((heading) => Str.trim(textOf(heading))),
     Option.filter(Str.isNonEmpty),

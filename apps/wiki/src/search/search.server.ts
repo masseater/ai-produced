@@ -67,7 +67,7 @@ const embed = (texts: readonly string[]): Effect.Effect<readonly Vector[]> =>
 const buildVectors = embed(
   pipe(
     passages,
-    Arr.map((passage) => `${DOCUMENT_PREFIX}${passage.title} | text: ${passage.text}`),
+    Arr.map(({ hit, text }) => `${DOCUMENT_PREFIX}${hit.title} | text: ${text}`),
   ),
 );
 
@@ -108,8 +108,8 @@ const isSamePage = (left: SearchHit, right: SearchHit): boolean =>
 const rank = (queryVector: Vector, vectors: readonly Vector[]): readonly SearchHit[] =>
   pipe(
     Arr.sort(
-      Arr.zipWith(passages, vectors, (passage, vector) => ({
-        ...passage,
+      Arr.zipWith(passages, vectors, ({ hit }, vector) => ({
+        ...hit,
         score: cosine(queryVector, vector),
       })),
       byScore,

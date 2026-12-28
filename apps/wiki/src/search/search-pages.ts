@@ -15,7 +15,7 @@ export const SearchHitSchema = Schema.Struct({
   section: SectionSchema,
   name: Schema.String,
   title: Schema.String,
-  text: Schema.String,
+  excerpt: Schema.String,
   score: Schema.Finite,
 });
 export type SearchHit = typeof SearchHitSchema.Type;
