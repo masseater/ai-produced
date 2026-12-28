@@ -1,15 +1,11 @@
 import { Array as Arr, Match, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Nodes } from "mdast";
-import { fromMarkdown } from "mdast-util-from-markdown";
-import { gfmFromMarkdown } from "mdast-util-gfm";
-import { gfm } from "micromark-extension-gfm";
+
+import { parseMarkdown } from "#/content/index.ts";
 
 import { nodeDrawers } from "./markdown-drawers.ts";
 import type { Drawn } from "./markdown-node.ts";
-
-/** @hime5 wiki.markdown.parse-options */
-const PARSE_OPTIONS = { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] };
 
 const drawAll = <Msg>(html: Html.H<Msg>, source: string, nodes: readonly Nodes[]): Drawn<Msg> => {
   const drawers = nodeDrawers<Msg>({
@@ -27,4 +23,4 @@ const drawAll = <Msg>(html: Html.H<Msg>, source: string, nodes: readonly Nodes[]
 export const drawMarkdown = <Msg>(
   html: Html.H<Msg>,
   page: Readonly<{ body: string; source: string }>,
-): Drawn<Msg> => drawAll(html, page.source, fromMarkdown(page.body, PARSE_OPTIONS).children);
+): Drawn<Msg> => drawAll(html, page.source, parseMarkdown(page.body).children);

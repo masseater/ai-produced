@@ -34,7 +34,6 @@ dist-ssr
 !.agents/skills/.gitkeep
 
 .nitro
-.tanstack
 .output
 .alchemy
 .fallow
