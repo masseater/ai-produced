@@ -10,14 +10,10 @@ import {
   Order,
   Ref,
   Schema,
-  String as Str,
   pipe,
 } from "effect";
-import { fromMarkdown } from "mdast-util-from-markdown";
 
-import { wikiPages } from "#/content/index.server.ts";
-import type { WikiPage } from "#/content/index.ts";
-
+import { passages } from "./passages.server.ts";
 import { RESULT_LIMIT, SearchPages } from "./search-pages.ts";
 import type { SearchHit } from "./search-pages.ts";
 
@@ -36,20 +32,6 @@ const DOCUMENT_PREFIX = "title: ";
 /** @hime5 wiki.search-server.query-prefix */
 const QUERY_PREFIX = "task: search result | query: ";
 
-/** @hime5 wiki.search-server.section-depth */
-const SECTION_DEPTH = 2;
-
-/** @hime5 wiki.search-server.section-prefix */
-const SECTION_PREFIX = "## ";
-
-/** @hime5 wiki.search-server.start-offset */
-const START_OFFSET = 0;
-
-/** @hime5 wiki.search-server.next-boundary */
-const NEXT_BOUNDARY = 1;
-
-type Passage = Omit<SearchHit, "score">;
-
 /** @hime5 wiki.search-server.vector */
 type Vector = readonly number[];
 
@@ -58,53 +40,6 @@ const Embedding = Schema.Struct({ embedding: Schema.Array(Schema.Finite) });
 
 /** @hime5 wiki.search-server.embeddings */
 const Embeddings = Schema.Struct({ data: Schema.Array(Embedding) });
-
-const sectionText = (slice: string): string => {
-  const trimmed = Str.trim(slice);
-  if (Str.startsWith(SECTION_PREFIX)(trimmed)) {
-    return Str.trim(Str.slice(SECTION_PREFIX.length)(trimmed));
-  }
-  return trimmed;
-};
-
-const startOffsetOf = (
-  position: Readonly<{ start: Readonly<{ offset?: number | undefined }> }> | undefined,
-): Option.Option<number> =>
-  pipe(
-    Option.fromUndefinedOr(position),
-    Option.flatMap(({ start }) => Option.fromUndefinedOr(start.offset)),
-  );
-
-const sectionsOf = (body: string): readonly string[] => {
-  const starts = pipe(
-    fromMarkdown(body).children,
-    Arr.filter((node) => node.type === "heading" && node.depth === SECTION_DEPTH),
-    Arr.map((node) => startOffsetOf(node.position)),
-    Arr.getSomes,
-  );
-  const boundaries = Arr.dedupe([START_OFFSET, ...starts, body.length]);
-  return pipe(
-    Arr.dropRight(boundaries, NEXT_BOUNDARY),
-    Arr.map((start, index) => Str.slice(start, boundaries[index + NEXT_BOUNDARY])(body)),
-    Arr.map(sectionText),
-    Arr.filter(Str.isNonEmpty),
-  );
-};
-
-const passagesOf = (page: WikiPage): readonly Passage[] =>
-  pipe(
-    sectionsOf(page.body),
-    Arr.map((text, index) => ({
-      id: `${page.slug}#${index}`,
-      section: page.section,
-      name: page.name,
-      title: page.title,
-      text,
-    })),
-  );
-
-/** @hime5 wiki.search-server.passages */
-const passages: readonly Passage[] = pipe(wikiPages, Arr.flatMap(passagesOf));
 
 const runEmbedding = (batch: readonly string[]): Effect.Effect<readonly Vector[]> =>
   runWorkersAi({
@@ -167,8 +102,11 @@ const cosine = (left: Vector, right: Vector): number =>
 
 const byScore = Order.flip(Order.mapInput(Num.Order, (hit: SearchHit) => hit.score));
 
+const isSamePage = (left: SearchHit, right: SearchHit): boolean =>
+  left.section === right.section && left.name === right.name;
+
 const rank = (queryVector: Vector, vectors: readonly Vector[]): readonly SearchHit[] =>
-  Arr.take(
+  pipe(
     Arr.sort(
       Arr.zipWith(passages, vectors, (passage, vector) => ({
         ...passage,
@@ -176,7 +114,8 @@ const rank = (queryVector: Vector, vectors: readonly Vector[]): readonly SearchH
       })),
       byScore,
     ),
-    RESULT_LIMIT,
+    Arr.dedupeWith(isSamePage),
+    Arr.take(RESULT_LIMIT),
   );
 
 /**
