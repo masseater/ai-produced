@@ -50,8 +50,8 @@ catalogs:
     eden-tanstack-react-query: 0.5.2
     effect: 4.2.2
     elysia: 1.4.34
-    fallow: 3.59.1
-    fallow-type-aware: 3.59.1
+    fallow: 4.0.1
+    fallow-type-aware: 4.0.1
     radix-ui: 1.9.1
     remotion: 4.0.550
     tailwindcss: 4.3.5
