@@ -19,10 +19,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@e0b970283628f299bf912d4d943c0aebdcdf339d
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@4d39213865b4f9b6960db907a304d5fcd7863e8e
         with:
           only: cloudflare
-      - uses: masseater/ecosystems/.github/shared-actions/setup@e0b970283628f299bf912d4d943c0aebdcdf339d
+      - uses: masseater/ecosystems/.github/shared-actions/setup@4d39213865b4f9b6960db907a304d5fcd7863e8e
         with:
           cache: "true"
           toolchain: none
