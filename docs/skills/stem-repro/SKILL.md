@@ -19,11 +19,11 @@ description: 公開されたステムとMIDIがある曲を、パートごとに
 | ピアノ | FluidSynthとSalamander Grand PianoのSF2（CC-BY 3.0）                                                                                       |
 
 プラグインと音色の場所は、環境変数`SURGE_CLAP`と`SURGE_PATCHES`で変えられる。
-`cargo test --release -p stem-repro -- --ignored`は、Surge XTをダウンロードし、付属の音色で音が出ることを確かめる。
+`cargo test --release -p stem-repro -- --ignored`はSurge XTをダウンロードし、付属の音色で音が出ることを確かめる。
 
 ## 曲の設定
 
-`song.json`には、テンポ、ステムのパス、プリマスターとマスターのパス、セクション、MIDIのあるパートを書く。
+`song.json`にはテンポ、ステムのパス、プリマスターとマスターのパス、セクション、MIDIのあるパートを書く。
 パスは`song.json`からの相対パスである。
 
 ```json

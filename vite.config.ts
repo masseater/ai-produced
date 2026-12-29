@@ -5,7 +5,7 @@ export default defineConfig({
   fallow: {
     production: true,
     ignorePatterns: ["tools/openutau-render"],
-    overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
+    overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-member": "off" } }],
     rules: { "coverage-gaps": "off" },
   },
   skills: {

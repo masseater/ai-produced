@@ -43,7 +43,7 @@ AIに映像を作らせると変化が激しくなりがちだが、人間は繰
 ## AI映像の変化過多
 
 拡散モデルはフレームを半ば独立に作るため、形や位置が揺れ続ける。[時空間一貫性のサーベイ](https://arxiv.org/pdf/2502.17863)がこの問題を扱っている。
-実務者からは、無関係な動きを続けるより、同じゆっくりした寄りを繰り返すほうが映画的だという指摘がある（[BudgetPixel](https://budgetpixel.com/blog/why-ai-videos-feel-fakeand-how-consistency-changes-everything)）。
+実務者からは無関係な動きを続けるより、同じゆっくりした寄りを繰り返すほうが映画的だという指摘がある（[BudgetPixel](https://budgetpixel.com/blog/why-ai-videos-feel-fakeand-how-consistency-changes-everything)）。
 AI映像の反復不足を、美しさの理論で論じた論文は見つからなかった。
 AIの出力は作品の間で均質化するという批判もある（[JAAC](https://academic.oup.com/jaac/article/84/2/218/8661496)）。映像の中の変化過多と、作品の間の均質化は両立する。
 
