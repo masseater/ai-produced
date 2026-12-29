@@ -9,11 +9,11 @@ registry: https://npm.flatt.tech/
 catalogMode: prefer
 
 catalog:
-  "@r_masseater/cloudflare-site": 0.7.1
-  "@r_masseater/msch": 0.212.1
-  "@r_masseater/node-repo": 0.21.2
+  "@r_masseater/cloudflare-site": 0.7.2
+  "@r_masseater/msch": 0.212.13
+  "@r_masseater/node-repo": 0.21.3
   "@r_masseater/og-card": 0.4.1
-  "@r_masseater/plover": 0.9.3
+  "@r_masseater/plover": 0.9.4
   "@r_masseater/workers-otel": 0.22.1
   "@effect/platform-node": 4.2.2
   "@types/mdast": 4.0.4
