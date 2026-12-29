@@ -35,7 +35,7 @@ catalog:
   react-dom: 19.3.1
 catalogs:
   stack:
-    "@effect/tsgo": 0.81.0
+    "@effect/tsgo": 0.81.1
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
     "@remotion/cli": 4.0.551
