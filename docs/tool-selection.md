@@ -27,14 +27,14 @@ REAPERの操作は、既存のMCPを使わずに公式のReaScript APIを直接�
 エフェクトのつまみをdBやHzの表示値で指定する方法はREADMEに書かれていない。
 同じ日にTwelveTake-Studios/reaper-mcpのREADMEも確認した。こちらもREAPER内のLuaブリッジとファイルでやり取りし、書き出しの機能を持つ。
 ただしサーバーはMCPクライアントの接続を待つ作りで、シェルから個々の操作を呼ぶ方法は書かれていない。表示値で指定できるのはReaEQの帯域だけで、Surge XTなど他のプラグインは未記載である。
-制作では、シェルから決まった手順で何度でも同じ結果を書き出すことと、表示値でつまみを合わせることが要る。
+制作ではシェルから決まった手順で何度でも同じ結果を書き出すことと、表示値でつまみを合わせることが要る。
 そこで公式の起動オプション（-nonewinst）でLuaスクリプトをREAPERに渡し、表示値はTrackFX_FormatParamValueNormalizedで探して合わせる。
 
 Surge XTの音色は、songs/001-mou-ikkai/04-reaper/surge.luaが.fxpの中身をREAPER公式APIのvst_chunkに渡して読み込む。
 2026-10-10に代わりの手段を調べた。REAPERのTrackFX_SetPresetは、VST3ではファイルとして.vstpresetしか受け付けず、Surge XTの音色ファイルは独自の.fxpである。
 Surge XT 1.3のOSCには/patch/loadがある。ただし受信は楽器ごとの設定で有効にし、ポートも割り当てる必要がある。読み込みは非同期の予約である。
-ReaPackにも、Surge XTの.fxpをトラックへ読み込むスクリプトは見つからなかった。
-読み込む中身は、.fxpの先頭60バイトを除いた残りである。60バイトは、Surge XTが.fxpを保存するときに書くfxChunkSetCustomの大きさである（src/common/SurgeSynthesizerIO.cpp）。内訳は4バイトの値7つ、28バイトの音色名、4バイトの中身の長さである。
+ReaPackにもSurge XTの.fxpをトラックへ読み込むスクリプトは見つからなかった。
+読み込む中身は、.fxpの先頭60バイトを除いた残りである。60バイトはSurge XTが.fxpを保存するときに書くfxChunkSetCustomの大きさである（src/common/SurgeSynthesizerIO.cpp）。内訳は4バイトの値7つ、28バイトの音色名、4バイトの中身の長さである。
 vst_chunkに渡す枠（中身の長さ・1・中身・8バイトの0）は、2026-10-06にREAPERが書き出したSurge XTの状態と同じ形に合わせたもので、REAPERの仕様書には書かれていない。
 REAPERのAPIにはbase64の関数が無いため、純Luaのiskolbin/lbase64（パブリックドメインとMITから選べるライセンスで、コミットc261320を使う）を同じフォルダに置いて使う。
 
@@ -60,8 +60,8 @@ RemotionはReactのコードで映像を作るため、そのままAIが扱え�
 
 ## 分析wikiの閲覧と検索
 
-apps/wikiは、docs/wiki/のMarkdownを読んで日本語の自然文で意味検索するアプリである。
-要件は、ページを足すだけで一覧と検索に入ること、手書きの索引を持たないこと、Cloudflare Workers上でAlchemyからデプロイできることである。
+apps/wikiはdocs/wiki/のMarkdownを読んで日本語の自然文で意味検索するアプリである。
+要件はページを足すだけで一覧と検索に入ること、手書きの索引を持たないこと、Cloudflare Workers上でAlchemyからデプロイできることである。
 2026-10-04の作成時に検討の記録が残っていたのは、Cloudflare AI SearchとVectorizeの2つだけだった。
 2026-10-10に、静的wiki生成器と検索ライブラリも公式ドキュメントで確認した。
 
@@ -95,7 +95,7 @@ Workers上の小規模な意味検索で、全件のコサイン計算とVectori
 
 2026-10-11に、原曲の音源、ステム、採譜MIDIなど他人の曲に由来する素材の置き場を決めた。
 それまでは「リポジトリの外」としか決めておらず、スレッドごとに置き場がばらつき、採譜をやり直していた。
-条件は、このリポジトリがpublicなので公開されないこと、クラウドのスレッドとMac mini常駐のスレッドの両方から同じ手順で取れること、の2つである。
+条件はこのリポジトリがpublicなので公開されないこと、クラウドのスレッドとMac mini常駐のスレッドの両方から同じ手順で取れること、の2つである。
 クラウドのスレッドはプロジェクトのリポジトリ設定にあるGitHubリポジトリだけを取得でき、Mac miniとの受け渡しもGitHubのブランチで行っている。
 
 | 候補                                             | 合わなかった点                                                                   |
@@ -108,7 +108,7 @@ Workers上の小規模な意味検索で、全件のコサイン計算とVectori
 
 そこでprivateリポジトリ（リポジトリ ID 1413937739）を別に作り、Git LFSで置くことにした。
 今の受け渡しと同じGitHubの認証とgitの操作だけで、クラウドとMac miniの両方から取れる。
-曲ごとのフォルダを `audio`・`stems`・`midi`・`analysis` で分けるのは、原音、分離した音、採譜、そこから作った中間データを区別して、採譜済みかどうかをフォルダの有無で判断できるようにするためである。
+原音、分離した音、採譜、そこから作った中間データを区別し、採譜済みかどうかをフォルダの有無で判断できるように、曲ごとのフォルダを `audio`・`stems`・`midi`・`analysis` で分ける。
 自分だけが使うprivateリポジトリへの保存は私的な複製の範囲と考えたが、法的な確認はしていない。
 複数人で共有するようになったら、置き場を改めて検討する。
 
@@ -160,15 +160,15 @@ OpenUtau本体のMIDI読み込みも同様に、ノートと歌詞以外を持�
 mix-metrics と tempo-octave は現在、tools/audio クレートのバイナリとなっており、ボーカルセクションの測定値はその vocal-sections のバイナリとなっている。
 このクレートでは、STFT、RMS、オンセット、スペクトル重心と平坦度、pyin、HPSS、ビートトラッキング、テンポグラムの測定に、librosa の Rust 移植版である sonara を呼び出している。
 ラウドネス、ラウドネス範囲、真のピークは、libebur128 の移植版である ebur128 クレートから取得される。
-テスト信号では、ffmpeg の ebur128 フィルターと同等の積分ラウドネスと真のピークが得られ、ラウドネス範囲は 0.1 LU 低かった。
---judge オプションは、C ライブラリを使用せずに Opus をエンコードする Rust クレートが存在しないため、引き続き ffmpeg を用いて Opus にエンコードされる。
+テスト信号ではffmpeg の ebur128 フィルターと同等の積分ラウドネスと真のピークが得られ、ラウドネス範囲は 0.1 LU 低かった。
+--judge オプションはC ライブラリを使用せずに Opus をエンコードする Rust クレートが存在しないため、引き続き ffmpeg を用いて Opus にエンコードされる。
 比較のために Python の librosa は実行されていない。そのためクレートのテストでは、既知の応答を持つ信号（-23 dBFS の 1 kHz 正弦波・既知のテンポのドラムパターン・無音後の定常トーン）に対して tools を検証している。
 帯域の比率はessentiaのEnergyBandRatioでも求められるが、参照曲の分析と同じSTFTと帯の区切りで比べる必要があるため、librosaと同じSTFTから計算する形を続ける。essentiaはAGPLで、導入も別に要る。
 
 tools/のmidi-rppとtempo-octaveは、追加時のコミットに既存の手段と比べた結果がある。MIDIソースを扱えないreathonは採らなかった。
 REAPERプロジェクトはクレート自体によって記述されている。というのも、RustのクレートでRPPファイルを記述するものはなく、rpp-parserは単にそれらを読み取るだけだからだ。
 REAPER公式のInsertMediaでMIDIファイルを読み込めば、このイベント行の組み立ては不要になりうる。ただしテンポとセクションのマーカーを同時に入れられるかはMacで試していない。
-tempo-octaveは、librosa、madmom、essentiaの拍追跡がテンポの候補を出すだけで、倍と半分のどちらが正しいかをドラムの役割から決める手段を持たないため自作した。
+tempo-octaveはlibrosa、madmom、essentiaの拍追跡がテンポの候補を出すだけで、倍と半分のどちらが正しいかをドラムの役割から決める手段を持たないため自作した。
 lyric-timingについて上に書いた「LRCなどは行単位」は、モーラ単位の時刻を持つ形式を検索して確かめたものではない。
 
 ## 音声からMIDIへの採譜
@@ -197,8 +197,8 @@ MuScriptorは無音の区間にも音を出す。small のarp1では830音のう
 MuScriptorのベースは、採った音の8割が正解の1オクターブ下だった。ステムに重なる1オクターブ下の層を基音として拾っている。
 smallはCPUで126秒の曲を約100秒で採る。mediumはその約2倍かかり、smallより良くならなかった。
 
-tools/transcribeは、既定でMuScriptorのsmallを使い、無音の音を消す処理を足す。transcription-scoreはmir_evalのノート一致を移植したもので、正解のMIDIと比べる。
-2026-11-15に、採譜のツールをPythonから移した。MuScriptorは、smallをONNXに変換したもの（Hugging Faceのunifolia/muscriptor-small-onnxをリビジョンを固定して使う）をtractで動かす。出力はONNX Runtimeと約1e-5以内で一致する。mediumにはONNXへの変換が無いため、使えるのはsmallだけである。Basic Pitchは、モデルを同梱したRustへの移植のbasic-pitch-rsで動かす。
+tools/transcribeは既定でMuScriptorのsmallを使い、無音の音を消す処理を足す。transcription-scoreはmir_evalのノート一致を移植したもので、正解のMIDIと比べる。
+2026-11-15に、採譜のツールをPythonから移した。MuScriptorはsmallをONNXに変換したもの（Hugging Faceのunifolia/muscriptor-small-onnxをリビジョンを固定して使う）をtractで動かす。出力はONNX Runtimeと約1e-5以内で一致する。mediumにはONNXへの変換が無いため、使えるのはsmallだけである。Basic Pitchはモデルを同梱したRustへの移植のbasic-pitch-rsで動かす。
 YourMT3+は推論にPyTorchが要るため使うのをやめた。ピアノはMuScriptor smallでもほぼ同じ値が出る（0.883に対して0.870）。
 MuScriptorの重みはCC BY-NC 4.0で、非商用の分析に限って使う。
 

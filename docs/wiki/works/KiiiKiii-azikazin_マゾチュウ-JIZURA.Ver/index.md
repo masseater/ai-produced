@@ -28,7 +28,7 @@ tags: [lyric-sync, jizura]
 
 動画ページは地域制限で取得できず、映像そのものは見ていない。
 手がかりは公開APIのメタ情報だけである。
-説明文には、JIZURAを使って字幕版のように作ったとある。ロックタグはsunoaiとJIZURAである。
+説明文にはJIZURAを使って字幕版のように作ったとある。ロックタグはsunoaiとJIZURAである。
 
 JIZURAのタイミングの入り方は、コミットfc16bfe（2026-10-01）のREADME.mdとsrc/10_audio.jsで確かめた。
 
