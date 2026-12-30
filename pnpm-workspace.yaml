@@ -15,7 +15,7 @@ catalog:
   "@r_masseater/og-card": 0.4.2
   "@r_masseater/plover": 0.12.0
   "@r_masseater/workers-otel": 0.23.1
-  "@effect/platform-node": 4.2.2
+  "@effect/platform-node": 4.2.3
   "@types/mdast": 4.0.4
   "@cloudflare/workers-types": 5.20261223.1
   "@resvg/resvg-js": 2.6.2
@@ -42,7 +42,7 @@ catalogs:
     "@remotion/google-fonts": 4.0.551
     "@remotion/media": 4.0.551
     "@remotion/tailwind-v4": 4.0.551
-    effect: 4.2.2
+    effect: 4.2.3
     fallow: 4.1.0
     fallow-type-aware: 4.1.0
     remotion: 4.0.551
