@@ -52,7 +52,8 @@ catalogs:
     vite-plus: 1.12.0
 overrides:
   vite@*: "catalog:" # exit: unused
-  glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
+  glob@>=9.2.0 <15.0.14: ^15.0.14 # exit: unused
+  ws@>=8.0.0 <8.23.4: ^8.23.4 # exit: unused
 permissions:
   "@r_masseater/cloudflare-site":
     skills: true
