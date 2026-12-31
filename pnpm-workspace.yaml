@@ -38,14 +38,14 @@ catalogs:
     "@effect/tsgo": 0.81.1
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
-    "@remotion/cli": 4.0.551
-    "@remotion/google-fonts": 4.0.551
-    "@remotion/media": 4.0.551
-    "@remotion/tailwind-v4": 4.0.551
+    "@remotion/cli": 4.0.552
+    "@remotion/google-fonts": 4.0.552
+    "@remotion/media": 4.0.552
+    "@remotion/tailwind-v4": 4.0.552
     effect: 4.2.3
     fallow: 4.1.0
     fallow-type-aware: 4.1.0
-    remotion: 4.0.551
+    remotion: 4.0.552
     tailwindcss: 4.3.5
     typescript: 7.1.2
     tsrs: 7.1.0
