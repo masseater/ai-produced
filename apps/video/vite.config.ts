@@ -5,12 +5,12 @@ export default defineConfig({
     tasks: {
       studio: {
         command:
-          "remotion studio src/index.ts --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
+          "remotion studio src/register.ts --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
         cache: false,
       },
       render: {
         command:
-          "remotion render src/index.ts MouIkkai --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
+          "remotion render src/register.ts MouIkkai --public-dir ../../songs/001-mou-ikkai/04-reaper/render",
         cache: false,
       },
       timing:

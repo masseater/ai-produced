@@ -1,7 +1,10 @@
 import { defineConfig } from "@r_masseater/msch";
 
 export default defineConfig({
-  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
+  msch: {
+    usage: { endpoint: "https://telemetry.masseater.dev" },
+    workspaceGroups: ["songs"],
+  },
   fallow: {
     production: true,
     ignorePatterns: ["tools/openutau-render"],

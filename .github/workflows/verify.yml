@@ -11,7 +11,8 @@ jobs:
   verify:
     name: verify
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
+      group: verify-${{ github.ref }}-${{ github.event_name }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -21,11 +22,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@5d4e35156af3c692d74a4c57fe33472d67ef2bce
+      - uses: masseater/ecosystems/.github/shared-actions/setup@41d01bd968c3cb5ac2c5ff0edee6a58e81f89318
         with:
           cache: "true"
           toolchain: native
-      - uses: masseater/ecosystems/.github/shared-actions/verify@5d4e35156af3c692d74a4c57fe33472d67ef2bce
+      - uses: masseater/ecosystems/.github/shared-actions/verify@41d01bd968c3cb5ac2c5ff0edee6a58e81f89318
         with:
           full-history: "false"
           save-caches: "true"
@@ -47,10 +48,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@5d4e35156af3c692d74a4c57fe33472d67ef2bce
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@41d01bd968c3cb5ac2c5ff0edee6a58e81f89318
         with:
           only: cloudflare
-      - uses: masseater/ecosystems/.github/shared-actions/setup@5d4e35156af3c692d74a4c57fe33472d67ef2bce
+      - uses: masseater/ecosystems/.github/shared-actions/setup@41d01bd968c3cb5ac2c5ff0edee6a58e81f89318
         with:
           cache: "true"
           toolchain: none
@@ -69,7 +70,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@5d4e35156af3c692d74a4c57fe33472d67ef2bce
+      - uses: masseater/ecosystems/.github/shared-actions/setup@41d01bd968c3cb5ac2c5ff0edee6a58e81f89318
         with:
           cache: "true"
           toolchain: none
