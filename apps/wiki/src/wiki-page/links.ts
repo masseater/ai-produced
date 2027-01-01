@@ -10,7 +10,7 @@ const ORIGIN = "https://wiki.invalid";
 const WIKI_ROOT = "/docs/wiki/";
 
 /** @hime5 wiki.links.repository-blob */
-const REPOSITORY_BLOB = "https://github.com/masseater/ai-produced/blob/main";
+const REPOSITORY_BLOB = "https://github.com/masseater/pelgorna/blob/main";
 
 /** @hime5 wiki.links.resolved-link */
 export type ResolvedLink =
