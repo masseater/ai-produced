@@ -193,8 +193,8 @@ catalogs:
       specifier: 0.7.5
       version: 0.7.5
     '@r_masseater/msch':
-      specifier: 0.216.13
-      version: 0.216.13
+      specifier: 0.216.14
+      version: 0.216.14
     '@r_masseater/node-repo':
       specifier: 0.21.3
       version: 0.21.3
@@ -316,7 +316,7 @@ importers:
         version: 0.81.1
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.13(500eba1790b985005f7f2e60a52d8f38)
+        version: 0.216.14(500eba1790b985005f7f2e60a52d8f38)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -423,7 +423,7 @@ importers:
         version: 0.7.5(5160e4faa434667b162e3402cedd2320)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.13(1a5dcf884eb3d618237d9ebf0c157449)
+        version: 0.216.14(1a5dcf884eb3d618237d9ebf0c157449)
       '@r_masseater/og-card':
         specifier: 'catalog:'
         version: 0.4.2(@resvg/resvg-js@2.6.2)(effect@4.2.3)(satori@0.67.1)(vite-plus@1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1))
@@ -2622,8 +2622,8 @@ packages:
       tsrs: '>=7.1.0-beta.tsrs7'
       vite-plus: '>=1.10.0'
 
-  '@r_masseater/msch@0.216.13':
-    resolution: {integrity: sha512-oltAhSgBAN6KDb/Lg+IcOUVXRLrv182EILmpT2Sxps5iQdnN5oM5QGuWwjlBCRKZibAG9mOxGvxiKimVMP4wBw==}
+  '@r_masseater/msch@0.216.14':
+    resolution: {integrity: sha512-4GWwJKijA9nBurrhpKRqr4gHcdDeI5dpkK/c1VY/pwmUuwVw1rI/RaEEUhfym6q5spdH74e/NTtPMwi9spNlww==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -9993,7 +9993,7 @@ snapshots:
       tsrs: 7.1.0
       vite-plus: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1)
 
-  '@r_masseater/msch@0.216.13(1a5dcf884eb3d618237d9ebf0c157449)':
+  '@r_masseater/msch@0.216.14(1a5dcf884eb3d618237d9ebf0c157449)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3)
@@ -10083,7 +10083,7 @@ snapshots:
       - textlint
       - typescript
 
-  '@r_masseater/msch@0.216.13(500eba1790b985005f7f2e60a52d8f38)':
+  '@r_masseater/msch@0.216.14(500eba1790b985005f7f2e60a52d8f38)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3)
