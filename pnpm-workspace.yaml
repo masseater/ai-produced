@@ -17,7 +17,7 @@ catalog:
   "@r_masseater/workers-otel": 0.23.2
   "@effect/platform-node": 4.2.3
   "@types/mdast": 4.0.4
-  "@cloudflare/workers-types": 5.20261223.1
+  "@cloudflare/workers-types": 5.20261225.1
   "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000

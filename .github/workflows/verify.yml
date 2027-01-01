@@ -21,11 +21,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@f984c22dbcb284d0ef817f25091c07a65eb0b84e
+      - uses: masseater/ecosystems/.github/shared-actions/setup@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           cache: "true"
           toolchain: native
-      - uses: masseater/ecosystems/.github/shared-actions/verify@f984c22dbcb284d0ef817f25091c07a65eb0b84e
+      - uses: masseater/ecosystems/.github/shared-actions/verify@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           full-history: "false"
           save-caches: "true"
@@ -47,10 +47,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@f984c22dbcb284d0ef817f25091c07a65eb0b84e
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           only: cloudflare
-      - uses: masseater/ecosystems/.github/shared-actions/setup@f984c22dbcb284d0ef817f25091c07a65eb0b84e
+      - uses: masseater/ecosystems/.github/shared-actions/setup@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           cache: "true"
           toolchain: none
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@f984c22dbcb284d0ef817f25091c07a65eb0b84e
+      - uses: masseater/ecosystems/.github/shared-actions/setup@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           cache: "true"
           toolchain: none
