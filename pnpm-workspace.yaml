@@ -10,7 +10,7 @@ catalog:
   "@r_masseater/cloudflare-site": 0.9.0
   "@r_masseater/glossary": 0.3.1
   "@r_masseater/msch": 0.230.0
-  "@r_masseater/node-repo": 0.21.6
+  "@r_masseater/node-repo": 0.21.7
   "@r_masseater/og-card": 0.4.5
   "@r_masseater/plover": 0.17.0
   "@r_masseater/workers-otel": 0.25.2
