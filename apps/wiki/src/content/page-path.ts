@@ -1,10 +1,8 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import { Option, Schema, String as Str, pipe } from "effect";
 
 import type { Section } from "./types.ts";
 import { SectionSchema } from "./types.ts";
-
-/** @hime5 wiki.page-path.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 /** @hime5 wiki.page-path.index-suffix */
 const INDEX_SUFFIX = "/index";

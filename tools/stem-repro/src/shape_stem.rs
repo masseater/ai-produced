@@ -5,8 +5,8 @@ use serde_json::{Value, json};
 
 use crate::placement::{compare, place};
 use crate::shaping::{bar_gain, beat_gain};
-use crate::signal::{Format, load, write};
 use crate::song::Song;
+use crate::sound::{Format, load, write};
 
 pub fn run(song: &Song, stem: &str, raw: &Path, out: &Path, bars_only: bool) -> Result<Value> {
     let n = song.frames()?;

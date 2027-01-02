@@ -90,7 +90,7 @@ const drums: readonly Drum[] = [
 ];
 
 /** @hime5 mou-ikkai.mix.here */
-const here = `${import.meta.dirname}/../../../../04-reaper`;
+const here = `${import.meta.dirname}/../../../../songs/001-mou-ikkai/04-reaper`;
 
 const synthesize = Effect.fn(function* synthesize(drum: Drum) {
   const machine = yield* Machine;

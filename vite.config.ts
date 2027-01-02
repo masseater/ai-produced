@@ -1,26 +1,14 @@
 import { defineConfig } from "@r_masseater/msch";
 
 export default defineConfig({
-  msch: {
-    usage: { endpoint: "https://telemetry.masseater.dev" },
-    workspaceGroups: ["songs"],
-  },
-  fallow: {
-    production: true,
-    ignorePatterns: ["tools/openutau-render"],
-    overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-member": "off" } }],
-    rules: { "coverage-gaps": "off" },
+  presets: {
+    "usage-report": { endpoint: "https://telemetry.masseater.dev" },
   },
   skills: {
     "cloudflare/skills": {
       commit: "632f781b4a1f889050af7dbf70e83375135ba1ad",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
-    },
-    "Effect-TS/skills": {
-      commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
-      root: "skills",
-      skills: ["effect-ts"],
     },
     "feature-sliced/skills": {
       commit: "1907d6c538d36724c3b36489660b561ba2e2e2bb",

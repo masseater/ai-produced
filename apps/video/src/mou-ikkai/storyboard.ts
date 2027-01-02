@@ -1,17 +1,24 @@
 import { Array as Arr, Number as Num, Option, Order, pipe } from "effect";
 
-import {
-  CLOSURE,
-  FIRST,
-  LEAD_FRAMES,
-  NEXT,
-  NO_LEAD,
-  planOf,
-  silenceLengths,
-} from "#/mou-ikkai/plan";
+import { CLOSURE, LEAD_FRAMES, NO_LEAD, planOf, silenceLengths } from "#/mou-ikkai/plan";
 import type { LayoutName, PaletteName, Plan, Treatment } from "#/mou-ikkai/plan";
 import { DURATION_IN_FRAMES, frameOf, SIXTEENTHS_PER_BAR, song } from "#/mou-ikkai/song";
 import type { Line, Section } from "#/mou-ikkai/song";
+
+/** @hime5 video.storyboard.section-head */
+const SECTION_HEAD = 0;
+
+/** @hime5 video.storyboard.on-lead */
+const ON_LEAD = 0;
+
+/** @hime5 video.storyboard.opening-frame */
+const OPENING_FRAME = 0;
+
+/** @hime5 video.storyboard.final-frame-length */
+const FINAL_FRAME_LENGTH = 1;
+
+/** @hime5 video.storyboard.cut-step */
+const CUT_STEP = 1;
 
 /** @hime5 video.storyboard.lyrics-shot */
 export type LyricsShot = Readonly<{
@@ -80,7 +87,7 @@ const gridCuts = (plan: Plan, end: number): readonly number[] =>
     plan.grid,
     Arr.flatMap(([fromBar, step], index) => {
       const start = fromBar * SIXTEENTHS_PER_BAR;
-      const stop = Arr.get(plan.grid, index + NEXT).pipe(
+      const stop = Arr.get(plan.grid, index + CUT_STEP).pipe(
         Option.map(([nextBar]) => nextBar * SIXTEENTHS_PER_BAR),
         Option.getOrElse(() => end),
       );
@@ -114,7 +121,7 @@ const cutsOf = (span: Span): readonly number[] => {
   const lineCuts = optional(span.plan.lineCuts, span.lineStarts);
   const sungCuts = optional(span.plan.voiceCuts, voiceCuts(span));
   const candidates = Arr.dedupe([
-    FIRST,
+    SECTION_HEAD,
     ...gridCuts(span.plan, span.quiet),
     ...lineCuts,
     ...sungCuts,
@@ -122,7 +129,7 @@ const cutsOf = (span: Span): readonly number[] => {
   return Arr.sort(
     pipe(
       candidates,
-      Arr.filter((cut) => cut >= FIRST && cut < span.quiet),
+      Arr.filter((cut) => cut >= SECTION_HEAD && cut < span.quiet),
     ),
     Order.Number,
   );
@@ -140,7 +147,7 @@ const layoutIndexOf = (span: Span, cut: number, ordinal: number): number =>
   })[span.plan.layoutBy];
 
 const leadOf = (plan: Plan, cut: number): number => {
-  if (plan.leadEvery > NO_LEAD && cut > FIRST && cut % plan.leadEvery === FIRST) {
+  if (plan.leadEvery > NO_LEAD && cut > SECTION_HEAD && cut % plan.leadEvery === ON_LEAD) {
     return LEAD_FRAMES;
   }
   return NO_LEAD;
@@ -161,7 +168,9 @@ const lyricsShots = (span: Span): readonly LyricsShot[] => {
     Arr.map((cut, ordinal) => ({
       kind: "lyrics",
       from: frameOf(origin + cut),
-      to: frameOf(origin + Arr.get(cuts, ordinal + NEXT).pipe(Option.getOrElse(() => span.quiet))),
+      to: frameOf(
+        origin + Arr.get(cuts, ordinal + CUT_STEP).pipe(Option.getOrElse(() => span.quiet)),
+      ),
       section: section.name,
       treatment: plan.treatment,
       palette: pick(plan.palettes, ordinal),
@@ -201,9 +210,9 @@ const shotByFrame: readonly Shot[] = pipe(
 );
 
 /** @hime5 video.storyboard.last-frame */
-const LAST_FRAME = DURATION_IN_FRAMES - NEXT;
+const LAST_FRAME = DURATION_IN_FRAMES - FINAL_FRAME_LENGTH;
 
 export const shotAt = (frame: number): Shot =>
-  Arr.get(shotByFrame, Num.clamp(frame, { minimum: FIRST, maximum: LAST_FRAME })).pipe(
+  Arr.get(shotByFrame, Num.clamp(frame, { minimum: OPENING_FRAME, maximum: LAST_FRAME })).pipe(
     Option.getOrThrow,
   );

@@ -4,13 +4,13 @@ use std::path::Path;
 use anyhow::{Context, Result};
 use serde_json::{Map, Value, json};
 
-use crate::note_profile::{mean_abs_diff, note_env};
+use super::mean_abs_diff::mean_abs_diff;
+use super::surge::{Surge, install};
+use crate::note_profile::note_env;
 use crate::notes::{events, shifted};
 use crate::optim::differential_evolution;
-use crate::signal::{mono, round};
 use crate::song::Song;
-use crate::spectral::{chroma, dist3};
-use crate::surge::{Surge, install};
+use crate::sound::{chroma, dist3, mono, round};
 
 const PARAMS: [&str; 8] = [
     "a_amp_eg_attack",
@@ -24,7 +24,13 @@ const PARAMS: [&str; 8] = [
 ];
 const SHIFT_MS: f64 = 12.0;
 
-pub fn run(song: &Song, part: &str, patch: &Path, max_iter: u64, popsize: usize) -> Result<Value> {
+pub fn optimize(
+    song: &Song,
+    part: &str,
+    patch: &Path,
+    max_iter: u64,
+    popsize: usize,
+) -> Result<Value> {
     let [b0, b1] = song
         .part(part)?
         .rescore_bars

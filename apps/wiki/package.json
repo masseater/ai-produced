@@ -7,7 +7,11 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/plover": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
@@ -28,7 +32,6 @@
     "@resvg/resvg-js": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "satori": "catalog:",
     "typescript": "catalog:stack",

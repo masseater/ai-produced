@@ -43,10 +43,6 @@ dist-ssr
 *.rpp-bak
 *.reapeaks
 
-# .NET
-tools/openutau-render/bin
-tools/openutau-render/obj
-
 # Playwright CLI
 .playwright/
 .playwright-cli/
@@ -59,4 +55,3 @@ downloads/
 
 # pnpm-managed cargo sources
 /.pnpm
-/.cargo/config.toml

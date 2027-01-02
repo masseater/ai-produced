@@ -1,0 +1,7 @@
+{
+  "name": "@workspace/openutau-render",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Render an OpenUtau project to audio from the command line, without the OpenUtau window.",
+  "type": "module"
+}

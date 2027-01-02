@@ -11,7 +11,7 @@ const TIMEOUT_SECONDS = 1800;
 const WAV = ".wav";
 
 /** @hime5 mou-ikkai.audition.here */
-const here = `${import.meta.dirname}/../../../../04-reaper`;
+const here = `${import.meta.dirname}/../../../../songs/001-mou-ikkai/04-reaper`;
 
 /** @hime5 mou-ikkai.audition.audition-wavs */
 const auditionWavs = Effect.gen(function* auditionWavs() {

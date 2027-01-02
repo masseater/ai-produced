@@ -125,11 +125,12 @@ const rank = (queryVector: Vector, vectors: readonly Vector[]): readonly SearchH
 export const SearchPagesLive = SearchPages.toLayer(
   Effect.gen(function* build() {
     const index = yield* PassageIndex;
-    return ({ text }: Readonly<{ text: string }>): Effect.Effect<readonly SearchHit[]> =>
-      Effect.gen(function* search() {
-        const vectors = yield* index.vectors;
-        const [queryVector = []] = yield* embed([`${QUERY_PREFIX}${text}`]);
-        return rank(queryVector, vectors);
-      });
+    return Effect.fn(function* search({
+      text,
+    }: Readonly<{ text: string }>): Effect.fn.Return<readonly SearchHit[]> {
+      const vectors = yield* index.vectors;
+      const [queryVector = []] = yield* embed([`${QUERY_PREFIX}${text}`]);
+      return rank(queryVector, vectors);
+    });
   }),
 );

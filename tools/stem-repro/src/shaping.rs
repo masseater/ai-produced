@@ -1,10 +1,10 @@
 use anyhow::{Context, Result};
 use num_traits::ToPrimitive;
 
-use crate::signal::{
+use crate::song::Song;
+use crate::sound::{
     Frame, RATE, apply_gain, box_smooth_edge, db, interp, mean_square, mono, rms, round,
 };
-use crate::song::Song;
 
 const BINS: usize = 48;
 

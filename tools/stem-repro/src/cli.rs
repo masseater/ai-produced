@@ -6,11 +6,11 @@ use serde::Serialize;
 use serde_json::Value;
 use serde_json::ser::{PrettyFormatter, Serializer};
 
+use crate::patches::{self, Design, FILTERS};
 use crate::song::Song;
 use crate::{
-    analyze_stems, compare_interstems, design_patch, filter_notes, fit_kick, fit_mastering,
-    measure_timbre, optimize_patch, place_stem, rebuild_stem, search_patches, shape_notes,
-    shape_stem,
+    analyze_stems, compare_interstems, filter_notes, fit_kick, fit_mastering, measure_timbre,
+    place_stem, rebuild_stem, shape_notes, shape_stem,
 };
 
 #[derive(Parser)]
@@ -116,7 +116,7 @@ struct DesignArgs {
     part: String,
     #[arg(long, default_value = "Init Saw")]
     template: String,
-    #[arg(long, default_value = "lp24", value_parser = design_patch::FILTERS.map(|f| f.0))]
+    #[arg(long, default_value = "lp24", value_parser = FILTERS.map(|f| f.0))]
     filter: String,
     #[arg(long, num_args = 2, required = true)]
     bars: Vec<f64>,
@@ -270,7 +270,7 @@ fn print(value: &Value) -> Result<()> {
 pub fn run() -> Result<()> {
     let args = Args::parse();
     if let Cmd::SearchWorker(a) = &args.command {
-        return search_patches::worker(&args.config, &a.key);
+        return patches::answer_search(&args.config, &a.key);
     }
     let song = Song::open(&args.config)?;
     let value = match args.command {
@@ -286,12 +286,12 @@ pub fn run() -> Result<()> {
         Cmd::KickTrack(a) => fit_kick::run_track(
             &song, &a.stem, &a.section, &a.params, a.length, a.hits, &a.out,
         )?,
-        Cmd::Search(a) => return search_patches::run(&song, &a.out, a.workers, a.top),
+        Cmd::Search(a) => return patches::search(&song, &a.out, a.workers, a.top),
         Cmd::SearchWorker(_) => return Ok(()),
-        Cmd::Optimize(a) => optimize_patch::run(&song, &a.part, &a.patch, a.maxiter, a.popsize)?,
-        Cmd::Design(a) => design_patch::run(
+        Cmd::Optimize(a) => patches::optimize(&song, &a.part, &a.patch, a.maxiter, a.popsize)?,
+        Cmd::Design(a) => patches::design(
             &song,
-            &design_patch::Design {
+            &Design {
                 part: &a.part,
                 template: &a.template,
                 filter: &a.filter,
@@ -302,7 +302,7 @@ pub fn run() -> Result<()> {
             },
         )?,
         Cmd::Render(a) => {
-            design_patch::run_render(&song, &a.part, &a.params, a.midi.as_deref(), &a.out)?
+            patches::render_design(&song, &a.part, &a.params, a.midi.as_deref(), &a.out)?
         }
         Cmd::FilterNotes(a) => filter_notes::run(
             &song,

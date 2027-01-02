@@ -28,11 +28,8 @@ export type Plan = Readonly<{
   tileFromBar: number;
 }>;
 
-/** @hime5 video.plan.first */
-export const FIRST = 0;
-
-/** @hime5 video.plan.next */
-export const NEXT = 1;
+/** @hime5 video.plan.opening-bar */
+const OPENING_BAR = 0;
 
 /** @hime5 video.plan.no-lead */
 export const NO_LEAD = 0;
@@ -95,7 +92,7 @@ const build: Plan = {
   palettes: ["ink", "paper"],
   layouts: ["center", "topLeft", "bottomRight"],
   grid: [
-    [FIRST, SIXTEENTHS_PER_BAR],
+    [OPENING_BAR, SIXTEENTHS_PER_BAR],
     [BUILD_HALVES_FROM_BAR, HALF_NOTE],
     [BUILD_BEATS_FROM_BAR, SIXTEENTHS_PER_BEAT],
   ],
@@ -109,7 +106,7 @@ const chorus: Plan = {
   palettes: ["ink", "paper", "rec", "paper"],
   layouts: ["center", "vertical", "topLeft", "bottomRight"],
   layoutBy: "bar",
-  grid: [[FIRST, SIXTEENTHS_PER_BEAT]],
+  grid: [[OPENING_BAR, SIXTEENTHS_PER_BEAT]],
   lineCuts: false,
   leadEvery: SIXTEENTHS_PER_BAR,
 };
@@ -120,7 +117,7 @@ const chop: Plan = {
   treatment: "chop",
   palettes: ["rec", "ink"],
   layouts: ["center", "topLeft", "bottomRight", "vertical"],
-  grid: [[FIRST, EIGHTH]],
+  grid: [[OPENING_BAR, EIGHTH]],
   lineCuts: false,
   voiceCuts: true,
   leadEvery: SIXTEENTHS_PER_BEAT,
@@ -141,7 +138,7 @@ const plans: Readonly<Record<string, Plan>> = {
     ...chop,
     palettes: ["rec", "ink", "paper"],
     grid: [
-      [FIRST, EIGHTH],
+      [OPENING_BAR, EIGHTH],
       [BREAK_SIXTEENTHS_FROM_BAR, SIXTEENTH],
     ],
     silence: "lastBar",
@@ -150,7 +147,7 @@ const plans: Readonly<Record<string, Plan>> = {
     ...chorus,
     palettes: ["ink", "paper", "rec", "signal"],
     grid: [
-      [FIRST, SIXTEENTHS_PER_BEAT],
+      [OPENING_BAR, SIXTEENTHS_PER_BEAT],
       [EXTENSION_FROM_BAR, EIGHTH],
     ],
     tileFromBar: EXTENSION_FROM_BAR,

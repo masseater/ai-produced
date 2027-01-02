@@ -1,23 +1,22 @@
 packages:
   - apps/*
-  - libs/*
   - tools/*
-  - songs/*
 
 registry: https://npm.flatt.tech/
 
 catalogMode: prefer
 
 catalog:
-  "@r_masseater/cloudflare-site": 0.7.5
-  "@r_masseater/msch": 0.221.0
-  "@r_masseater/node-repo": 0.21.3
-  "@r_masseater/og-card": 0.4.2
-  "@r_masseater/plover": 0.12.4
-  "@r_masseater/workers-otel": 0.23.2
+  "@r_masseater/cloudflare-site": 0.8.2
+  "@r_masseater/glossary": 0.3.1
+  "@r_masseater/msch": 0.226.1
+  "@r_masseater/node-repo": 0.21.4
+  "@r_masseater/og-card": 0.4.3
+  "@r_masseater/plover": 0.16.1
+  "@r_masseater/workers-otel": 0.25.0
   "@effect/platform-node": 4.2.3
   "@types/mdast": 4.0.4
-  "@cloudflare/workers-types": 5.20261227.1
+  "@cloudflare/workers-types": 5.20261229.1
   "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
@@ -26,7 +25,6 @@ catalog:
   mdast-util-gfm: 3.1.0
   mdast-util-to-string: 4.0.0
   micromark-extension-gfm: 3.0.0
-  miniflare: 5.20261217.1
   playwright-core: 1.66.1
   satori: 0.67.2
   "@types/react": 19.3.4
@@ -38,17 +36,17 @@ catalogs:
     "@effect/tsgo": 0.81.1
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
-    "@remotion/cli": 4.0.552
-    "@remotion/google-fonts": 4.0.552
-    "@remotion/media": 4.0.552
-    "@remotion/tailwind-v4": 4.0.552
+    "@remotion/cli": 4.0.553
+    "@remotion/google-fonts": 4.0.553
+    "@remotion/media": 4.0.553
+    "@remotion/tailwind-v4": 4.0.553
     effect: 4.2.3
-    fallow: 4.1.0
-    fallow-type-aware: 4.1.0
-    remotion: 4.0.552
+    fallow: 4.2.0
+    fallow-type-aware: 4.2.0
+    remotion: 4.0.553
     tailwindcss: 4.3.5
     typescript: 7.1.2
-    tsrs: 7.1.0
+    tsrs: 7.1.2
     vite-plus: 1.12.0
 overrides:
   vite@*: "catalog:" # exit: unused
@@ -56,6 +54,8 @@ overrides:
   ws@>=8.0.0 <8.23.4: ^8.23.4 # exit: unused
 permissions:
   "@r_masseater/cloudflare-site":
+    skills: true
+  "@r_masseater/glossary":
     skills: true
   "@r_masseater/msch":
     skills: true
@@ -69,6 +69,9 @@ permissions:
     skills: true
   fallow:
     skills: true
+patchedDependencies:
+  "@effect/tsgo@>=0.81.1 <1": patches/effect-tsgo.patch # exit: npm:@effect/tsgo@>0.81.1
+  "effect@^4.2.2": patches/effect.patch # exit: npm:effect@>=4.3.0
 allowBuilds:
   esbuild: true
   workerd: true

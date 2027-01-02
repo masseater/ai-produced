@@ -8,11 +8,11 @@ use crate::note_profile::note_profile;
 use crate::notes::{Note, read};
 use crate::placement::{Comparison, compare, place};
 use crate::shaping::{bar_gain, beat_gain};
-use crate::signal::{
+use crate::song::Song;
+use crate::sound::{
     Format, Frame, RATE, apply_gain, box_smooth_edge, interp, load, mean, mean_square, mono,
     percentile, round, smooth3_edge, write,
 };
-use crate::song::Song;
 
 const HOP: f64 = 0.005;
 

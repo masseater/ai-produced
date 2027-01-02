@@ -15,4 +15,5 @@
 | renders/        | 書き出した音声                               |
 | log.md          | 工程ごとの判断とやり直しの記録               |
 
+`vocal`・`audition`・`mix`・`video`のタスクのコードは、tools/の下に曲ごとのワークスペースを作って置く。1曲目のものはtools/mou-ikkai/にある。
 自作のMCPサーバーとRemotionのプロジェクト（apps/video/）はapps/に置く。

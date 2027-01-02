@@ -4,6 +4,7 @@ import { plover } from "@r_masseater/plover/vite";
 import { defineConfig } from "vite-plus";
 
 import { SITE, SITE_HOST } from "./src/site.ts";
+import { theme } from "./src/theme.ts";
 
 /** @hime5 wiki.vite-config.origin */
 const ORIGIN = `https://${SITE_HOST}`;
@@ -12,13 +13,6 @@ const ORIGIN = `https://${SITE_HOST}`;
 const SEARCH_ARGS = encodeURIComponent('{"text":"低域が厚くて音圧が高い曲"}');
 
 export default defineConfig({
-  msch: {
-    devDependencies: {
-      "plover の oracle は組み上げた Worker を Miniflare で動かし、画面を Playwright で開く": {
-        dependencies: ["miniflare", "playwright-core"],
-      },
-    },
-  },
   run: ownerSiteRun([
     servesPage({ url: `${ORIGIN}/`, marker: SITE.name }),
     servesPage({ url: `${ORIGIN}/`, marker: `type="submit"` }),
@@ -27,7 +21,17 @@ export default defineConfig({
     servesPage({ url: `${ORIGIN}/_api/SearchPages?args=${SEARCH_ARGS}`, marker: "score" }),
   ]),
   plugins: [
-    plover(),
+    plover({
+      name: SITE.name,
+      theme,
+      visibility: {
+        origin: ORIGIN,
+        image: "/og.png",
+        indexed: false,
+        routes: ["/", "/wiki/:section/:name"],
+      },
+      optOut: { login: "誰でも読める wiki で、サインインは無い" },
+    }),
     siteOgImage({
       name: SITE.name,
       description: SITE.description,
