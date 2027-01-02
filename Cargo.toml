@@ -20,7 +20,7 @@ ndarray = "=0.17.2"
 num-complex = "=0.4.6"
 num-traits = "=0.2.19"
 serde = "=1.0.230"
-serde_json = "=1.0.157"
+serde_json = "=1.0.158"
 sonara = { git = "https://github.com/kkollsga/sonara", rev = "15fb81d34e4e6ca856508e5520a84b1a4ab42b6e", version = "0.3.6" }
 tempfile = "=3.27.0"
 toml = "=1.2.3"
