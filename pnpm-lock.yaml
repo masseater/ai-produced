@@ -196,8 +196,8 @@ catalogs:
       specifier: 0.3.1
       version: 0.3.1
     '@r_masseater/msch':
-      specifier: 0.226.1
-      version: 0.226.1
+      specifier: 0.226.2
+      version: 0.226.2
     '@r_masseater/node-repo':
       specifier: 0.21.4
       version: 0.21.4
@@ -320,7 +320,7 @@ importers:
         version: 0.81.1(patch_hash=28995f7b120c2c9337f962a43e6a4637629948e5a2bf626bb4bccc05a26c02bd)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.226.1(d44878cdfd609a2b922680cea58a05f7)
+        version: 0.226.2(d44878cdfd609a2b922680cea58a05f7)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -430,7 +430,7 @@ importers:
         version: 0.8.2(1a69e7092fc86c7c1c28ec5904d85939)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.226.1(6d54df04e0d5513b9d1dcef44a534508)
+        version: 0.226.2(6d54df04e0d5513b9d1dcef44a534508)
       '@r_masseater/og-card':
         specifier: 'catalog:'
         version: 0.4.4(@resvg/resvg-js@2.6.2)(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(satori@0.67.2)(vite-plus@1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1))
@@ -2398,8 +2398,8 @@ packages:
       '@cloudflare/workers-types':
         optional: true
 
-  '@r_masseater/msch@0.226.1':
-    resolution: {integrity: sha512-VvUlQujZhAX3sj3Eq23KAmgp4+PjJ4TlW54Di+dSI4UiHH022VAyB+XAe2Qwz/5q4H7sxDEhSshS7AMn/uBfrQ==}
+  '@r_masseater/msch@0.226.2':
+    resolution: {integrity: sha512-eAm5eavwc5jT9e9N/rjANADySrw66FYADUOG7OxGkvi1TD6m2OnS1FTQWwxti4pCpXhMC7MJHgRci9rAiPyNeg==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -9540,7 +9540,7 @@ snapshots:
       - alchemy
       - parse5
 
-  '@r_masseater/msch@0.226.1(6d54df04e0d5513b9d1dcef44a534508)':
+  '@r_masseater/msch@0.226.2(6d54df04e0d5513b9d1dcef44a534508)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
@@ -9630,7 +9630,7 @@ snapshots:
       - textlint
       - typescript
 
-  '@r_masseater/msch@0.226.1(d44878cdfd609a2b922680cea58a05f7)':
+  '@r_masseater/msch@0.226.2(d44878cdfd609a2b922680cea58a05f7)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
