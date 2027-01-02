@@ -12,7 +12,7 @@ AI が人間のボカロPと同じ工程を踏んだときに、本当に良い�
 ## 手元で動かす
 
 - Vite+ の CLI である `vp`（`vp install` が Rust のツールチェーンとクレートも取得する）
-- `tools/openutau-render` をビルドする .NET
+- 歌声を書き出す道具をビルドする .NET
 - 歌声と音源の書き出しに使う OpenUtau と REAPER
 
 ```sh

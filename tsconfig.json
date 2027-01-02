@@ -1,7 +1,4 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["*.ts"],
-  "compilerOptions": {
-    "types": ["node", "@r_masseater/msch/vite"]
-  }
+  "include": ["*.ts"]
 }

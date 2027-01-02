@@ -10,15 +10,13 @@ use rand_distr::{Distribution, StandardNormal};
 use serde_json::{Map, Value, json};
 use sonara::onset::onset_detect;
 
-use crate::eq::matched;
 use crate::optim::differential_evolution;
 use crate::placement::rounded;
-use crate::signal::{
-    Format, Frame, RATE, SR, correlate_full, correlate_valid, dual, interp, mean, mean_square,
-    mono, percentile, rms, round, smooth3_edge, stft, write,
-};
 use crate::song::Song;
-use crate::spectral::dist;
+use crate::sound::{
+    Format, Frame, RATE, SR, correlate_full, correlate_valid, dist, dual, interp, matched, mean,
+    mean_square, mono, percentile, rms, round, smooth3_edge, stft, write,
+};
 
 const NAMES: [&str; 15] = [
     "f_end",

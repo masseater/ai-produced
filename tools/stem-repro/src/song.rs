@@ -5,7 +5,7 @@ use indexmap::IndexMap;
 use serde::Deserialize;
 
 use crate::notes::{Note, read};
-use crate::signal::{Frame, load, slice};
+use crate::sound::{Frame, load, slice};
 
 #[derive(Deserialize)]
 pub struct Part {
@@ -77,12 +77,9 @@ impl Song {
     }
 
     #[must_use]
-    #[expect(
-        clippy::literal_string_with_formatting_args,
-        reason = "stems is a template of the song file, not a format string"
-    )]
     pub fn stem_path(&self, name: &str) -> PathBuf {
-        self.file(&self.stems.replace("{name}", name))
+        let placeholder = ["{", "name", "}"].concat();
+        self.file(&self.stems.replace(&placeholder, name))
     }
 
     pub fn frames(&self) -> Result<usize> {

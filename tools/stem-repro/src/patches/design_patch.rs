@@ -5,13 +5,13 @@ use anyhow::{Context, Result};
 use num_traits::ToPrimitive;
 use serde_json::{Map, Value, json};
 
-use crate::note_profile::{mean_abs_diff, note_env};
+use super::mean_abs_diff::mean_abs_diff;
+use super::surge::{Surge, install};
+use crate::note_profile::note_env;
 use crate::notes::{Note, events, read, shifted};
 use crate::optim::cma_es;
-use crate::signal::{Format, RATE, hanning, mean, mono, rfft, round, write};
 use crate::song::Song;
-use crate::spectral::dist;
-use crate::surge::{Surge, install};
+use crate::sound::{Format, RATE, dist, hanning, mean, mono, rfft, round, write};
 
 pub const FILTERS: [(&str, f64); 9] = [
     ("off", 0.0),
@@ -132,7 +132,7 @@ pub struct Design<'a> {
     pub midi: Option<&'a Path>,
 }
 
-pub fn run(song: &Song, design: &Design<'_>) -> Result<Value> {
+pub fn design(song: &Song, design: &Design<'_>) -> Result<Value> {
     let [b0, b1] = design.bars;
     let (t0, t1) = (b0 * song.bar, b1 * song.bar);
     let all: Vec<Note> = match design.midi {
@@ -219,7 +219,7 @@ pub fn run(song: &Song, design: &Design<'_>) -> Result<Value> {
     }))
 }
 
-pub fn run_render(
+pub fn render_design(
     song: &Song,
     part: &str,
     params: &Path,

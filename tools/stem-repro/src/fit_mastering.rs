@@ -1,16 +1,15 @@
+use std::iter::successors;
 use std::path::Path;
 
 use anyhow::{Context, Result};
 use serde_json::{Map, Value, json};
 
-use crate::eq::{apply, curve};
 use crate::placement::compare;
-use crate::signal::{
-    Format, Frame, RATE, channel, correlate_full, db, join, load, lufs, mono, percentile,
-    resample_poly, round, scale, stats, sum, write,
-};
 use crate::song::Song;
-use crate::spectral::env;
+use crate::sound::{
+    Format, Frame, RATE, apply, channel, correlate_full, curve, db, env, join, load, lufs, mono,
+    percentile, resample_poly, round, scale, stats, sum, write,
+};
 
 fn true_peak_db(x: &[Frame]) -> Result<f64> {
     let mut peak = 0.0f64;
@@ -48,12 +47,8 @@ fn transfer(src: &[Frame], dst: &[Frame]) -> Result<Vec<Value>> {
     let n = es.len().min(ed.len());
     let top = percentile(&es[..n], 99.9)?;
     let mut rows = Vec::new();
-    let mut lo = top - 30.0;
-    #[expect(
-        clippy::while_float,
-        reason = "lo grows by a fixed 3 dB, so the loop ends"
-    )]
-    while lo < top {
+    let floors = successors(Some(top - 30.0), |lo| Some(lo + step)).take_while(|lo| *lo < top);
+    for lo in floors {
         let diffs: Vec<f64> = (0..n)
             .filter(|i| es[*i] >= lo && es[*i] < lo + step)
             .map(|i| ed[i] - es[i])
@@ -65,7 +60,6 @@ fn transfer(src: &[Frame], dst: &[Frame]) -> Result<Vec<Value>> {
                 "frames": diffs.len(),
             }));
         }
-        lo += step;
     }
     Ok(rows)
 }
@@ -220,7 +214,7 @@ fn fit_bus(stem_sum: &[Frame], premaster: &[Frame]) -> Result<(Vec<Frame>, Value
     let target = lufs(premaster).context("the premaster is silent")?;
     let want = stats(premaster).crest;
     let x = loudness_to(stem_sum, target);
-    let peak = db(crate::signal::peak(&x));
+    let peak = db(crate::sound::peak(&x));
     let mut best: Option<(f64, Value, Vec<Frame>, Value)> = None;
     for below in [3.0, 6.0, 9.0, 12.0, 15.0] {
         for ratio in [2.0, 4.0, 8.0] {

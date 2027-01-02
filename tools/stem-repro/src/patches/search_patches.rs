@@ -10,11 +10,10 @@ use anyhow::{Context, Result};
 use indexmap::IndexMap;
 use serde_json::{Map, Value, json};
 
+use super::surge::{Surge, install, patches};
 use crate::notes::{Event, events};
-use crate::signal::mono;
 use crate::song::Song;
-use crate::spectral::dist;
-use crate::surge::{Surge, install, patches};
+use crate::sound::{dist, mono};
 
 const MARK: &str = "stem-repro-result\t";
 const TIMEOUT: Duration = Duration::from_secs(30);
@@ -55,7 +54,7 @@ fn score(v: &[f64; 2]) -> f64 {
     v[0] + 0.5 * v[1]
 }
 
-pub fn worker(config: &Path, key: &str) -> Result<()> {
+pub fn answer_search(config: &Path, key: &str) -> Result<()> {
     let song = Song::open(config)?;
     let jobs: IndexMap<String, Excerpt> = song
         .parts
@@ -202,7 +201,7 @@ fn run_stage(
     )
 }
 
-pub fn run(song: &Song, out: &Path, workers: usize, top: usize) -> Result<()> {
+pub fn search(song: &Song, out: &Path, workers: usize, top: usize) -> Result<()> {
     let started = Instant::now();
     let install = install()?;
     let files = patches(&install.patches)?;

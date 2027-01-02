@@ -37,11 +37,11 @@ export class Machine extends Context.Service<
   {
     readonly run: (command: Command) => Effect.Effect<void, TaskFailed>;
     readonly output: (command: Command) => Effect.Effect<Output, TaskFailed>;
-    readonly succeeds: (command: Command) => Effect.Effect<boolean>;
+    readonly succeeds: (command: Command) => Effect.Effect<boolean, TaskFailed>;
     readonly background: (command: Command) => Effect.Effect<void, TaskFailed, Scope.Scope>;
     readonly read: (file: string) => Effect.Effect<string, TaskFailed>;
     readonly write: (file: string, text: string) => Effect.Effect<void, TaskFailed>;
-    readonly exists: (file: string) => Effect.Effect<boolean>;
+    readonly exists: (file: string) => Effect.Effect<boolean, TaskFailed>;
     readonly remove: (file: string) => Effect.Effect<void, TaskFailed>;
     readonly list: (directory: string) => Effect.Effect<readonly string[], TaskFailed>;
     readonly makeDirectory: (directory: string) => Effect.Effect<void, TaskFailed>;
@@ -76,7 +76,7 @@ const failed = (failure: unknown): TaskFailed => {
 
 const processOf = (
   command: Command,
-  stdout: "inherit" | "pipe" | "ignore",
+  stdout: Extract<ChildProcess.CommandOptions["stdout"], string>,
 ): ChildProcess.StandardCommand =>
   ChildProcess.make(command.command, command.args, {
     cwd: command.cwd,
@@ -125,7 +125,8 @@ const processes = Effect.gen(function* processes() {
     succeeds: (command) =>
       spawner.exitCode(processOf(command, "ignore")).pipe(
         Effect.map((code) => code === EXIT_SUCCESS),
-        Effect.orElseSucceed(() => false),
+        Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(false)),
+        Effect.mapError(failed),
       ),
     background: (command) =>
       spawner.spawn(processOf(command, "ignore")).pipe(
@@ -143,7 +144,7 @@ const files = Effect.gen(function* files() {
   const ops: FileOps = {
     read: (file) => Effect.mapError(fileSystem.readFileString(file), failed),
     write: (file, text) => Effect.mapError(fileSystem.writeFileString(file, text), failed),
-    exists: (file) => Effect.orElseSucceed(fileSystem.exists(file), () => false),
+    exists: (file) => Effect.mapError(fileSystem.exists(file), failed),
     remove: (file) => Effect.mapError(fileSystem.remove(file, { force: true }), failed),
     list: (directory) => Effect.mapError(fileSystem.readDirectory(directory), failed),
     makeDirectory: (directory) =>

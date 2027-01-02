@@ -1,9 +1,9 @@
 use anyhow::Result;
 
-use crate::signal::{
+use super::signal::{
     Frame, RATE, channel, fft_convolve, firwin2, interp, join, minimum_phase, mono,
 };
-use crate::spectral::{centers, ltas};
+use super::spectral::{centers, ltas};
 
 pub fn curve(y: &[Frame], reference: &[Frame]) -> Result<Vec<f64>> {
     Ok(ltas(&mono(reference))?

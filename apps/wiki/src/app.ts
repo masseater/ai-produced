@@ -4,8 +4,7 @@ import { Heading, Link, Main, Text } from "@r_masseater/plover/ui";
 import { HomePage } from "#/home/index.ts";
 import { messages } from "#/messages.ts";
 import { WikiRoute } from "#/routes.ts";
-import { SITE, SITE_HOST } from "#/site.ts";
-import { theme } from "#/theme.ts";
+import { SITE } from "#/site.ts";
 import { WikiPage } from "#/wiki-page/index.ts";
 
 const { text } = messages;
@@ -37,12 +36,4 @@ export const app = pages(WikiRoute, {
       ),
   },
   i18n: messages,
-  theme,
-  site: SITE,
-  visibility: {
-    origin: `https://${SITE_HOST}`,
-    image: "/og.png",
-    indexed: false,
-    routes: ["/", "/wiki/:section/:name"],
-  },
 });

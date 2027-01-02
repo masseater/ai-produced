@@ -20,8 +20,8 @@ type Entry = Readonly<{
   to: number;
 }>;
 
-/** @hime5 video.moment.next */
-const NEXT = 1;
+/** @hime5 video.moment.entry-step */
+const ENTRY_STEP = 1;
 
 /** @hime5 video.moment.entries */
 const entries: readonly Entry[] = pipe(
@@ -48,7 +48,7 @@ const entries: readonly Entry[] = pipe(
 const entryByFrame: readonly Entry[] = pipe(
   entries,
   Arr.flatMap((entry, index) => {
-    const next = Arr.get(entries, index + NEXT).pipe(
+    const next = Arr.get(entries, index + ENTRY_STEP).pipe(
       Option.map((following) => following.from),
       Option.getOrElse(() => DURATION_IN_FRAMES),
     );

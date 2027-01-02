@@ -298,15 +298,19 @@ fn execute(args: &Args) -> Result<()> {
     let mut tracks = 0;
     for track in &smf.tracks[1..] {
         let name = track_name(track);
-        let element = if let Some(at) = audio.iter().position(|(track, _)| *track == name) {
-            let (_, path) = audio.remove(at);
-            audio_track(&name, &path, length_seconds)
-        } else {
-            let mut source_lines = vec![line(&["HASDATA", "1", &ppq.to_string(), "QN"])];
-            source_lines.extend(midi_events(track, length_ticks));
-            let source = Element::new("SOURCE", &["MIDI"], source_lines);
-            track_element(&name, &name, source, length_seconds)
-        };
+        let rendered = audio
+            .iter()
+            .position(|(track, _)| *track == name)
+            .map(|at| audio.remove(at));
+        let element = rendered.map_or_else(
+            || {
+                let mut source_lines = vec![line(&["HASDATA", "1", &ppq.to_string(), "QN"])];
+                source_lines.extend(midi_events(track, length_ticks));
+                let source = Element::new("SOURCE", &["MIDI"], source_lines);
+                track_element(&name, &name, source, length_seconds)
+            },
+            |(_, path)| audio_track(&name, &path, length_seconds),
+        );
         children.push(Node::Element(element));
         tracks += 1;
     }

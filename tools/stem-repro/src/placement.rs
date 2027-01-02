@@ -2,12 +2,10 @@ use anyhow::{Context, Result};
 use num_traits::ToPrimitive;
 use serde::Serialize;
 
-use crate::eq::{curve, matched};
-use crate::signal::{
-    Frame, RATE, Stats, butter, dual, from_mid_side, lr_db, lufs, mid_side, mono, rms, round,
-    scale, side_mid_db, sosfilt, stats,
+use crate::sound::{
+    Frame, RATE, Stats, butter, curve, dist, dual, from_mid_side, lr_db, lufs, matched, mid_side,
+    mono, rms, round, scale, side_mid_db, sosfilt, stats,
 };
-use crate::spectral::dist;
 
 #[derive(Serialize, Clone)]
 pub struct Comparison {

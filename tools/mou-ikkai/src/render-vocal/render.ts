@@ -82,8 +82,8 @@ const optional = (flag: string, value: string): readonly string[] => {
 /** @hime5 mou-ikkai.render.paths-of */
 const pathsOf = Effect.gen(function* pathsOf() {
   const machine = yield* Machine;
-  const song = machine.resolve(here, "..", "..", "..", "..");
-  const repo = machine.resolve(song, "..", "..");
+  const repo = machine.resolve(here, "..", "..", "..", "..");
+  const song = machine.join(repo, "songs", "001-mou-ikkai");
   const tool = machine.join(repo, "tools", "openutau-render");
   const out = machine.join(song, "03-vocal", "render");
   yield* machine.makeDirectory(out);

@@ -2,7 +2,7 @@ use anyhow::{Context, Result};
 use num_traits::ToPrimitive;
 
 use crate::shaping::profile;
-use crate::signal::{RATE, mean};
+use crate::sound::RATE;
 
 pub fn note_profile(m: &[f64], onsets: &[f64], hop: usize, bins: usize) -> Result<Vec<f64>> {
     let starts: Vec<usize> = onsets
@@ -18,8 +18,4 @@ pub fn note_env(m: &[f64], onsets: &[f64]) -> Result<Vec<f64>> {
         .iter()
         .map(|v| v.max(-50.0))
         .collect())
-}
-
-pub fn mean_abs_diff(a: &[f64], b: &[f64]) -> Result<f64> {
-    mean(a.iter().zip(b).map(|(x, y)| (x - y).abs()))
 }

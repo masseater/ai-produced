@@ -8,11 +8,11 @@ use rustfft::num_complex::Complex;
 use serde_json::{Map, Value, json};
 
 use crate::notes::{Note, read};
-use crate::signal::{
-    RATE, hamming, hann_periodic, load, mean, mean_square, mono, percentile, rfft, rfftfreq, round,
-};
 use crate::song::Song;
-use crate::spectral::dist;
+use crate::sound::{
+    RATE, dist, hamming, hann_periodic, load, mean, mean_square, mono, percentile, rfft, rfftfreq,
+    round,
+};
 
 const HOP: usize = 256;
 const WINDOWS: [(f64, f64); 4] = [(0.0, 30.0), (30.0, 80.0), (80.0, 150.0), (150.0, 300.0)];
